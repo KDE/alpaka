@@ -39,6 +39,7 @@ SPDX-License-Identifier: CC0-1.0
   <name xml:lang="sv">Alpaka</name>
   <name xml:lang="tr">Alpaka</name>
   <name xml:lang="uk">Alpaka</name>
+  <name xml:lang="uz">Alpaka</name>
   <name xml:lang="zh-CN">Alpaka</name>
   <name xml:lang="zh-TW">Alpaka</name>
   <summary>An AI chat client</summary>
@@ -74,6 +75,7 @@ SPDX-License-Identifier: CC0-1.0
   <summary xml:lang="tr">Yapay Zeka ile Sohbet İstemcisi</summary>
   <summary xml:lang="ug">سۈنئىي ئەقىل سۆھبەت خېرىدارى</summary>
   <summary xml:lang="uk">Клієнт ШІ-спілкування</summary>
+  <summary xml:lang="uz">SI suhbat mijozi</summary>
   <summary xml:lang="zh-CN">AI 对话客户端</summary>
   <summary xml:lang="zh-TW">一個 AI 聊天機器人用戶端</summary>
   <metadata_license>CC0-1.0</metadata_license>
@@ -118,6 +120,7 @@ SPDX-License-Identifier: CC0-1.0
     <p xml:lang="sv">Alpaka är en klient för Ollama AI-tjänsten, som låter dig kör LLM-modeller såsom Llama 2.</p>
     <p xml:lang="tr">Alpaka, Llama 2 gibi LLM modellerini çalıştırmanıza izin verin Ollama AI hizmeti için bir istemcidir.</p>
     <p xml:lang="uk">Alpaka — клієнт для служби спілкування із ШІ Ollama, який надає вам змогу запускати моделі LLM, зокрема Llama 2.</p>
+    <p xml:lang="uz">Alpaka — Llama 2 kabi LLM modellarini işga tuşiriş imkonini beruvçi Ollama SI xizmati uçun mijozdir.</p>
     <p xml:lang="zh-CN">Alpaka 是 Ollama AI 服务的客户端，允许您运行如 Llama 2 等 LLM 模型。</p>
     <p xml:lang="zh-TW">Alpaka 是 Ollama AI 服務的用戶端，該服務讓您執行如 Llama 2 等大型語言模型。</p>
   </description>
