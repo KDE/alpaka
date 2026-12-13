@@ -1,0 +1,307 @@
+# Uzbek (New Latin) translation for KDE.
+# Copyright (C) 2026 KDE Community
+# This file is distributed under the same license as the package.
+# SPDX-FileCopyrightText: 2026 Mirzobek Idiyev <idiyevmh@gmail.com>
+#, fuzzy
+msgid ""
+msgstr ""
+"Project-Id-Version: alpaka\n"
+"Report-Msgid-Bugs-To: https://bugs.kde.org\n"
+"POT-Creation-Date: 2026-09-12 00:48+0000\n"
+"PO-Revision-Date: 2026-12-12 13:55+0500\n"
+"Last-Translator: Mirzobek Idiyev <idiyevmh@gmail.com>\n"
+"Language-Team: Uzbek <kde-i18n-doc@kde.org>\n"
+"Language: uz\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+#, kde-format
+msgctxt "NAME OF TRANSLATORS"
+msgid "Your names"
+msgstr "Mirzobek Idiyev"
+
+#, kde-format
+msgctxt "EMAIL OF TRANSLATORS"
+msgid "Your emails"
+msgstr "idiyevmh@gmail.com"
+
+#: src/apps/ChatModel.cpp:164
+#, kde-format
+msgid "Show model info."
+msgstr "Model maʼlumotini körsatiş."
+
+#: src/apps/main.cpp:47 src/apps/qml/ChatView.qml:14
+#: src/apps/qml/MessageDelegate.qml:67
+#, kde-format
+msgid "Alpaka"
+msgstr "Alpaka"
+
+#: src/apps/main.cpp:49
+#, kde-format
+msgid "Ollama client"
+msgstr "Ollama mijozi"
+
+#: src/apps/main.cpp:51
+#, kde-format
+msgid "© 2023–2025 Loren Burkholder"
+msgstr "© 2023–2025 Loren Burkholder"
+
+#: src/apps/main.cpp:52
+#, kde-format
+msgid "Loren Burkholder"
+msgstr "Loren Burkholder"
+
+#: src/apps/main.cpp:52
+#, kde-format
+msgid "Creator"
+msgstr "Yaratuvçi"
+
+#: src/apps/main.cpp:53
+#, kde-format
+msgid "Siavosh Kasravi"
+msgstr "Siavosh Kasravi"
+
+#: src/apps/main.cpp:53
+#, kde-format
+msgid "Maintainer"
+msgstr "Kuzatuvçi"
+
+#: src/apps/main.cpp:54
+#, kde-format
+msgid "Laurent Montel"
+msgstr "Laurent Montel"
+
+#: src/apps/main.cpp:54
+#, kde-format
+msgid "Developer"
+msgstr "Işlab çiquvçi"
+
+#: src/apps/qml/ChatView.qml:32
+#, kde-format
+msgctxt "@action:intoolbar"
+msgid "Start Over"
+msgstr "Qaytadan boşlaş"
+
+#: src/apps/qml/ChatView.qml:38
+#, kde-format
+msgctxt "@action:intoolbar"
+msgid "Settings"
+msgstr "Sozlamalar"
+
+#: src/apps/qml/ChatView.qml:53
+#, kde-format
+msgctxt "@action:button"
+msgid "Try Again"
+msgstr "Qayta uriniş"
+
+#: src/apps/qml/ChatView.qml:72
+#, kde-format
+msgctxt "@info:placeholder"
+msgid "Enter a message (Use @ to open the attachment menu)"
+msgstr ""
+"Xabar kiriting (biriktiriş menyusini oçiş uçun @ belgisidan foydalaning)"
+
+#: src/apps/qml/ChatView.qml:261
+#, kde-format
+msgid "LLM:"
+msgstr "LLM:"
+
+#: src/apps/qml/ChatView.qml:269
+#, kde-format
+msgctxt "@action:button"
+msgid "Info"
+msgstr "Maʼlumot"
+
+#: src/apps/qml/ChatView.qml:280
+#, kde-format
+msgctxt "@info:placeholder"
+msgid "Interface Not Found"
+msgstr "Interfeys topilmadi"
+
+#: src/apps/qml/ChatView.qml:281
+#, kde-format
+msgid ""
+"Make sure Ollama is installed and is running. Visit the project's website "
+"for setup information."
+msgstr ""
+"Ollama örnatilganiga va işlayotganiga işonç hosil qiling. Sozlaş "
+"maʼlumotlari uçun loyiha veb-saytiga taşrif buyuring."
+
+#: src/apps/qml/ChatView.qml:284
+#, kde-format
+msgctxt "@action:button"
+msgid "Visit Website"
+msgstr "Veb-saytga ötiş"
+
+#: src/apps/qml/ConfigurationView.qml:14
+#: src/apps/qml/GeneralSettingsPage.qml:11
+#, kde-format
+msgid "General"
+msgstr "Umumiy"
+
+#: src/apps/qml/ConfigurationView.qml:19 src/apps/qml/LLMSettingsPage.qml:12
+#, kde-format
+msgid "LLM"
+msgstr "LLM"
+
+#: src/apps/qml/ConfigurationView.qml:24 src/apps/qml/OllamaSettingsPage.qml:11
+#, kde-format
+msgid "Ollama"
+msgstr "Ollama"
+
+#: src/apps/qml/GeneralSettingsPage.qml:16
+#, kde-format
+msgid "Show in System Tray"
+msgstr "Tizim patnisida körsatiş"
+
+#: src/apps/qml/GeneralSettingsPage.qml:26
+#, kde-format
+msgid "Auto scroll down when a new prompt is posted"
+msgstr "Yangi sörov yuborilganda avtomatik pastga aylantiriş"
+
+#: src/apps/qml/LLMSettingsPage.qml:31
+#, kde-format
+msgid "System prompt"
+msgstr "Tizim sörovi (prompt)"
+
+#: src/apps/qml/LLMSettingsPage.qml:43
+#, kde-format
+msgid "No system prompt"
+msgstr "Tizim sörovi yöq"
+
+#: src/apps/qml/LLMSettingsPage.qml:60
+#, kde-format
+msgid "Show debug information"
+msgstr "Nosozliklarni tuzatiş maʼlumotini körsatiş"
+
+#: src/apps/qml/Main.qml:13
+#, kde-format
+msgctxt "@title:window"
+msgid "Alpaka"
+msgstr "Alpaka"
+
+#: src/apps/qml/MessageDelegate.qml:111
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Copy"
+msgstr "Nusxalaş"
+
+#: src/apps/qml/MessageDelegate.qml:117
+#, kde-format
+msgctxt "@action:inmenu"
+msgid "Select All"
+msgstr "Barçasini tanlaş"
+
+#: src/apps/qml/MessageDelegate.qml:133
+#, kde-format
+msgctxt "'toks' is short for 'tokens'"
+msgid "%1 tok/s · %2 tokens · %3 seconds"
+msgstr "%1 token/s · %2 ta token · %3 soniya"
+
+#: src/apps/qml/OllamaSettingsPage.qml:23
+#, kde-format
+msgid "Ollama server URL"
+msgstr "Ollama server URL manzili"
+
+#: src/apps/qml/OllamaSettingsPage.qml:30
+#, kde-format
+msgid "Advanced Parameters"
+msgstr "Kengaytirilgan parametrlar"
+
+#: src/apps/qml/OllamaSettingsPage.qml:34
+#, kde-format
+msgid "Context size"
+msgstr "Kontekst ölçami"
+
+#: src/apps/qml/OllamaSettingsPage.qml:42
+#, kde-format
+msgid "Repeat penalty lookback tokens"
+msgstr "Takrorlaş jarimasi uçun orqaga qaralgan tokenlar"
+
+#: src/apps/qml/OllamaSettingsPage.qml:43
+#, kde-format
+msgid ""
+"How far back to look for repeated tokens (0 = disabled, -1 = context size)"
+msgstr ""
+"Takrorlangan tokenlarni qidirişda qançalik orqaga qaraş (0 = öçirilgan, -1 = "
+"kontekst ölçami)"
+
+#: src/apps/qml/OllamaSettingsPage.qml:51
+#, kde-format
+msgid "Repeat penalization factor"
+msgstr "Takrorlaş jarima koeffitsiyenti"
+
+#: src/apps/qml/OllamaSettingsPage.qml:52
+#, kde-format
+msgid "Sets how strongly to penalize repetitions (0 = disabled)"
+msgstr "Takrorlaşlarni qançalik kuçli jazolaşni belgilaydi (0 = öçirilgan)"
+
+#: src/apps/qml/OllamaSettingsPage.qml:62
+#, kde-format
+msgid "Temperature"
+msgstr "Harorat (Temperature)"
+
+#: src/apps/qml/OllamaSettingsPage.qml:63
+#, kde-format
+msgid "Higher = more creative/random, lower = more focused/deterministic"
+msgstr "Yuqoriroq = ijodiyroq/tasodifiyroq, pastroq = aniqroq/deterministik"
+
+#: src/apps/qml/OllamaSettingsPage.qml:73
+#, kde-format
+msgid "Seed (-1 = random)"
+msgstr "Uruğ (Seed, -1 = tasodifiy)"
+
+#: src/apps/qml/OllamaSettingsPage.qml:81
+#, kde-format
+msgid "Maximum tokens to predict (-1 = unlimited)"
+msgstr "Başorat qilinadigan maksimal tokenlar (-1 = çeksiz)"
+
+#: src/apps/qml/OllamaSettingsPage.qml:89
+#, kde-format
+msgid "Top K"
+msgstr "Top K"
+
+#: src/apps/qml/OllamaSettingsPage.qml:97
+#, kde-format
+msgid "Top P"
+msgstr "Top P"
+
+#: src/apps/qml/OllamaSettingsPage.qml:98
+#, kde-format
+msgid ""
+"Nucleus sampling – consider tokens that make up this cumulative probability"
+msgstr ""
+"Yadroviy tanlaş – uşbu jamlanma ehtimollikni taşkil qiluvçi tokenlarni "
+"hisobga oliş"
+
+#: src/apps/qml/OllamaSettingsPage.qml:107
+#, kde-format
+msgid "Min P"
+msgstr "Min P"
+
+#: src/apps/qml/OllamaSettingsPage.qml:108
+#, kde-format
+msgid ""
+"Minimum probability a token must have to be considered, relative to the "
+"probability of the most likely token"
+msgstr ""
+"Token hisobga olinişi uçun ega bölişi kerak bölgan minimal ehtimollik (eng "
+"ehtimoliy token ehtimolligiga nisbatan)"
+
+#: src/apps/qml/OllamaSettingsPage.qml:117
+#, kde-format
+msgid "Reset to defaults"
+msgstr "Standart qiymatlarga tiklaş"
+
+#: src/apps/qml/OllamaSettingsPage.qml:119
+#, kde-format
+msgid "Restore all settings to their recommended default values"
+msgstr "Barça sozlamalarni tavsiya etilgan standart qiymatlariga qaytariş"
+
+#: src/core/KLLMInterface.cpp:141
+#, kde-format
+msgctxt "%1 is an URL, %2 an error description"
+msgid "Failed to connect to interface at %1: %2"
+msgstr "%1 manzilidagi interfeysga ulanib bölmadi: %2"
