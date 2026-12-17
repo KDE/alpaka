@@ -12,3 +12,4 @@ macro(add_kllmcore_test _source)
 
 endmacro()
 add_kllmcore_test(kllmconstantstest.cpp)
+add_kllmcore_test(kllmcontexttest.cpp)

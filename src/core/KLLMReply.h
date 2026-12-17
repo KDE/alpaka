@@ -5,7 +5,9 @@
 
 #pragma once
 
+#include "KLLMConstants.h"
 #include "kllmcore_export.h"
+#include <QElapsedTimer>
 #include <QJsonArray>
 #include <QJsonDocument>
 #include <QJsonObject>
@@ -135,7 +137,10 @@ public:
     void abort();
 
 protected:
-    explicit KLLMReply(QNetworkReply *netReply, QObject *parent = nullptr, RequestTypes requestType = RequestTypes::StreamingGenerate);
+    explicit KLLMReply(QNetworkReply *netReply,
+                       QObject *parent = nullptr,
+                       RequestTypes requestType = RequestTypes::StreamingGenerate,
+                       ApiStyle apiStyle = Ollama);
 
     friend class KLLMInterface;
 
@@ -166,9 +171,17 @@ private:
 
     QList<QJsonDocument> m_tokens;
 
+    //! The text carried by a single streamed chunk, empty for chunks that carry none.
+    [[nodiscard]] QString tokenContent(const QJsonDocument &token) const;
+
+    //! Fills m_info and m_replyJson once the stream is complete.
+    void readReplyInfo();
+
     KLLMReplyInfo m_info;
     QJsonObject m_replyJson;
+    QElapsedTimer m_elapsed;
     RequestTypes m_requestType = RequestTypes::StreamingGenerate;
+    ApiStyle m_apiStyle = Ollama;
 
     int m_receivedSize = 0;
     bool m_finished = false;

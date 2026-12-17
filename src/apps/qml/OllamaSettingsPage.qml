@@ -8,22 +8,46 @@ import org.kde.kirigami as Kirigami
 import org.kde.kirigamiaddons.formcard as FormCard
 
 FormCard.FormCardPage {
-    title: i18n("Ollama")
+    id: root
+
+    title: i18n("Provider")
+
+    readonly property bool isOllamaApi: apiStyle.currentIndex === 0
+    readonly property bool isResponsesApi: apiStyle.currentIndex === 2
 
     Component.onCompleted: {
         serverUrl.text = AlpakaSettings.serverUrl;
+        apiKey.text = AlpakaSettings.apiKey;
+        apiStyle.currentIndex = AlpakaSettings.apiStyle;
     }
 
     FormCard.FormCard {
         Layout.topMargin: Kirigami.Units.largeSpacing
         Layout.bottomMargin: Kirigami.Units.largeSpacing
         Layout.fillWidth: true
+        FormCard.FormComboBoxDelegate {
+            id: apiStyle
+            text: i18n("API")
+            description: i18n("The API spoken by the server")
+            model: [i18n("Ollama"), i18n("OpenAI chat completions"), i18n("OpenAI Responses")]
+            onCurrentIndexChanged: AlpakaSettings.apiStyle = currentIndex
+        }
+
         FormCard.FormTextFieldDelegate {
             id: serverUrl
-            label: i18n("Ollama server URL")
+            label: i18n("Server URL")
             placeholderText: "http://localhost:11434"
             inputMethodHints: Qt.ImhUrlCharactersOnly | Qt.ImhNoAutoUppercase
             onTextChanged: AlpakaSettings.serverUrl = text
+        }
+
+        FormCard.FormTextFieldDelegate {
+            id: apiKey
+            label: i18n("API key")
+            description: i18n("Required by hosted services, ignored by most local servers")
+            echoMode: TextInput.Password
+            inputMethodHints: Qt.ImhNoAutoUppercase | Qt.ImhNoPredictiveText | Qt.ImhSensitiveData
+            onTextChanged: AlpakaSettings.apiKey = text
         }
         
         FormCard.FormHeader {
@@ -32,6 +56,7 @@ FormCard.FormCardPage {
 
         FormCard.FormSpinBoxDelegate {
             label: i18n("Context size")
+            visible: root.isOllamaApi
             from: 1
             to: 65536
             value: AlpakaSettings.numCtx
@@ -40,6 +65,7 @@ FormCard.FormCardPage {
 
 	  FormCard.FormSpinBoxDelegate {
             label: i18n("Repeat penalty lookback tokens")
+            visible: root.isOllamaApi
             description: i18n("How far back to look for repeated tokens (0 = disabled, -1 = context size)")
             from: -1
             to: 4096
@@ -49,6 +75,7 @@ FormCard.FormCardPage {
     
         FormDoubleSpinBoxDelegate {
             label: i18n("Repeat penalization factor")
+            visible: root.isOllamaApi
             description: i18n("Sets how strongly to penalize repetitions (0 = disabled)")
             decimals: 1
             realFrom: 0.0
@@ -71,6 +98,7 @@ FormCard.FormCardPage {
     
         FormCard.FormSpinBoxDelegate {
             label: i18n("Seed (-1 = random)")
+            visible: !root.isResponsesApi
             from: -1
             to: 999999999
             value: AlpakaSettings.seed
@@ -87,6 +115,7 @@ FormCard.FormCardPage {
     
         FormCard.FormSpinBoxDelegate {
             label: i18n("Top K")
+            visible: root.isOllamaApi
             from: 0
             to: 500
             value: AlpakaSettings.topK
@@ -105,6 +134,7 @@ FormCard.FormCardPage {
 
         FormDoubleSpinBoxDelegate {
             label: i18n("Min P")
+            visible: root.isOllamaApi
             description: i18n("Minimum probability a token must have to be considered, relative to the probability of the most likely token")
             realFrom: 0.0
             realTo: 1.0

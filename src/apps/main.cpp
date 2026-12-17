@@ -46,7 +46,7 @@ int main(int argc, char *argv[])
     KAboutData about(QStringLiteral("alpaka"),
                      i18n("Alpaka"),
                      QStringLiteral(ALPAKA_VERSION_STRING),
-                     i18n("Ollama client"),
+                     i18n("LLM client"),
                      KAboutLicense::GPL_V3,
                      i18n("© 2023–2025 Loren Burkholder"));
     about.addAuthor(i18n("Loren Burkholder"), i18n("Creator"), QStringLiteral("computersemiexpert@outlook.com"));

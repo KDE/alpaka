@@ -22,17 +22,17 @@ KLLMInterface::KLLMInterface(QObject *parent)
 {
 }
 
-KLLMInterface::KLLMInterface(const QString &ollamaUrl, QObject *parent)
+KLLMInterface::KLLMInterface(const QString &serverUrl, QObject *parent)
     : QObject{parent}
     , m_manager{new QNetworkAccessManager{this}}
-    , m_ollamaUrl{ollamaUrl}
+    , m_serverUrl{serverUrl}
 {
-    if (!m_ollamaUrl.isEmpty())
+    if (!m_serverUrl.isEmpty())
         reload();
 }
 
-KLLMInterface::KLLMInterface(const QUrl &ollamaUrl, QObject *parent)
-    : KLLMInterface{ollamaUrl.toString(), parent}
+KLLMInterface::KLLMInterface(const QUrl &serverUrl, QObject *parent)
+    : KLLMInterface{serverUrl.toString(), parent}
 {
 }
 
@@ -56,7 +56,7 @@ void KLLMInterface::deleteModel(const QString &modelName)
 {
     Q_ASSERT(ready());
 
-    QNetworkRequest req{QUrl::fromUserInput(m_ollamaUrl + QStringLiteral("/api/delete"))};
+    QNetworkRequest req{QUrl::fromUserInput(m_serverUrl + QStringLiteral("/api/delete"))};
     req.setHeader(QNetworkRequest::ContentTypeHeader, QStringLiteral("application/json"));
     QJsonObject data;
     data["name"_L1] = modelName;
@@ -73,33 +73,79 @@ void KLLMInterface::deleteModel(const QString &modelName)
 }
 #endif
 
+QJsonObject KLLMInterface::completionPayload(const KLLMRequest &request) const
+{
+    const auto settings = KLLMCoreSettings::self();
+
+    QJsonObject data;
+    data["model"_L1] = request.model().isEmpty() ? m_models.constFirst() : request.model();
+    data["stream"_L1] = true;
+
+    data[m_apiStyle == OpenAIResponses ? "input"_L1 : "messages"_L1] = request.context()->toJsonArray(m_apiStyle);
+
+    if (m_apiStyle == Ollama) {
+        QJsonObject opts;
+        opts["num_ctx"_L1] = settings->numCtx();
+        opts["repeat_last_n"_L1] = settings->repeatLastN();
+        opts["repeat_penalty"_L1] = settings->repeatPenalty();
+        opts["seed"_L1] = settings->seed();
+        opts["temperature"_L1] = settings->temperature();
+        opts["num_predict"_L1] = settings->numPredict();
+        opts["top_k"_L1] = settings->topK();
+        opts["top_p"_L1] = settings->topP();
+        opts["min_p"_L1] = settings->minP();
+        data["options"_L1] = opts;
+        return data;
+    }
+
+    data["temperature"_L1] = settings->temperature();
+    data["top_p"_L1] = settings->topP();
+
+    if (m_apiStyle == OpenAIResponses) {
+        // Conversations are replayed in full, so there is no reason to have the server keep them.
+        data["store"_L1] = false;
+        if (settings->numPredict() >= 0) {
+            data["max_output_tokens"_L1] = settings->numPredict();
+        }
+        return data;
+    }
+
+    // Without this the final chunk carries no token counts.
+    data["stream_options"_L1] = QJsonObject{{"include_usage"_L1, true}};
+    if (settings->seed() >= 0) {
+        data["seed"_L1] = settings->seed();
+    }
+    if (settings->numPredict() >= 0) {
+        // max_completion_tokens is the newer name, but most compatible servers only read this one.
+        data["max_tokens"_L1] = settings->numPredict();
+    }
+
+    return data;
+}
+
+QNetworkRequest KLLMInterface::networkRequest(const QString &path) const
+{
+    QNetworkRequest req{QUrl::fromUserInput(m_serverUrl + path)};
+    req.setHeader(QNetworkRequest::ContentTypeHeader, QStringLiteral("application/json"));
+    if (!m_apiKey.isEmpty()) {
+        req.setRawHeader("Authorization", "Bearer " + m_apiKey.toUtf8());
+    }
+    return req;
+}
+
 KLLMReply *KLLMInterface::getCompletion(const KLLMRequest &request)
 {
     Q_ASSERT(ready());
 
     qDebug() << "Outgoing request:" << request;
-    QNetworkRequest req{QUrl::fromUserInput(m_ollamaUrl + QStringLiteral("/api/chat"))};
-    req.setHeader(QNetworkRequest::ContentTypeHeader, QStringLiteral("application/json"));
-    QJsonObject data;
-    data["model"_L1] = request.model().isEmpty() ? m_models.constFirst() : request.model();
-    QJsonArray messagesJson = request.context()->toJsonArray();
-    data["messages"_L1] = messagesJson;
 
-    QJsonObject opts;
-    opts["num_ctx"_L1] = KLLMCoreSettings::self()->numCtx();
-    opts["repeat_last_n"_L1] = KLLMCoreSettings::self()->repeatLastN();
-    opts["repeat_penalty"_L1] = KLLMCoreSettings::self()->repeatPenalty();
-    opts["seed"_L1] = KLLMCoreSettings::self()->seed();
-    opts["temperature"_L1] = KLLMCoreSettings::self()->temperature();
-    opts["num_predict"_L1] = KLLMCoreSettings::self()->numPredict();
-    opts["top_k"_L1] = KLLMCoreSettings::self()->topK();
-    opts["top_p"_L1] = KLLMCoreSettings::self()->topP();
-    opts["min_p"_L1] = KLLMCoreSettings::self()->minP();
+    const auto path = m_apiStyle == Ollama ? QStringLiteral("/api/chat")
+        : m_apiStyle == OpenAIResponses    ? QStringLiteral("/v1/responses")
+                                           : QStringLiteral("/v1/chat/completions");
 
-    data["options"_L1] = opts;
     auto buf = new QBuffer{this};
-    buf->setData(QJsonDocument(data).toJson(QJsonDocument::Compact));
-    auto reply = new KLLMReply{m_manager->post(req, buf), this};
+    buf->setData(QJsonDocument(completionPayload(request)).toJson(QJsonDocument::Compact));
+    auto reply = new KLLMReply{m_manager->post(networkRequest(path), buf), this, KLLMReply::RequestTypes::StreamingGenerate, m_apiStyle};
     connect(reply, &KLLMReply::finished, this, [this, reply, buf] {
         Q_EMIT finished(reply->readResponse());
         buf->deleteLater();
@@ -107,12 +153,15 @@ KLLMReply *KLLMInterface::getCompletion(const KLLMRequest &request)
     return reply;
 }
 
+bool KLLMInterface::supportsModelInfo() const
+{
+    return m_apiStyle == Ollama;
+}
+
 KLLMReply *KLLMInterface::getModelInfo(const KLLMRequest &request)
 {
     Q_ASSERT(ready());
-
-    QNetworkRequest req{QUrl::fromUserInput(m_ollamaUrl + QStringLiteral("/api/show"))};
-    req.setHeader(QNetworkRequest::ContentTypeHeader, QStringLiteral("application/json"));
+    Q_ASSERT(supportsModelInfo());
 
     QJsonObject data;
     data["model"_L1] = request.model().isEmpty() ? m_models.constFirst() : request.model();
@@ -120,7 +169,7 @@ KLLMReply *KLLMInterface::getModelInfo(const KLLMRequest &request)
     auto buf = new QBuffer{this};
     buf->setData(QJsonDocument(data).toJson(QJsonDocument::Compact));
 
-    auto reply = new KLLMReply{m_manager->post(req, buf), this, KLLMReply::RequestTypes::Show};
+    auto reply = new KLLMReply{m_manager->post(networkRequest(QStringLiteral("/api/show")), buf), this, KLLMReply::RequestTypes::Show, m_apiStyle};
     connect(reply, &KLLMReply::finished, this, [this, reply, buf] {
         Q_EMIT finished(reply->readResponse());
         buf->deleteLater();
@@ -130,15 +179,14 @@ KLLMReply *KLLMInterface::getModelInfo(const KLLMRequest &request)
 
 void KLLMInterface::reload()
 {
-    if (m_ollamaCheck)
-        disconnect(m_ollamaCheck);
+    if (m_serverCheck)
+        disconnect(m_serverCheck);
 
-    QNetworkRequest req{QUrl::fromUserInput(m_ollamaUrl + QStringLiteral("/api/tags"))};
-    req.setHeader(QNetworkRequest::ContentTypeHeader, QStringLiteral("application/json"));
-    auto rep = m_manager->get(req);
-    m_ollamaCheck = connect(rep, &QNetworkReply::finished, this, [this, rep] {
+    const auto path = m_apiStyle == Ollama ? QStringLiteral("/api/tags") : QStringLiteral("/v1/models");
+    auto rep = m_manager->get(networkRequest(path));
+    m_serverCheck = connect(rep, &QNetworkReply::finished, this, [this, rep] {
         if (rep->error() != QNetworkReply::NoError) {
-            Q_EMIT errorOccurred(i18nc("%1 is an URL, %2 an error description", "Failed to connect to interface at %1: %2", m_ollamaUrl, rep->errorString()));
+            Q_EMIT errorOccurred(i18nc("%1 is an URL, %2 an error description", "Failed to connect to interface at %1: %2", m_serverUrl, rep->errorString()));
             m_hasError = true;
             Q_EMIT readyChanged();
             Q_EMIT hasErrorChanged();
@@ -146,9 +194,11 @@ void KLLMInterface::reload()
         }
 
         const auto json = QJsonDocument::fromJson(rep->readAll());
-        const auto models = json["models"_L1].toArray();
+        const auto ollama = m_apiStyle == Ollama;
+        const auto models = json[ollama ? "models"_L1 : "data"_L1].toArray();
+        m_models.clear();
         for (const QJsonValue &model : models) {
-            m_models.push_back(model["name"_L1].toString());
+            m_models.push_back(model[ollama ? "name"_L1 : "id"_L1].toString());
         }
         Q_EMIT modelsChanged();
 
@@ -159,23 +209,53 @@ void KLLMInterface::reload()
     });
 }
 
-QString KLLMInterface::ollamaUrl() const
+QString KLLMInterface::serverUrl() const
 {
-    return m_ollamaUrl;
+    return m_serverUrl;
 }
 
-void KLLMInterface::setOllamaUrl(const QString &ollamaUrl)
+void KLLMInterface::setServerUrl(const QString &serverUrl)
 {
-    if (m_ollamaUrl == ollamaUrl)
+    if (m_serverUrl == serverUrl)
         return;
-    m_ollamaUrl = ollamaUrl;
-    Q_EMIT ollamaUrlChanged();
+    m_serverUrl = serverUrl;
+    Q_EMIT serverUrlChanged();
     reload();
 }
 
-void KLLMInterface::setOllamaUrl(const QUrl &ollamaUrl)
+void KLLMInterface::setServerUrl(const QUrl &serverUrl)
 {
-    setOllamaUrl(ollamaUrl.toString());
+    setServerUrl(serverUrl.toString());
+}
+
+ApiStyle KLLMInterface::apiStyle() const
+{
+    return m_apiStyle;
+}
+
+void KLLMInterface::setApiStyle(ApiStyle apiStyle)
+{
+    if (m_apiStyle == apiStyle)
+        return;
+    m_apiStyle = apiStyle;
+    Q_EMIT apiStyleChanged();
+    if (!m_serverUrl.isEmpty())
+        reload();
+}
+
+QString KLLMInterface::apiKey() const
+{
+    return m_apiKey;
+}
+
+void KLLMInterface::setApiKey(const QString &apiKey)
+{
+    if (m_apiKey == apiKey)
+        return;
+    m_apiKey = apiKey;
+    Q_EMIT apiKeyChanged();
+    if (!m_serverUrl.isEmpty())
+        reload();
 }
 
 #include "moc_KLLMInterface.cpp"

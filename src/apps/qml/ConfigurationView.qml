@@ -21,7 +21,7 @@ KirigamiSettings.ConfigurationView {
         },
         KirigamiSettings.ConfigurationModule {
             moduleId: "ollama_settings"
-            text: i18n("Ollama")
+            text: i18n("Provider")
             page: () => Qt.createComponent("org.kde.alpaka", "OllamaSettingsPage")
         }
     ]

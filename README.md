@@ -6,7 +6,7 @@ SPDX-License-Identifier: CC0-1.0
 
 # Alpaka
 
-Alpaka is a client for Ollama built with Kirigami.
+Alpaka is a client for LLM wrappers (like Ollama) built with Kirigami.
 
 ## Getting started
 

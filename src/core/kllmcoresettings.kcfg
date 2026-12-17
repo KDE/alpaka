@@ -73,6 +73,18 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
     <entry name="Model" type="String">
       <label>The model used to generate responses</label>
     </entry>
+    <entry name="ApiStyle" type="Enum">
+      <label>The API the server speaks</label>
+      <choices>
+        <choice name="Ollama"/>
+        <choice name="OpenAIChat"/>
+        <choice name="OpenAIResponses"/>
+      </choices>
+      <default>Ollama</default>
+    </entry>
+    <entry name="ApiKey" type="Password">
+      <label>The bearer token sent to the server, if it requires one</label>
+    </entry>
     <entry name="ShowDebugInfo" type="bool">
       <label>Show debug information</label>
       <default>false</default>

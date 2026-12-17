@@ -20,7 +20,10 @@ ChatModel::ChatModel(QObject *parent)
 {
     auto settings = KLLMCoreSettings::self();
 
-    m_llm->setOllamaUrl(settings->serverUrl());
+    // Set before the URL, so the first connection is made with the right API.
+    m_llm->setApiStyle(static_cast<ApiStyle>(settings->apiStyle()));
+    m_llm->setApiKey(settings->apiKey());
+    m_llm->setServerUrl(settings->serverUrl());
 
     m_context->addSystemMessage(KLLMCoreSettings::systemPrompt());
 
@@ -36,7 +39,15 @@ ChatModel::ChatModel(QObject *parent)
     });
 
     connect(KLLMCoreSettings::self(), &KLLMCoreSettings::ServerUrlChanged, this, [this] {
-        m_llm->setOllamaUrl(KLLMCoreSettings::serverUrl());
+        m_llm->setServerUrl(KLLMCoreSettings::serverUrl());
+    });
+
+    connect(KLLMCoreSettings::self(), &KLLMCoreSettings::ApiStyleChanged, this, [this] {
+        m_llm->setApiStyle(static_cast<ApiStyle>(KLLMCoreSettings::apiStyle()));
+    });
+
+    connect(KLLMCoreSettings::self(), &KLLMCoreSettings::ApiKeyChanged, this, [this] {
+        m_llm->setApiKey(KLLMCoreSettings::apiKey());
     });
 
     auto setDefaultModelConnection = new QMetaObject::Connection;
@@ -155,6 +166,10 @@ void ChatModel::sendMessage(const QString &message)
 
 void ChatModel::getModelInfo()
 {
+    if (!m_llm->supportsModelInfo()) {
+        return;
+    }
+
     KLLMRequest req{new KLLMContext{this}};
     req.setModel(KLLMCoreSettings::model());
 

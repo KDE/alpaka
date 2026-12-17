@@ -13,38 +13,41 @@
 using namespace Qt::StringLiterals;
 using namespace KLLMCore;
 
-KLLMReply::KLLMReply(QNetworkReply *netReply, QObject *parent, RequestTypes requestType)
+namespace
+{
+// Unwraps a server sent event line, skipping keep alives and the end of stream marker.
+QByteArray serverSentEventPayload(const QByteArray &line)
+{
+    const auto trimmed = line.trimmed();
+    if (!trimmed.startsWith("data:")) {
+        return {};
+    }
+
+    const auto payload = trimmed.mid(5).trimmed();
+    return payload == "[DONE]" ? QByteArray{} : payload;
+}
+}
+
+KLLMReply::KLLMReply(QNetworkReply *netReply, QObject *parent, RequestTypes requestType, ApiStyle apiStyle)
     : QObject{parent}
     , m_reply{netReply}
     , m_requestType{requestType}
+    , m_apiStyle{apiStyle}
 {
+    m_elapsed.start();
     connect(m_reply, &QNetworkReply::finished, m_reply, [this] {
         // Normally, we could assume that the tokens will never be empty once the request finishes, but it could be possible
         // that the request failed and we have no tokens to parse.
         if (!m_aborted && m_requestType == RequestTypes::StreamingGenerate && !m_tokens.empty()) {
-            const auto finalResponse = m_tokens.constLast();
-            m_info.doneReason = finalResponse["done_reason"_L1].toVariant().toString();
-            m_info.messageRole = finalResponse["message"_L1]["role"_L1].toVariant().toString();
-            m_info.totalDuration = std::chrono::nanoseconds{finalResponse["total_duration"_L1].toVariant().toULongLong()};
-            m_info.loadDuration = std::chrono::nanoseconds{finalResponse["load_duration"_L1].toVariant().toULongLong()};
-            m_info.promptEvalTokenCount = finalResponse["prompt_eval_count"_L1].toVariant().toULongLong();
-            m_info.promptEvalDuration = std::chrono::nanoseconds{finalResponse["prompt_eval_duration"_L1].toVariant().toULongLong()};
-            m_info.tokenCount = finalResponse["eval_count"_L1].toVariant().toULongLong();
-            m_info.duration = std::chrono::nanoseconds{finalResponse["eval_duration"_L1].toVariant().toULongLong()};
-            m_replyJson = finalResponse["message"_L1].toObject();
-            QString messageContent;
-            for (const auto &tok : m_tokens)
-                messageContent += tok["message"_L1]["content"_L1].toString();
-
-            m_replyJson["content"_L1] = messageContent;
+            readReplyInfo();
         }
 
-        qCDebug(KLLMCORE_LOG) << "Ollama response finished";
+        qCDebug(KLLMCORE_LOG) << "Response finished";
         m_finished = true;
         Q_EMIT finished();
     });
     connect(m_reply, &QNetworkReply::errorOccurred, m_reply, [](QNetworkReply::NetworkError e) {
-        qCDebug(KLLMCORE_LOG) << "Ollama HTTP error:" << e;
+        qCDebug(KLLMCORE_LOG) << "HTTP error:" << e;
     });
     connect(m_reply, &QNetworkReply::downloadProgress, m_reply, [this](qint64 received, qint64 /*total*/) {
         if (m_aborted)
@@ -65,7 +68,14 @@ KLLMReply::KLLMReply(QNetworkReply *netReply, QObject *parent, RequestTypes requ
 
             m_tokens.reserve(completeTokens.count());
             for (const auto &tok : std::as_const(completeTokens)) {
-                m_tokens.append(QJsonDocument::fromJson(tok));
+                const auto payload = m_apiStyle == Ollama ? tok : serverSentEventPayload(tok);
+                if (payload.isEmpty()) {
+                    continue;
+                }
+                const auto parsed = QJsonDocument::fromJson(payload);
+                if (!parsed.isNull()) {
+                    m_tokens.append(parsed);
+                }
             }
             break;
         }
@@ -88,11 +98,65 @@ QString KLLMReply::readResponse() const
         break;
     case RequestTypes::StreamingGenerate:
         for (const auto &tok : m_tokens)
-            ret += tok["message"_L1]["content"_L1].toString();
+            ret += tokenContent(tok);
         break;
     }
 
     return ret;
+}
+
+QString KLLMReply::tokenContent(const QJsonDocument &token) const
+{
+    switch (m_apiStyle) {
+    case Ollama:
+        return token["message"_L1]["content"_L1].toString();
+    case OpenAIChat:
+        return token["choices"_L1][0]["delta"_L1]["content"_L1].toString();
+    case OpenAIResponses:
+        return token["type"_L1].toString() == "response.output_text.delta"_L1 ? token["delta"_L1].toString() : QString{};
+    }
+
+    return {};
+}
+
+void KLLMReply::readReplyInfo()
+{
+    if (m_apiStyle == Ollama) {
+        const auto finalResponse = m_tokens.constLast();
+        m_info.doneReason = finalResponse["done_reason"_L1].toVariant().toString();
+        m_info.messageRole = finalResponse["message"_L1]["role"_L1].toVariant().toString();
+        m_info.totalDuration = std::chrono::nanoseconds{finalResponse["total_duration"_L1].toVariant().toULongLong()};
+        m_info.loadDuration = std::chrono::nanoseconds{finalResponse["load_duration"_L1].toVariant().toULongLong()};
+        m_info.promptEvalTokenCount = finalResponse["prompt_eval_count"_L1].toVariant().toULongLong();
+        m_info.promptEvalDuration = std::chrono::nanoseconds{finalResponse["prompt_eval_duration"_L1].toVariant().toULongLong()};
+        m_info.tokenCount = finalResponse["eval_count"_L1].toVariant().toULongLong();
+        m_info.duration = std::chrono::nanoseconds{finalResponse["eval_duration"_L1].toVariant().toULongLong()};
+        m_replyJson = finalResponse["message"_L1].toObject();
+        m_replyJson["content"_L1] = readResponse();
+        return;
+    }
+
+    // Both OpenAI APIs spread the closing fields over the last chunks, so keep the latest of each.
+    const bool responses = m_apiStyle == OpenAIResponses;
+    for (const auto &tok : std::as_const(m_tokens)) {
+        const auto usage = responses ? tok["response"_L1]["usage"_L1] : tok["usage"_L1];
+        if (usage.isObject()) {
+            m_info.promptEvalTokenCount = usage[responses ? "input_tokens"_L1 : "prompt_tokens"_L1].toInt();
+            m_info.tokenCount = usage[responses ? "output_tokens"_L1 : "completion_tokens"_L1].toInt();
+        }
+
+        const auto reason = responses ? tok["response"_L1]["status"_L1] : tok["choices"_L1][0]["finish_reason"_L1];
+        if (reason.isString()) {
+            m_info.doneReason = reason.toString();
+        }
+    }
+
+    // Neither OpenAI API reports timings, so measure the round trip instead.
+    m_info.totalDuration = std::chrono::milliseconds{m_elapsed.elapsed()};
+    m_info.duration = m_info.totalDuration;
+    m_info.messageRole = QStringLiteral("assistant");
+    m_replyJson["role"_L1] = m_info.messageRole;
+    m_replyJson["content"_L1] = readResponse();
 }
 
 const KLLMReplyInfo &KLLMReply::info() const

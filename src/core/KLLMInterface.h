@@ -7,8 +7,10 @@
 
 #include "kllmcore_export.h"
 
+#include "KLLMConstants.h"
 #include "KLLMReply.h"
 #include "KLLMRequest.h"
+#include <QNetworkRequest>
 class QNetworkAccessManager;
 namespace KLLMCore
 {
@@ -35,7 +37,8 @@ class KLLMCORE_EXPORT KLLMInterface : public QObject
     Q_PROPERTY(bool ready READ ready NOTIFY readyChanged FINAL)
     Q_PROPERTY(bool hasError READ hasError NOTIFY hasErrorChanged FINAL)
     Q_PROPERTY(QStringList models READ models NOTIFY modelsChanged FINAL)
-    Q_PROPERTY(QString ollamaUrl READ ollamaUrl WRITE setOllamaUrl NOTIFY ollamaUrlChanged FINAL)
+    Q_PROPERTY(QString serverUrl READ serverUrl WRITE setServerUrl NOTIFY serverUrlChanged FINAL)
+    Q_PROPERTY(bool supportsModelInfo READ supportsModelInfo NOTIFY apiStyleChanged FINAL)
 
 public:
     /**
@@ -45,18 +48,18 @@ public:
     explicit KLLMInterface(QObject *parent = nullptr);
 
     /**
-     * @brief Creates a KLLMInterface with the url set to \a ollamaUrl.
-     * @param ollamaUrl The URL to the Ollama instance.
+     * @brief Creates a KLLMInterface with the url set to \a serverUrl.
+     * @param serverUrl The URL to the instance serving the LLM.
      * @param parent The parent QObject.
      */
-    explicit KLLMInterface(const QString &ollamaUrl, QObject *parent = nullptr);
+    explicit KLLMInterface(const QString &serverUrl, QObject *parent = nullptr);
 
     /**
-     * @brief Creates a KLLMInterface with the url set to \a ollamaUrl.
-     * @param ollamaUrl The URL to the Ollama instance.
+     * @brief Creates a KLLMInterface with the url set to \a serverUrl.
+     * @param serverUrl The URL to the LLM server instance.
      * @param parent The parent QObject.
      */
-    explicit KLLMInterface(const QUrl &ollamaUrl, QObject *parent = nullptr);
+    explicit KLLMInterface(const QUrl &serverUrl, QObject *parent = nullptr);
 
     /**
      * @brief Check whether the interface is ready.
@@ -91,26 +94,53 @@ public:
     [[nodiscard]] QStringList models() const;
 
     /**
-     * @brief Get the URL to the Ollama instance.
-     * @return The URL for the Ollama instance.
+     * @brief Get the URL to the LLM server instance.
+     * @return The URL for the LLM server instance.
      */
-    [[nodiscard]] QString ollamaUrl() const;
+    [[nodiscard]] QString serverUrl() const;
 
     /**
-     * @brief Set the URL to the Ollama instance.
+     * @brief Set the URL to the LLM server instance.
      *
-     * Since Ollama is a self-hostable service, users may wish to use different instances. Use this function to set the URL to the desired instance. It should
+     * LLM servers can be self-hosted, users may wish to use different instances. Use this function to set the URL to the desired instance. It should
      * \a not contain the \c /api portion of the URL.
      *
-     * @param ollamaUrl The new URL for the Ollama instance.
+     * @param serverUrl The new URL for the LLM server instance.
      */
-    void setOllamaUrl(const QString &ollamaUrl);
+    void setServerUrl(const QString &serverUrl);
 
     /**
-     * @brief A convenience overload of setOllamaUrl() that takes a QUrl.
-     * @param ollamaUrl The new URL for the Ollama instance.
+     * @brief A convenience overload of setServerUrl() that takes a QUrl.
+     * @param serverUrl The new URL for the LLM server instance.
      */
-    void setOllamaUrl(const QUrl &ollamaUrl);
+    void setServerUrl(const QUrl &serverUrl);
+
+    /**
+     * @brief Get the API the server is addressed with.
+     */
+    [[nodiscard]] ApiStyle apiStyle() const;
+
+    /**
+     * @brief Set the API the server is addressed with.
+     *
+     * Only the Ollama style carries the advanced generation parameters.
+     */
+    void setApiStyle(ApiStyle apiStyle);
+
+    /**
+     * @brief Get the bearer token sent to the server.
+     */
+    [[nodiscard]] QString apiKey() const;
+
+    /**
+     * @brief Set the bearer token sent to the server, empty to send no authorization header.
+     */
+    void setApiKey(const QString &apiKey);
+
+    /**
+     * @brief Whether the server can report model info, which only the Ollama API does.
+     */
+    [[nodiscard]] bool supportsModelInfo() const;
 
 public Q_SLOTS:
     /**
@@ -140,7 +170,7 @@ public Q_SLOTS:
     KLLMReply *getCompletion(const KLLMRequest &request);
 
     /**
-     * @brief Request model info from Ollama.
+     * @brief Request model info from the LLM server.
      *
      * Calling this function starts a request to the LLM backend. You should use the returned KLLMReply pointer to track the
      * status of the LLM's response. Once the KLLMReply emits KLLMReply::finished(), it is your responsibility to either
@@ -168,7 +198,9 @@ Q_SIGNALS:
     void readyChanged();
     void hasErrorChanged();
     void modelsChanged();
-    void ollamaUrlChanged();
+    void serverUrlChanged();
+    void apiStyleChanged();
+    void apiKeyChanged();
 
     /**
      * @brief An error occurred while communicating with the interface.
@@ -177,11 +209,19 @@ Q_SIGNALS:
     void errorOccurred(const QString &message);
 
 private:
+    //! The request body for getCompletion(), shaped for the current API style.
+    [[nodiscard]] QJsonObject completionPayload(const KLLMRequest &request) const;
+
+    //! A request for \a path, carrying the API key when there is one.
+    [[nodiscard]] QNetworkRequest networkRequest(const QString &path) const;
+
     QNetworkAccessManager *const m_manager;
     QStringList m_models;
     bool m_ready = false;
     bool m_hasError = false;
-    QString m_ollamaUrl;
-    QMetaObject::Connection m_ollamaCheck;
+    QString m_serverUrl;
+    QString m_apiKey;
+    ApiStyle m_apiStyle = Ollama;
+    QMetaObject::Connection m_serverCheck;
 };
 }

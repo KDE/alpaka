@@ -4,6 +4,7 @@
 
 #pragma once
 
+#include "KLLMConstants.h"
 #include "kllmcore_export.h"
 #include <KLocalizedString>
 #include <QJsonArray>
@@ -15,6 +16,19 @@
 namespace KLLMCore
 {
 /**
+ * @brief An image attached to a message, kept base64 encoded as every API expects it that way.
+ */
+struct KLLMCORE_EXPORT KLLMImage {
+    QString mimeType;
+    QByteArray base64;
+
+    /**
+     * @brief The image as a data URI, the form used by the OpenAI APIs.
+     */
+    [[nodiscard]] QString toDataUri() const;
+};
+
+/**
  * @brief The KLLMMessage class keeps data of each message.
  *
  * Model options like 'thinking' should be placed in this class
@@ -24,12 +38,16 @@ class KLLMCORE_EXPORT KLLMMessage
 public:
     QString role;
     QString content;
-    QVector<QByteArray> images;
+    QVector<KLLMImage> images;
 
     KLLMMessage() = default;
 
-    KLLMMessage(const QString &role, const QString &content, const QVector<QByteArray> &images = {});
-    QJsonObject toJson() const;
+    KLLMMessage(const QString &role, const QString &content, const QVector<KLLMImage> &images = {});
+
+    /**
+     * @brief Serializes the message in the format expected by \a style.
+     */
+    [[nodiscard]] QJsonObject toJson(ApiStyle style = Ollama) const;
 };
 /**
  * @brief The KLLMContent class provides a container for history of messages sent and received.
@@ -59,13 +77,13 @@ public:
 
     [[nodiscard]] bool isEmpty() const;
 
-    [[nodiscard]] QJsonArray toJsonArray() const;
+    [[nodiscard]] QJsonArray toJsonArray(ApiStyle style = Ollama) const;
 
     [[nodiscard]] QJsonDocument toJsonDocument() const;
 
 private:
     QVector<KLLMMessage> m_messages;
-    QString parseMentions(const QString &message, QVector<QByteArray> &imagesOut);
-    void handleFileUrl(const QUrl &url, QString &replacement, QString &error, QVector<QByteArray> &imagesOut);
+    QString parseMentions(const QString &message, QVector<KLLMImage> &imagesOut);
+    void handleFileUrl(const QUrl &url, QString &replacement, QString &error, QVector<KLLMImage> &imagesOut);
 };
 }

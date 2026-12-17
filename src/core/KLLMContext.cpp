@@ -16,7 +16,7 @@ KLLMContext::KLLMContext(QObject *parent)
 {
 }
 
-void KLLMContext::handleFileUrl(const QUrl &url, QString &replacement, QString &error, QVector<QByteArray> &imagesOut)
+void KLLMContext::handleFileUrl(const QUrl &url, QString &replacement, QString &error, QVector<KLLMImage> &imagesOut)
 {
     const QString localPath = url.toLocalFile();
     QFileInfo info(localPath);
@@ -53,7 +53,7 @@ void KLLMContext::handleFileUrl(const QUrl &url, QString &replacement, QString &
     }
 
     if (mime.name().startsWith(QStringLiteral("image/"))) {
-        imagesOut.append(file.readAll().toBase64());
+        imagesOut.append(KLLMImage{mime.name(), file.readAll().toBase64()});
         return;
     }
 
@@ -69,7 +69,7 @@ void KLLMContext::handleFileUrl(const QUrl &url, QString &replacement, QString &
     return;
 }
 
-QString KLLMContext::parseMentions(const QString &message, QVector<QByteArray> &imagesOut)
+QString KLLMContext::parseMentions(const QString &message, QVector<KLLMImage> &imagesOut)
 {
     QString result = message;
 
@@ -127,7 +127,7 @@ QString KLLMContext::parseMentions(const QString &message, QVector<QByteArray> &
 
 void KLLMContext::addUserMessage(const QString &content)
 {
-    QVector<QByteArray> extractedImages;
+    QVector<KLLMImage> extractedImages;
     QString parsedContent = parseMentions(content, extractedImages);
     m_messages.append(KLLMMessage("user"_L1, parsedContent, extractedImages));
 }
@@ -162,11 +162,11 @@ bool KLLMContext::isEmpty() const
     return m_messages.isEmpty();
 }
 
-QJsonArray KLLMContext::toJsonArray() const
+QJsonArray KLLMContext::toJsonArray(ApiStyle style) const
 {
     QJsonArray array;
     for (const auto &msg : m_messages)
-        array.append(msg.toJson());
+        array.append(msg.toJson(style));
     return array;
 }
 
@@ -175,27 +175,53 @@ QJsonDocument KLLMContext::toJsonDocument() const
     return QJsonDocument(toJsonArray());
 }
 
-KLLMMessage::KLLMMessage(const QString &role, const QString &content, const QVector<QByteArray> &images)
+QString KLLMImage::toDataUri() const
+{
+    return QStringLiteral("data:%1;base64,%2").arg(mimeType, QString::fromUtf8(base64));
+}
+
+KLLMMessage::KLLMMessage(const QString &role, const QString &content, const QVector<KLLMImage> &images)
     : role(role)
     , content(content)
     , images(images)
 {
 }
 
-QJsonObject KLLMMessage::toJson() const
+QJsonObject KLLMMessage::toJson(ApiStyle style) const
 {
     QJsonObject obj;
-
     obj.insert("role"_L1, role);
-    obj.insert("content"_L1, content);
+    if (style == OpenAIResponses)
+        obj.insert("type"_L1, "message"_L1);
 
-    if (!images.isEmpty()) {
-        QJsonArray imageArray;
-        for (const QByteArray &img : images)
-            imageArray.append(QString::fromUtf8(img));
+    if (style == Ollama) {
+        obj.insert("content"_L1, content);
+        if (!images.isEmpty()) {
+            QJsonArray imageArray;
+            for (const auto &img : images)
+                imageArray.append(QString::fromUtf8(img.base64));
 
-        obj.insert("images"_L1, imageArray);
+            obj.insert("images"_L1, imageArray);
+        }
+        return obj;
     }
+
+    if (images.isEmpty()) {
+        obj.insert("content"_L1, content);
+        return obj;
+    }
+
+    const bool responses = style == OpenAIResponses;
+    QJsonArray parts;
+    parts.append(QJsonObject{{"type"_L1, responses ? "input_text"_L1 : "text"_L1}, {"text"_L1, content}});
+    for (const auto &img : images) {
+        if (responses) {
+            parts.append(QJsonObject{{"type"_L1, "input_image"_L1}, {"image_url"_L1, img.toDataUri()}});
+        } else {
+            parts.append(QJsonObject{{"type"_L1, "image_url"_L1}, {"image_url"_L1, QJsonObject{{"url"_L1, img.toDataUri()}}}});
+        }
+    }
+    obj.insert("content"_L1, parts);
 
     return obj;
 }
