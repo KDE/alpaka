@@ -92,6 +92,11 @@ QString KLLMReply::readResponse() const
     QString ret;
     switch (m_requestType) {
     case RequestTypes::Show:
+        // A failed or unparsable /api/show response leaves no token behind to read the fields from.
+        if (m_tokens.isEmpty()) {
+            return {};
+        }
+
         ret += QString::fromLatin1("## Template: \n```\n") + m_tokens.constFirst()["template"_L1].toString() + QString::fromLatin1("\n```\n");
         ret += QString::fromLatin1("## Modelfile: \n```\n") + m_tokens.constFirst()["modelfile"_L1].toString() + QString::fromLatin1("\n```\n");
         ret += QString::fromLatin1("## Parameters: \n```\n") + m_tokens.constFirst()["parameters"_L1].toString() + QString::fromLatin1("\n```\n");
