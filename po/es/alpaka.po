@@ -8,7 +8,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: alpaka\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-09-12 00:48+0000\n"
+"POT-Creation-Date: 2026-12-18 01:09+0000\n"
 "PO-Revision-Date: 2026-09-13 00:07+0100\n"
 "Last-Translator: Eloy Cuadra <ecuadra@eloihr.net>\n"
 "Language-Team: Spanish <kde-l10n-es@kde.org>\n"
@@ -29,7 +29,7 @@ msgctxt "EMAIL OF TRANSLATORS"
 msgid "Your emails"
 msgstr "ecuadra@eloihr.net"
 
-#: src/apps/ChatModel.cpp:164
+#: src/apps/ChatModel.cpp:179
 #, kde-format
 msgid "Show model info."
 msgstr "Mostrar información del modelo."
@@ -41,8 +41,9 @@ msgid "Alpaka"
 msgstr "Alpaka"
 
 #: src/apps/main.cpp:49
-#, kde-format
-msgid "Ollama client"
+#, fuzzy, kde-format
+#| msgid "Ollama client"
+msgid "LLM client"
 msgstr "Cliente de Ollama"
 
 #: src/apps/main.cpp:51
@@ -115,22 +116,25 @@ msgctxt "@action:button"
 msgid "Info"
 msgstr "Información"
 
-#: src/apps/qml/ChatView.qml:280
+#: src/apps/qml/ChatView.qml:281
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Interface Not Found"
 msgstr "Interfaz no encontrada"
 
-#: src/apps/qml/ChatView.qml:281
-#, kde-format
+#: src/apps/qml/ChatView.qml:282
+#, fuzzy, kde-format
+#| msgid ""
+#| "Make sure Ollama is installed and is running. Visit the project's website "
+#| "for setup information."
 msgid ""
-"Make sure Ollama is installed and is running. Visit the project's website "
-"for setup information."
+"Make sure a supported LLM wrapper is installed and is running. Visit the "
+"project's website for setup information."
 msgstr ""
 "Asegúrese de que Ollama está instalado y en ejecución. Visite la web del "
 "proyecto para obtener información sobre su configuración."
 
-#: src/apps/qml/ChatView.qml:284
+#: src/apps/qml/ChatView.qml:285
 #, kde-format
 msgctxt "@action:button"
 msgid "Visit Website"
@@ -147,10 +151,10 @@ msgstr "General"
 msgid "LLM"
 msgstr "LLM"
 
-#: src/apps/qml/ConfigurationView.qml:24 src/apps/qml/OllamaSettingsPage.qml:11
+#: src/apps/qml/ConfigurationView.qml:24 src/apps/qml/OllamaSettingsPage.qml:13
 #, kde-format
-msgid "Ollama"
-msgstr "Ollama"
+msgid "Provider"
+msgstr ""
 
 #: src/apps/qml/GeneralSettingsPage.qml:16
 #, kde-format
@@ -201,27 +205,63 @@ msgctxt "'toks' is short for 'tokens'"
 msgid "%1 tok/s · %2 tokens · %3 seconds"
 msgstr "%1 tok/s · %2 tokens · %3 segundos"
 
-#: src/apps/qml/OllamaSettingsPage.qml:23
+#: src/apps/qml/OllamaSettingsPage.qml:30
 #, kde-format
-msgid "Ollama server URL"
+msgid "API"
+msgstr ""
+
+#: src/apps/qml/OllamaSettingsPage.qml:31
+#, kde-format
+msgid "The API spoken by the server"
+msgstr ""
+
+#: src/apps/qml/OllamaSettingsPage.qml:32
+#, kde-format
+msgid "Ollama"
+msgstr "Ollama"
+
+#: src/apps/qml/OllamaSettingsPage.qml:32
+#, kde-format
+msgid "OpenAI chat completions"
+msgstr ""
+
+#: src/apps/qml/OllamaSettingsPage.qml:32
+#, kde-format
+msgid "OpenAI Responses"
+msgstr ""
+
+#: src/apps/qml/OllamaSettingsPage.qml:38
+#, fuzzy, kde-format
+#| msgid "Ollama server URL"
+msgid "Server URL"
 msgstr "URL del servidor Ollama"
 
-#: src/apps/qml/OllamaSettingsPage.qml:30
+#: src/apps/qml/OllamaSettingsPage.qml:46
+#, kde-format
+msgid "API key"
+msgstr ""
+
+#: src/apps/qml/OllamaSettingsPage.qml:47
+#, kde-format
+msgid "Required by hosted services, ignored by most local servers"
+msgstr ""
+
+#: src/apps/qml/OllamaSettingsPage.qml:54
 #, kde-format
 msgid "Advanced Parameters"
 msgstr "Parámetros avanzados"
 
-#: src/apps/qml/OllamaSettingsPage.qml:34
+#: src/apps/qml/OllamaSettingsPage.qml:58
 #, kde-format
 msgid "Context size"
 msgstr "Tamaño del contexto"
 
-#: src/apps/qml/OllamaSettingsPage.qml:42
+#: src/apps/qml/OllamaSettingsPage.qml:67
 #, kde-format
 msgid "Repeat penalty lookback tokens"
 msgstr "Repetir tókenes de penalización retrospectiva"
 
-#: src/apps/qml/OllamaSettingsPage.qml:43
+#: src/apps/qml/OllamaSettingsPage.qml:69
 #, kde-format
 msgid ""
 "How far back to look for repeated tokens (0 = disabled, -1 = context size)"
@@ -229,50 +269,50 @@ msgstr ""
 "¿Hasta dónde se debe retroceder para buscar tókenes repetidos? (0 = "
 "desactivado, -1 = tamaño del contexto)."
 
-#: src/apps/qml/OllamaSettingsPage.qml:51
+#: src/apps/qml/OllamaSettingsPage.qml:77
 #, kde-format
 msgid "Repeat penalization factor"
 msgstr "Repetir factor de penalización"
 
-#: src/apps/qml/OllamaSettingsPage.qml:52
+#: src/apps/qml/OllamaSettingsPage.qml:79
 #, kde-format
 msgid "Sets how strongly to penalize repetitions (0 = disabled)"
 msgstr ""
 "Define la intensidad con la que se penalizan las repeticiones (0 = "
 "desactivado)."
 
-#: src/apps/qml/OllamaSettingsPage.qml:62
+#: src/apps/qml/OllamaSettingsPage.qml:89
 #, kde-format
 msgid "Temperature"
 msgstr "Temperatura"
 
-#: src/apps/qml/OllamaSettingsPage.qml:63
+#: src/apps/qml/OllamaSettingsPage.qml:90
 #, kde-format
 msgid "Higher = more creative/random, lower = more focused/deterministic"
 msgstr ""
 "Más alta = más creativa/aleatoria, más baja = más focalizada/determinista."
 
-#: src/apps/qml/OllamaSettingsPage.qml:73
+#: src/apps/qml/OllamaSettingsPage.qml:100
 #, kde-format
 msgid "Seed (-1 = random)"
 msgstr "Semilla (-1 = aleatoria)"
 
-#: src/apps/qml/OllamaSettingsPage.qml:81
+#: src/apps/qml/OllamaSettingsPage.qml:109
 #, kde-format
 msgid "Maximum tokens to predict (-1 = unlimited)"
 msgstr "Número máximo de tókenes a predecir (-1 = ilimitado)"
 
-#: src/apps/qml/OllamaSettingsPage.qml:89
+#: src/apps/qml/OllamaSettingsPage.qml:117
 #, kde-format
 msgid "Top K"
 msgstr "K superior"
 
-#: src/apps/qml/OllamaSettingsPage.qml:97
+#: src/apps/qml/OllamaSettingsPage.qml:126
 #, kde-format
 msgid "Top P"
 msgstr "P superior"
 
-#: src/apps/qml/OllamaSettingsPage.qml:98
+#: src/apps/qml/OllamaSettingsPage.qml:127
 #, kde-format
 msgid ""
 "Nucleus sampling – consider tokens that make up this cumulative probability"
@@ -280,12 +320,12 @@ msgstr ""
 "Muestreo de núcleo (considerar los tókenes que componen esta probabilidad "
 "acumulativa)."
 
-#: src/apps/qml/OllamaSettingsPage.qml:107
+#: src/apps/qml/OllamaSettingsPage.qml:136
 #, kde-format
 msgid "Min P"
 msgstr "P mínima"
 
-#: src/apps/qml/OllamaSettingsPage.qml:108
+#: src/apps/qml/OllamaSettingsPage.qml:138
 #, kde-format
 msgid ""
 "Minimum probability a token must have to be considered, relative to the "
@@ -294,18 +334,18 @@ msgstr ""
 "Probabilidad mínima que debe tener un token para ser considerado, en "
 "relación con la probabilidad del token más probable."
 
-#: src/apps/qml/OllamaSettingsPage.qml:117
+#: src/apps/qml/OllamaSettingsPage.qml:147
 #, kde-format
 msgid "Reset to defaults"
 msgstr "Restaurar valores predeterminados"
 
-#: src/apps/qml/OllamaSettingsPage.qml:119
+#: src/apps/qml/OllamaSettingsPage.qml:149
 #, kde-format
 msgid "Restore all settings to their recommended default values"
 msgstr ""
 "Restaurar todos los ajustes a sus valores predeterminados recomendados."
 
-#: src/core/KLLMInterface.cpp:141
+#: src/core/KLLMInterface.cpp:189
 #, kde-format
 msgctxt "%1 is an URL, %2 an error description"
 msgid "Failed to connect to interface at %1: %2"
