@@ -45,8 +45,8 @@ FormCard.FormCardPage {
                     activeFocusOnTab: false
                     wrapMode: TextEdit.Wrap
 
-                    onTextChanged: editingFinished()
-                    onEditingFinished: AlpakaSettings.systemPrompt = text
+                    // TextArea declares editingFinished but never emits it, so the prompt is committed on blur instead.
+                    onActiveFocusChanged: if (!activeFocus) AlpakaSettings.systemPrompt = text
 
                     Accessible.name: textLabel.text
                     Layout.fillWidth: true

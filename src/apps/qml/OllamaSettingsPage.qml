@@ -38,7 +38,7 @@ FormCard.FormCardPage {
             label: i18n("Server URL")
             placeholderText: "http://localhost:11434"
             inputMethodHints: Qt.ImhUrlCharactersOnly | Qt.ImhNoAutoUppercase
-            onTextChanged: AlpakaSettings.serverUrl = text
+            onEditingFinished: AlpakaSettings.serverUrl = text
         }
 
         FormCard.FormTextFieldDelegate {
@@ -47,7 +47,7 @@ FormCard.FormCardPage {
             description: i18n("Required by hosted services, ignored by most local servers")
             echoMode: TextInput.Password
             inputMethodHints: Qt.ImhNoAutoUppercase | Qt.ImhNoPredictiveText | Qt.ImhSensitiveData
-            onTextChanged: AlpakaSettings.apiKey = text
+            onEditingFinished: AlpakaSettings.apiKey = text
         }
         
         FormCard.FormHeader {
