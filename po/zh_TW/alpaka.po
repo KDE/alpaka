@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: alpaka\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-09-12 00:48+0000\n"
+"POT-Creation-Date: 2026-12-18 01:09+0000\n"
 "PO-Revision-Date: 2026-09-16 23:35+0900\n"
 "Last-Translator: Kisaragi Hiu <mail@kisaragi-hiu.com>\n"
 "Language-Team: Traditional Chinese <zh-l10n@lists.slat.org>\n"
@@ -27,7 +27,7 @@ msgctxt "EMAIL OF TRANSLATORS"
 msgid "Your emails"
 msgstr "mail@kisaragi-hiu.com"
 
-#: src/apps/ChatModel.cpp:164
+#: src/apps/ChatModel.cpp:179
 #, kde-format
 msgid "Show model info."
 msgstr "顯示模型資訊。"
@@ -39,8 +39,9 @@ msgid "Alpaka"
 msgstr "Alpaka"
 
 #: src/apps/main.cpp:49
-#, kde-format
-msgid "Ollama client"
+#, fuzzy, kde-format
+#| msgid "Ollama client"
+msgid "LLM client"
 msgstr "Ollama 用戶端"
 
 #: src/apps/main.cpp:51
@@ -113,20 +114,23 @@ msgctxt "@action:button"
 msgid "Info"
 msgstr "資訊"
 
-#: src/apps/qml/ChatView.qml:280
+#: src/apps/qml/ChatView.qml:281
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Interface Not Found"
 msgstr "未找到介面"
 
-#: src/apps/qml/ChatView.qml:281
-#, kde-format
+#: src/apps/qml/ChatView.qml:282
+#, fuzzy, kde-format
+#| msgid ""
+#| "Make sure Ollama is installed and is running. Visit the project's website "
+#| "for setup information."
 msgid ""
-"Make sure Ollama is installed and is running. Visit the project's website "
-"for setup information."
+"Make sure a supported LLM wrapper is installed and is running. Visit the "
+"project's website for setup information."
 msgstr "請確認 Ollama 已安裝且正在執行中。更多初始設定資訊請參閱該專案的網站。"
 
-#: src/apps/qml/ChatView.qml:284
+#: src/apps/qml/ChatView.qml:285
 #, kde-format
 msgctxt "@action:button"
 msgid "Visit Website"
@@ -143,10 +147,10 @@ msgstr "一般"
 msgid "LLM"
 msgstr "LLM"
 
-#: src/apps/qml/ConfigurationView.qml:24 src/apps/qml/OllamaSettingsPage.qml:11
+#: src/apps/qml/ConfigurationView.qml:24 src/apps/qml/OllamaSettingsPage.qml:13
 #, kde-format
-msgid "Ollama"
-msgstr "Ollama"
+msgid "Provider"
+msgstr ""
 
 #: src/apps/qml/GeneralSettingsPage.qml:16
 #, kde-format
@@ -197,84 +201,120 @@ msgctxt "'toks' is short for 'tokens'"
 msgid "%1 tok/s · %2 tokens · %3 seconds"
 msgstr "每秒 %1 個 token · %2 個 token · %3 秒"
 
-#: src/apps/qml/OllamaSettingsPage.qml:23
+#: src/apps/qml/OllamaSettingsPage.qml:30
 #, kde-format
-msgid "Ollama server URL"
+msgid "API"
+msgstr ""
+
+#: src/apps/qml/OllamaSettingsPage.qml:31
+#, kde-format
+msgid "The API spoken by the server"
+msgstr ""
+
+#: src/apps/qml/OllamaSettingsPage.qml:32
+#, kde-format
+msgid "Ollama"
+msgstr "Ollama"
+
+#: src/apps/qml/OllamaSettingsPage.qml:32
+#, kde-format
+msgid "OpenAI chat completions"
+msgstr ""
+
+#: src/apps/qml/OllamaSettingsPage.qml:32
+#, kde-format
+msgid "OpenAI Responses"
+msgstr ""
+
+#: src/apps/qml/OllamaSettingsPage.qml:38
+#, fuzzy, kde-format
+#| msgid "Ollama server URL"
+msgid "Server URL"
 msgstr "Ollama 伺服器網址"
 
-#: src/apps/qml/OllamaSettingsPage.qml:30
+#: src/apps/qml/OllamaSettingsPage.qml:46
+#, kde-format
+msgid "API key"
+msgstr ""
+
+#: src/apps/qml/OllamaSettingsPage.qml:47
+#, kde-format
+msgid "Required by hosted services, ignored by most local servers"
+msgstr ""
+
+#: src/apps/qml/OllamaSettingsPage.qml:54
 #, kde-format
 msgid "Advanced Parameters"
 msgstr "進階參數"
 
-#: src/apps/qml/OllamaSettingsPage.qml:34
+#: src/apps/qml/OllamaSettingsPage.qml:58
 #, kde-format
 msgid "Context size"
 msgstr "上下文長度"
 
-#: src/apps/qml/OllamaSettingsPage.qml:42
+#: src/apps/qml/OllamaSettingsPage.qml:67
 #, kde-format
 msgid "Repeat penalty lookback tokens"
 msgstr "重複懲罰值回顧 token 數"
 
-#: src/apps/qml/OllamaSettingsPage.qml:43
+#: src/apps/qml/OllamaSettingsPage.qml:69
 #, kde-format
 msgid ""
 "How far back to look for repeated tokens (0 = disabled, -1 = context size)"
 msgstr "要往回檢查多少個 token 是否有重複（0 代表停用，-1 代表使用上下文長度）"
 
-#: src/apps/qml/OllamaSettingsPage.qml:51
+#: src/apps/qml/OllamaSettingsPage.qml:77
 #, kde-format
 msgid "Repeat penalization factor"
 msgstr "重複懲罰係數"
 
-#: src/apps/qml/OllamaSettingsPage.qml:52
+#: src/apps/qml/OllamaSettingsPage.qml:79
 #, kde-format
 msgid "Sets how strongly to penalize repetitions (0 = disabled)"
 msgstr "設定要多強烈的懲罰重複（0 代表停用）"
 
-#: src/apps/qml/OllamaSettingsPage.qml:62
+#: src/apps/qml/OllamaSettingsPage.qml:89
 #, kde-format
 msgid "Temperature"
 msgstr "溫度"
 
-#: src/apps/qml/OllamaSettingsPage.qml:63
+#: src/apps/qml/OllamaSettingsPage.qml:90
 #, kde-format
 msgid "Higher = more creative/random, lower = more focused/deterministic"
 msgstr "較高 = 更隨機（更「有創意」），較低 = 更可預測（更「專注」）"
 
-#: src/apps/qml/OllamaSettingsPage.qml:73
+#: src/apps/qml/OllamaSettingsPage.qml:100
 #, kde-format
 msgid "Seed (-1 = random)"
 msgstr "種子值（-1 代表隨機）"
 
-#: src/apps/qml/OllamaSettingsPage.qml:81
+#: src/apps/qml/OllamaSettingsPage.qml:109
 #, kde-format
 msgid "Maximum tokens to predict (-1 = unlimited)"
 msgstr "最高預測 token 數（-1 代表無限）"
 
-#: src/apps/qml/OllamaSettingsPage.qml:89
+#: src/apps/qml/OllamaSettingsPage.qml:117
 #, kde-format
 msgid "Top K"
 msgstr "最高 K 值 (Top K)"
 
-#: src/apps/qml/OllamaSettingsPage.qml:97
+#: src/apps/qml/OllamaSettingsPage.qml:126
 #, kde-format
 msgid "Top P"
 msgstr "最高 P 值 (Top P)"
 
-#: src/apps/qml/OllamaSettingsPage.qml:98
+#: src/apps/qml/OllamaSettingsPage.qml:127
 #, kde-format
 msgid ""
 "Nucleus sampling – consider tokens that make up this cumulative probability"
 msgstr "核心採樣 - 只考慮加起來到這個可能性的最有可能的 token 們"
 
-#: src/apps/qml/OllamaSettingsPage.qml:107
+#: src/apps/qml/OllamaSettingsPage.qml:136
 #, kde-format
 msgid "Min P"
 msgstr "最低 P 值 (Min P)"
 
-#: src/apps/qml/OllamaSettingsPage.qml:108
+#: src/apps/qml/OllamaSettingsPage.qml:138
 #, kde-format
 msgid ""
 "Minimum probability a token must have to be considered, relative to the "
@@ -283,17 +323,17 @@ msgstr ""
 "Token 的可能性必須高於這個值才會被考慮。這個可能性值相對於可能性最高的 token "
 "的值。"
 
-#: src/apps/qml/OllamaSettingsPage.qml:117
+#: src/apps/qml/OllamaSettingsPage.qml:147
 #, kde-format
 msgid "Reset to defaults"
 msgstr "重設為預設值"
 
-#: src/apps/qml/OllamaSettingsPage.qml:119
+#: src/apps/qml/OllamaSettingsPage.qml:149
 #, kde-format
 msgid "Restore all settings to their recommended default values"
 msgstr "重設所有設定值為建議的預設值。"
 
-#: src/core/KLLMInterface.cpp:141
+#: src/core/KLLMInterface.cpp:189
 #, kde-format
 msgctxt "%1 is an URL, %2 an error description"
 msgid "Failed to connect to interface at %1: %2"

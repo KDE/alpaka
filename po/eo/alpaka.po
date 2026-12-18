@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: alpaka\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-09-12 00:48+0000\n"
+"POT-Creation-Date: 2026-12-18 01:09+0000\n"
 "PO-Revision-Date: 2025-01-13 22:15+0100\n"
 "Last-Translator: Oliver Kellogg <olivermkellogg@gmail.com>\n"
 "Language-Team: Esperanto <kde-i18n-eo@kde.org>\n"
@@ -27,7 +27,7 @@ msgctxt "EMAIL OF TRANSLATORS"
 msgid "Your emails"
 msgstr "olivermkellogg@gmail.com"
 
-#: src/apps/ChatModel.cpp:164
+#: src/apps/ChatModel.cpp:179
 #, fuzzy, kde-format
 #| msgid "Show debug information"
 msgid "Show model info."
@@ -40,8 +40,9 @@ msgid "Alpaka"
 msgstr "Alpaka"
 
 #: src/apps/main.cpp:49
-#, kde-format
-msgid "Ollama client"
+#, fuzzy, kde-format
+#| msgid "Ollama client"
+msgid "LLM client"
 msgstr "Ollama-kliento"
 
 #: src/apps/main.cpp:51
@@ -116,22 +117,25 @@ msgctxt "@action:button"
 msgid "Info"
 msgstr "Informo"
 
-#: src/apps/qml/ChatView.qml:280
+#: src/apps/qml/ChatView.qml:281
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Interface Not Found"
 msgstr "Interfaco Ne Trovita"
 
-#: src/apps/qml/ChatView.qml:281
-#, kde-format
+#: src/apps/qml/ChatView.qml:282
+#, fuzzy, kde-format
+#| msgid ""
+#| "Make sure Ollama is installed and is running. Visit the project's website "
+#| "for setup information."
 msgid ""
-"Make sure Ollama is installed and is running. Visit the project's website "
-"for setup information."
+"Make sure a supported LLM wrapper is installed and is running. Visit the "
+"project's website for setup information."
 msgstr ""
 "Certigu ke Ollama estas instalita kaj rulanta. Vizitu la projektan retejon "
 "por informo pri agordado."
 
-#: src/apps/qml/ChatView.qml:284
+#: src/apps/qml/ChatView.qml:285
 #, kde-format
 msgctxt "@action:button"
 msgid "Visit Website"
@@ -148,10 +152,10 @@ msgstr "Ĝenerala"
 msgid "LLM"
 msgstr "LLM"
 
-#: src/apps/qml/ConfigurationView.qml:24 src/apps/qml/OllamaSettingsPage.qml:11
+#: src/apps/qml/ConfigurationView.qml:24 src/apps/qml/OllamaSettingsPage.qml:13
 #, kde-format
-msgid "Ollama"
-msgstr "Ollama"
+msgid "Provider"
+msgstr ""
 
 #: src/apps/qml/GeneralSettingsPage.qml:16
 #, kde-format
@@ -203,101 +207,137 @@ msgctxt "'toks' is short for 'tokens'"
 msgid "%1 tok/s · %2 tokens · %3 seconds"
 msgstr "%1 ĵtn/s · %2 ĵetonoj · %3 sekundoj"
 
-#: src/apps/qml/OllamaSettingsPage.qml:23
+#: src/apps/qml/OllamaSettingsPage.qml:30
 #, kde-format
-msgid "Ollama server URL"
+msgid "API"
+msgstr ""
+
+#: src/apps/qml/OllamaSettingsPage.qml:31
+#, kde-format
+msgid "The API spoken by the server"
+msgstr ""
+
+#: src/apps/qml/OllamaSettingsPage.qml:32
+#, kde-format
+msgid "Ollama"
+msgstr "Ollama"
+
+#: src/apps/qml/OllamaSettingsPage.qml:32
+#, kde-format
+msgid "OpenAI chat completions"
+msgstr ""
+
+#: src/apps/qml/OllamaSettingsPage.qml:32
+#, kde-format
+msgid "OpenAI Responses"
+msgstr ""
+
+#: src/apps/qml/OllamaSettingsPage.qml:38
+#, fuzzy, kde-format
+#| msgid "Ollama server URL"
+msgid "Server URL"
 msgstr "Ollama-servila URL"
 
-#: src/apps/qml/OllamaSettingsPage.qml:30
+#: src/apps/qml/OllamaSettingsPage.qml:46
+#, kde-format
+msgid "API key"
+msgstr ""
+
+#: src/apps/qml/OllamaSettingsPage.qml:47
+#, kde-format
+msgid "Required by hosted services, ignored by most local servers"
+msgstr ""
+
+#: src/apps/qml/OllamaSettingsPage.qml:54
 #, kde-format
 msgid "Advanced Parameters"
 msgstr ""
 
-#: src/apps/qml/OllamaSettingsPage.qml:34
+#: src/apps/qml/OllamaSettingsPage.qml:58
 #, kde-format
 msgid "Context size"
 msgstr ""
 
-#: src/apps/qml/OllamaSettingsPage.qml:42
+#: src/apps/qml/OllamaSettingsPage.qml:67
 #, kde-format
 msgid "Repeat penalty lookback tokens"
 msgstr ""
 
-#: src/apps/qml/OllamaSettingsPage.qml:43
+#: src/apps/qml/OllamaSettingsPage.qml:69
 #, kde-format
 msgid ""
 "How far back to look for repeated tokens (0 = disabled, -1 = context size)"
 msgstr ""
 
-#: src/apps/qml/OllamaSettingsPage.qml:51
+#: src/apps/qml/OllamaSettingsPage.qml:77
 #, kde-format
 msgid "Repeat penalization factor"
 msgstr ""
 
-#: src/apps/qml/OllamaSettingsPage.qml:52
+#: src/apps/qml/OllamaSettingsPage.qml:79
 #, kde-format
 msgid "Sets how strongly to penalize repetitions (0 = disabled)"
 msgstr ""
 
-#: src/apps/qml/OllamaSettingsPage.qml:62
+#: src/apps/qml/OllamaSettingsPage.qml:89
 #, kde-format
 msgid "Temperature"
 msgstr ""
 
-#: src/apps/qml/OllamaSettingsPage.qml:63
+#: src/apps/qml/OllamaSettingsPage.qml:90
 #, kde-format
 msgid "Higher = more creative/random, lower = more focused/deterministic"
 msgstr ""
 
-#: src/apps/qml/OllamaSettingsPage.qml:73
+#: src/apps/qml/OllamaSettingsPage.qml:100
 #, kde-format
 msgid "Seed (-1 = random)"
 msgstr ""
 
-#: src/apps/qml/OllamaSettingsPage.qml:81
+#: src/apps/qml/OllamaSettingsPage.qml:109
 #, kde-format
 msgid "Maximum tokens to predict (-1 = unlimited)"
 msgstr ""
 
-#: src/apps/qml/OllamaSettingsPage.qml:89
+#: src/apps/qml/OllamaSettingsPage.qml:117
 #, kde-format
 msgid "Top K"
 msgstr ""
 
-#: src/apps/qml/OllamaSettingsPage.qml:97
+#: src/apps/qml/OllamaSettingsPage.qml:126
 #, kde-format
 msgid "Top P"
 msgstr ""
 
-#: src/apps/qml/OllamaSettingsPage.qml:98
+#: src/apps/qml/OllamaSettingsPage.qml:127
 #, kde-format
 msgid ""
 "Nucleus sampling – consider tokens that make up this cumulative probability"
 msgstr ""
 
-#: src/apps/qml/OllamaSettingsPage.qml:107
+#: src/apps/qml/OllamaSettingsPage.qml:136
 #, kde-format
 msgid "Min P"
 msgstr ""
 
-#: src/apps/qml/OllamaSettingsPage.qml:108
+#: src/apps/qml/OllamaSettingsPage.qml:138
 #, kde-format
 msgid ""
 "Minimum probability a token must have to be considered, relative to the "
 "probability of the most likely token"
 msgstr ""
 
-#: src/apps/qml/OllamaSettingsPage.qml:117
+#: src/apps/qml/OllamaSettingsPage.qml:147
 #, kde-format
 msgid "Reset to defaults"
 msgstr ""
 
-#: src/apps/qml/OllamaSettingsPage.qml:119
+#: src/apps/qml/OllamaSettingsPage.qml:149
 #, kde-format
 msgid "Restore all settings to their recommended default values"
 msgstr ""
 
-#: src/core/KLLMInterface.cpp:141
+#: src/core/KLLMInterface.cpp:189
 #, fuzzy, kde-format
 #| msgid "Failed to connect to interface at %1: %2"
 msgctxt "%1 is an URL, %2 an error description"
