@@ -114,6 +114,23 @@ public:
     [[nodiscard]] bool isAborted() const;
 
     /**
+     * @brief Check whether the reply failed.
+     *
+     * A reply fails either because the request never reached the server, or because the server rejected it with an HTTP
+     * error status. Both are only known once finished() has been emitted.
+     *
+     * @return Whether the reply failed.
+     */
+    [[nodiscard]] bool hasError() const;
+
+    /**
+     * @brief Get a human readable description of the failure.
+     *
+     * @return The failure description, empty when the reply did not fail.
+     */
+    [[nodiscard]] QString errorString() const;
+
+    /**
      * @brief Get request type.
      *
      * The request type is set when this object is created.
@@ -165,6 +182,16 @@ Q_SIGNALS:
 
     void aborted();
 
+    /**
+     * @brief Emits when the reply failed.
+     *
+     * Emitted before finished(). A failed reply still emits finished() afterwards, so the reply is always considered
+     * done; connect to this signal to learn that its content is not worth keeping.
+     *
+     * @param message A human readable description of the failure.
+     */
+    void errorOccurred(const QString &message);
+
 private:
     QNetworkReply *const m_reply;
     QByteArray m_incompleteTokens;
@@ -183,8 +210,12 @@ private:
     RequestTypes m_requestType = RequestTypes::StreamingGenerate;
     ApiStyle m_apiStyle = Ollama;
 
+    //! Fills m_errorString from the reply's transport error or HTTP status, if it failed.
+    void detectError();
+
     int m_receivedSize = 0;
     bool m_finished = false;
     bool m_aborted = false;
+    QString m_errorString;
 };
 }

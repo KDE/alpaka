@@ -73,6 +73,7 @@ QHash<int, QByteArray> ChatModel::roleNames() const
             {Roles::SenderRole, "sender"},
             {Roles::FinishedRole, "finished"},
             {Roles::MessageIndexRole, "messageIndex"},
+            {Roles::ErrorRole, "hasError"},
             {Roles::TokensPerSecondRole, "tokensPerSecond"},
             {Roles::TokenCountRole, "tokenCount"},
             {Roles::DurationRole, "duration"}};
@@ -97,6 +98,8 @@ QVariant ChatModel::data(const QModelIndex &index, int role) const
         return message.content;
     case Roles::SenderRole:
         return message.sender;
+    case Roles::ErrorRole:
+        return message.hasError;
     case Roles::FinishedRole:
         return !message.inProgress;
     case Roles::TokensPerSecondRole: {
@@ -145,13 +148,22 @@ void ChatModel::sendMessage(const QString &message)
                              message.content = message.llmReply->readResponse();
                              Q_EMIT dataChanged(index(i), index(i), {Roles::MessageRole});
                          }));
+    m_connections.insert(rep, connect(rep, &KLLMReply::errorOccurred, this, [this, i = m_messages.size() - 1](const QString &description) {
+                             auto &message = m_messages[i];
+                             message.hasError = true;
+                             message.content = description;
+                             Q_EMIT dataChanged(index(i), index(i), {Roles::MessageRole, Roles::ErrorRole});
+                         }));
     m_connections.insert(rep, connect(rep, &KLLMReply::finished, this, [this, i = m_messages.size() - 1] {
                              auto &message = m_messages[i];
                              m_connections.remove(message.llmReply);
                              if (!message.llmReply->isAborted()) {
                                  message.info = message.llmReply->info();
                              }
-                             m_context->addAssistantMessage(message.content);
+                             // A failed reply carries no assistant content, and replaying it would poison every later request.
+                             if (!message.hasError) {
+                                 m_context->addAssistantMessage(message.content);
+                             }
                              message.llmReply->deleteLater();
                              message.llmReply = nullptr;
                              message.inProgress = false;
@@ -182,6 +194,12 @@ void ChatModel::getModelInfo()
                              auto &message = m_messages[i];
                              message.content = message.llmReply->readResponse();
                              Q_EMIT dataChanged(index(i), index(i), {Roles::MessageRole});
+                         }));
+    m_connections.insert(rep, connect(rep, &KLLMReply::errorOccurred, this, [this, i = m_messages.size() - 1](const QString &description) {
+                             auto &message = m_messages[i];
+                             message.hasError = true;
+                             message.content = description;
+                             Q_EMIT dataChanged(index(i), index(i), {Roles::MessageRole, Roles::ErrorRole});
                          }));
     m_connections.insert(rep, connect(rep, &KLLMReply::finished, this, [this, i = m_messages.size() - 1] {
                              auto &message = m_messages[i];

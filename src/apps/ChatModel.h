@@ -28,6 +28,7 @@ public:
         SenderRole,
         FinishedRole,
         MessageIndexRole,
+        ErrorRole,
 
         // Debug information roles
         TokensPerSecondRole,
@@ -63,6 +64,8 @@ Q_SIGNALS:
 private:
     struct ChatMessage {
         bool inProgress = false;
+        //! Set when the reply failed, in which case content holds the failure description.
+        bool hasError = false;
         QString content;
         Sender sender;
 

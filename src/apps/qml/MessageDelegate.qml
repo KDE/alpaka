@@ -17,6 +17,7 @@ RowLayout {
     required property string message
     required property var sender
     required property bool finished
+    required property bool hasError
     required property double tokensPerSecond
     required property int tokenCount
     required property double duration
@@ -90,7 +91,7 @@ RowLayout {
                 Layout.fillWidth: true
                 readOnly: true
                 textFormat: Controls.Label.MarkdownText
-                color: palette.text
+                color: messageDelegate.hasError ? Kirigami.Theme.negativeTextColor : palette.text
                 selectionColor: palette.highlight
 
                 onLinkActivated: function(link) {
@@ -124,12 +125,12 @@ RowLayout {
             Controls.ToolSeparator {
                 Layout.fillWidth: true
                 orientation: Qt.Horizontal
-                visible: AlpakaSettings.showDebugInfo && messageDelegate.sender === ChatModel.LLM && messageDelegate.finished
+                visible: AlpakaSettings.showDebugInfo && messageDelegate.sender === ChatModel.LLM && messageDelegate.finished && !messageDelegate.hasError
             }
 
             Controls.Label {
                 Layout.fillWidth: true
-                visible: AlpakaSettings.showDebugInfo && messageDelegate.sender === ChatModel.LLM && messageDelegate.finished
+                visible: AlpakaSettings.showDebugInfo && messageDelegate.sender === ChatModel.LLM && messageDelegate.finished && !messageDelegate.hasError
                 text: i18nc("'toks' is short for 'tokens'", "%1 tok/s · %2 tokens · %3 seconds",
                            messageDelegate.tokensPerSecond.toFixed(2),
                            messageDelegate.tokenCount,

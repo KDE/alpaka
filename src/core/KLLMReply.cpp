@@ -6,7 +6,9 @@
 #include "KLLMReply.h"
 #include "kllmcore_debug.h"
 
+#include <KLocalizedString>
 #include <QNetworkReply>
+#include <QNetworkRequest>
 #include <QObject>
 #include <qlogging.h>
 
@@ -42,12 +44,14 @@ KLLMReply::KLLMReply(QNetworkReply *netReply, QObject *parent, RequestTypes requ
             readReplyInfo();
         }
 
+        detectError();
+        if (!m_errorString.isEmpty()) {
+            Q_EMIT errorOccurred(m_errorString);
+        }
+
         qCDebug(KLLMCORE_LOG) << "Response finished";
         m_finished = true;
         Q_EMIT finished();
-    });
-    connect(m_reply, &QNetworkReply::errorOccurred, m_reply, [](QNetworkReply::NetworkError e) {
-        qCDebug(KLLMCORE_LOG) << "HTTP error:" << e;
     });
     connect(m_reply, &QNetworkReply::downloadProgress, m_reply, [this](qint64 received, qint64 /*total*/) {
         if (m_aborted)
@@ -179,6 +183,16 @@ bool KLLMReply::isAborted() const
     return m_aborted;
 }
 
+bool KLLMReply::hasError() const
+{
+    return !m_errorString.isEmpty();
+}
+
+QString KLLMReply::errorString() const
+{
+    return m_errorString;
+}
+
 QJsonObject KLLMReply::getReplyJson() const
 {
     return m_replyJson;
@@ -189,6 +203,40 @@ void KLLMReply::abort()
     if (m_reply && !m_finished) {
         m_aborted = true;
         m_reply->abort();
+    }
+}
+
+void KLLMReply::detectError()
+{
+    if (m_aborted) {
+        return;
+    }
+
+    // Qt maps a 4xx or 5xx onto a NetworkError as well, but the status is checked first so that the server's own
+    // explanation gets reported instead of Qt's plumbing string.
+    const auto status = m_reply->attribute(QNetworkRequest::HttpStatusCodeAttribute).toInt();
+    if (status >= 400) {
+        // The downloadProgress handler already consumed part of the body, so the remainder has to be joined back on.
+        const auto body = QJsonDocument::fromJson(m_incompleteTokens + m_reply->readAll()).object();
+        const auto error = body["error"_L1];
+        QString detail;
+        if (error.isObject()) {
+            detail = error.toObject()["message"_L1].toString();
+        } else if (error.isString()) {
+            detail = error.toString();
+        }
+
+        if (detail.isEmpty()) {
+            m_errorString = i18nc("@info:status", "The server rejected the request (HTTP %1).", status);
+        } else {
+            m_errorString = i18nc("@info:status", "The server rejected the request (HTTP %1): %2", status, detail);
+        }
+
+        return;
+    }
+
+    if (m_reply->error() != QNetworkReply::NoError) {
+        m_errorString = i18nc("@info:status", "Could not reach the server: %1", m_reply->errorString());
     }
 }
 
