@@ -89,40 +89,6 @@ SPDX-License-Identifier: CC0-1.0
     <p>
       Alpaka is a client for AI services (like Ollama), which let you run LLM.
     </p>
-    <p xml:lang="ar">ألباكا هو عميل لخدمة الذكاء الاصطناعي أولاما، والذي يسمح لك بتشغيل نماذج LLM مثل Llama 2.</p>
-    <p xml:lang="ca">L'Alpaka és un client per al servei d'IA Ollama, que permet executar models de LLM com el Llama 2.</p>
-    <p xml:lang="ca-valencia">Alpaka és un client per al servei d'IA Ollama, el qual permet executar models de LLM com Llama 2.</p>
-    <p xml:lang="cs">Alpaka je klient pro službu Ollama AI, která umožňuje spouštět modely LLM, jako je například Llama 2.</p>
-    <p xml:lang="de">Alpaka ist ein Client für den Ollama-KI-Dienst, der es Ihnen ermöglicht, LLM-Modelle wie Llama 2 zu betreiben.</p>
-    <p xml:lang="en-GB">Alpaka is a client for the Ollama AI service, which lets you run LLM models such as Llama 2.</p>
-    <p xml:lang="eo">Alpaka estas kliento por la Ollama AI-servo, kiu permesas vin ruli LLM-modelojn kiel Llama 2.</p>
-    <p xml:lang="es">Alpaka es un cliente para el servicio de IA Ollama, que permite ejecutar modelos LLM, como Llama 2.</p>
-    <p xml:lang="eu">Alpaka Ollama AA zerbitzuaren bezero bat da, Llama 2 gisako LLM ereduak lokalean exekutatzeko aukera ematen duena.</p>
-    <p xml:lang="fi">Alpaka on Ollama-tekoälypalvelun asiakas, jolla voi suorittaa suuria kielimalleja kuten Llama 2:ta.</p>
-    <p xml:lang="fr">Alpaka est un client du service « Ollama AI », vous permettant d'exécuter des modèles « LLM » tels que Llama 2.</p>
-    <p xml:lang="gl">Alpaka é un cliente para o servizo Ollama de intelixencia artificial (IA) que lle permite executar modelos grandes de idiomas (LLM) como Llama 2.</p>
-    <p xml:lang="he">אלפקה היא תוכנית לקוח לשירות הבינה המלאכותית Ollama שמאפשר להריץ מודלים מסוג LLM (מודלי שפה גדולים) כגון Llama 2.</p>
-    <p xml:lang="hi">अल्पाका ओलामा एआई सेवा के लिए एक क्लाइंट है, जो आपको लामा 2 जैसे एलएलएम मॉडल चलाने की सुविधा देता है।</p>
-    <p xml:lang="hu">Az Alpaka egy kliens az Ollama AI szolgáltatáshoz, amely lehetővé teszi az LLM modellek, például a Llama 2 futtatását.</p>
-    <p xml:lang="ia">Alpaka es un cliente per leservicio de AI (IA) de Ollama, que te permitte de executar modellos de LLM tal como Llama2.</p>
-    <p xml:lang="is">Alpaka er viðmótsforrit fyrir Ollama gervigreindarþjónustuna sem gerir þér kleift að keyra stór mállíkön (LLM) eins og Llama 2.</p>
-    <p xml:lang="it">Alpaka è un client per il servizio Ollama AI, che consente di eseguire modelli LLM come Llama 2.</p>
-    <p xml:lang="ka">ალპაკა კლიენტია Ollama AI სერვისისთვის, რომელიც საშუალებას გაძლევთ, გაუშვათ ისეთი LLM მოდელები, როგორებიცაა ვთქვათ Llama 2.</p>
-    <p xml:lang="ko">Alpaka는 Llama 2와 같은 LLM 모델을 실행할 수 있는 Ollama AI 서비스 클라이언트입니다.</p>
-    <p xml:lang="lv">„Alpaka“ ir „Ollama AI“ pakalpojumu klients, kas ļauj darbināt lielos valodas modeļus (LLM), piemēram, „Llama 2“.</p>
-    <p xml:lang="nl">Alpaka is een client voor de Ollama AI-service, die u LLM-modellen zoals Llama 2 laat uitvoeren.</p>
-    <p xml:lang="pl">Alpaka jest programem do usługi SI Ollama, który umożliwia uruchamianie modeli LLM takich jak Llama 2.</p>
-    <p xml:lang="pt-BR">Alpaka é um cliente para o serviço Ollama AI, que permite executar modelos LLM, como o Llama 2.</p>
-    <p xml:lang="ru">Alpaka — клиент службы ИИ Ollama, позволяющей запускать большие языковые модели, например Llama 2.</p>
-    <p xml:lang="sa">अल्पाका ओलामा एआइ सेवायाः क्लायन्ट् अस्ति, यत् भवन्तं ल्लामा २ इत्यादीनां LLM मॉडल् चालयितुं शक्नोति ।</p>
-    <p xml:lang="sk">Alpaka je klient pre službu Ollama AI, ktorá umožňuje spúšťať modely LLM, ako napríklad Llama 2.</p>
-    <p xml:lang="sl">Alpaka je odjemalec za storitev Ollama AI, ki vam omogoča zagon modelov LLM, kot je Llama 2.</p>
-    <p xml:lang="sv">Alpaka är en klient för Ollama AI-tjänsten, som låter dig kör LLM-modeller såsom Llama 2.</p>
-    <p xml:lang="tr">Alpaka, Llama 2 gibi LLM modellerini çalıştırmanıza izin verin Ollama AI hizmeti için bir istemcidir.</p>
-    <p xml:lang="uk">Alpaka — клієнт для служби спілкування із ШІ Ollama, який надає вам змогу запускати моделі LLM, зокрема Llama 2.</p>
-    <p xml:lang="uz">Alpaka — Llama 2 kabi LLM modellarini işga tuşiriş imkonini beruvçi Ollama SI xizmati uçun mijozdir.</p>
-    <p xml:lang="zh-CN">Alpaka 是 Ollama AI 服务的客户端，允许您运行如 Llama 2 等 LLM 模型。</p>
-    <p xml:lang="zh-TW">Alpaka 是 Ollama AI 服務的用戶端，該服務讓您執行如 Llama 2 等大型語言模型。</p>
   </description>
   <project_group>KDE</project_group>
   <url type="bugtracker">https://bugs.kde.org/enter_bug.cgi?format=guided&amp;product=Alpaka</url>
