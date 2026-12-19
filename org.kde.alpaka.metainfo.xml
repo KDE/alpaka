@@ -72,7 +72,7 @@ SPDX-License-Identifier: CC0-1.0
   <summary xml:lang="sk">AI chatový klient</summary>
   <summary xml:lang="sl">Odjemalec klepeta z umetno inteligenco</summary>
   <summary xml:lang="sv">En AI-chattklient</summary>
-  <summary xml:lang="tr">Yapay Zeka ile Sohbet İstemcisi</summary>
+  <summary xml:lang="tr">Yapay zekâ ile sohbet istemcisi</summary>
   <summary xml:lang="ug">سۈنئىي ئەقىل سۆھبەت خېرىدارى</summary>
   <summary xml:lang="uk">Клієнт ШІ-спілкування</summary>
   <summary xml:lang="uz">SI suhbat mijozi</summary>
@@ -89,6 +89,15 @@ SPDX-License-Identifier: CC0-1.0
     <p>
       Alpaka is a client for AI services (like Ollama), which let you run LLM.
     </p>
+    <p xml:lang="ca">L'Alpaka és un client per a serveis d'IA (com l'Ollama), que permet executar LLM.</p>
+    <p xml:lang="cs">Alpaka je klient pro AI služby (jako například Ollama), který umožňuje spouštět LLM.</p>
+    <p xml:lang="es">Alpaka es un cliente para servicios de IA (como Ollama), que le permite ejecutar LLM.</p>
+    <p xml:lang="nl">Alpaka is een client voor AI-diensten (zoals Ollama), die u LLM-modellen laat uitvoeren.</p>
+    <p xml:lang="pt-BR">O Alpaka é um cliente para serviços de IA (como o Ollama) que permite executar LLMs.</p>
+    <p xml:lang="ru">Alpaka — клиент служб ИИ (например, Ollama), позволяющих запускать большие языковые модели.</p>
+    <p xml:lang="sl">Alpaka je odjemalec za storitve umetne inteligence (kot je Ollama), ki omogočajo poganjanje velikih jezikovnih modelov (LLM).</p>
+    <p xml:lang="tr">Alpaka, yapay zekâ hizmetleri için (Ollama gibi) bir istemcidir. İstediğiniz büyük dil modelini çalıştırmanıza olanak tanır.</p>
+    <p xml:lang="uk">Alpaka — клієнт для служб ШІ (подібних до Ollama), який надає вам змогу запускати великі мовні моделі.</p>
   </description>
   <project_group>KDE</project_group>
   <url type="bugtracker">https://bugs.kde.org/enter_bug.cgi?format=guided&amp;product=Alpaka</url>
