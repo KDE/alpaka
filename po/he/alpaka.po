@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: alpaka\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-18 01:09+0000\n"
+"POT-Creation-Date: 2026-12-19 01:03+0000\n"
 "PO-Revision-Date: 2026-09-13 11:30+0300\n"
 "Last-Translator: Yaron Shahrabani <sh.yaron@gmail.com>\n"
 "Language-Team: צוות התרגום של KDE ישראל\n"
@@ -28,13 +28,13 @@ msgctxt "EMAIL OF TRANSLATORS"
 msgid "Your emails"
 msgstr "kde-l10n-he@kde.org"
 
-#: src/apps/ChatModel.cpp:179
+#: src/apps/ChatModel.cpp:191
 #, kde-format
 msgid "Show model info."
 msgstr "הצגת פרטי דגם."
 
 #: src/apps/main.cpp:47 src/apps/qml/ChatView.qml:14
-#: src/apps/qml/MessageDelegate.qml:67
+#: src/apps/qml/MessageDelegate.qml:68
 #, kde-format
 msgid "Alpaka"
 msgstr "אלפקה"
@@ -186,19 +186,19 @@ msgctxt "@title:window"
 msgid "Alpaka"
 msgstr "אלפקה"
 
-#: src/apps/qml/MessageDelegate.qml:111
+#: src/apps/qml/MessageDelegate.qml:112
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Copy"
 msgstr "העתקה"
 
-#: src/apps/qml/MessageDelegate.qml:117
+#: src/apps/qml/MessageDelegate.qml:118
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Select All"
 msgstr "בחירה בהכול"
 
-#: src/apps/qml/MessageDelegate.qml:133
+#: src/apps/qml/MessageDelegate.qml:134
 #, kde-format
 msgctxt "'toks' is short for 'tokens'"
 msgid "%1 tok/s · %2 tokens · %3 seconds"
@@ -341,6 +341,24 @@ msgstr "לשחזר את כל ההגדרות לערכי ברירת המחדל ה�
 msgctxt "%1 is an URL, %2 an error description"
 msgid "Failed to connect to interface at %1: %2"
 msgstr "ההתחברות לממשק דרך %1 נכשלה: %2"
+
+#: src/core/KLLMReply.cpp:235
+#, kde-format
+msgctxt "@info:status"
+msgid "The server rejected the request (HTTP %1)."
+msgstr ""
+
+#: src/core/KLLMReply.cpp:237
+#, kde-format
+msgctxt "@info:status"
+msgid "The server rejected the request (HTTP %1): %2"
+msgstr ""
+
+#: src/core/KLLMReply.cpp:244
+#, kde-format
+msgctxt "@info:status"
+msgid "Could not reach the server: %1"
+msgstr ""
 
 #~ msgid "Top P [scaled x100]"
 #~ msgstr "P המובילים [במכפלות של 100]"

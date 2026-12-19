@@ -3,8 +3,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-18 01:09+0000\n"
-"PO-Revision-Date: 2026-09-12 07:33+0200\n"
+"POT-Creation-Date: 2026-12-19 01:03+0000\n"
+"PO-Revision-Date: 2026-12-18 08:49+0100\n"
 "Last-Translator: Matjaž Jeran <matjaz.jeran@amis.net>\n"
 "Language-Team: Slovenian <lugos-slo@lugos.si>\n"
 "Language: sl\n"
@@ -13,7 +13,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=4; plural=(n%100==1 ? 1 : n%100==2 ? 2 : n%100==3 || n"
 "%100==4 ? 3 : 0);\n"
-"X-Generator: Poedit 3.9\n"
+"X-Generator: Poedit 3.10\n"
 
 #, kde-format
 msgctxt "NAME OF TRANSLATORS"
@@ -25,22 +25,21 @@ msgctxt "EMAIL OF TRANSLATORS"
 msgid "Your emails"
 msgstr "matjaz.jeran@amis.net"
 
-#: src/apps/ChatModel.cpp:179
+#: src/apps/ChatModel.cpp:191
 #, kde-format
 msgid "Show model info."
 msgstr "Prikaži informacije o modelu."
 
 #: src/apps/main.cpp:47 src/apps/qml/ChatView.qml:14
-#: src/apps/qml/MessageDelegate.qml:67
+#: src/apps/qml/MessageDelegate.qml:68
 #, kde-format
 msgid "Alpaka"
 msgstr "Alpaka"
 
 #: src/apps/main.cpp:49
-#, fuzzy, kde-format
-#| msgid "Ollama client"
+#, kde-format
 msgid "LLM client"
-msgstr "Odjemalec Ollama"
+msgstr "Odjemalec LLP"
 
 #: src/apps/main.cpp:51
 #, kde-format
@@ -119,16 +118,13 @@ msgid "Interface Not Found"
 msgstr "Ni najdenega vmesnika"
 
 #: src/apps/qml/ChatView.qml:282
-#, fuzzy, kde-format
-#| msgid ""
-#| "Make sure Ollama is installed and is running. Visit the project's website "
-#| "for setup information."
+#, kde-format
 msgid ""
 "Make sure a supported LLM wrapper is installed and is running. Visit the "
 "project's website for setup information."
 msgstr ""
-"Prepričajte se, da je Ollama nameščen in delujoč. Za informacije o "
-"nastavitvah obiščite spletno mesto projekta."
+"Prepričajte se, da je nameščen in deluje podprt vmesnik za LLM. Za "
+"informacije o nastavitvi obiščite spletno mesto projekta."
 
 #: src/apps/qml/ChatView.qml:285
 #, kde-format
@@ -150,7 +146,7 @@ msgstr "LLM"
 #: src/apps/qml/ConfigurationView.qml:24 src/apps/qml/OllamaSettingsPage.qml:13
 #, kde-format
 msgid "Provider"
-msgstr ""
+msgstr "Ponudnik"
 
 #: src/apps/qml/GeneralSettingsPage.qml:16
 #, kde-format
@@ -183,19 +179,19 @@ msgctxt "@title:window"
 msgid "Alpaka"
 msgstr "Alpaka"
 
-#: src/apps/qml/MessageDelegate.qml:111
+#: src/apps/qml/MessageDelegate.qml:112
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Copy"
 msgstr "Kopiraj"
 
-#: src/apps/qml/MessageDelegate.qml:117
+#: src/apps/qml/MessageDelegate.qml:118
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Select All"
 msgstr "Izberi vse"
 
-#: src/apps/qml/MessageDelegate.qml:133
+#: src/apps/qml/MessageDelegate.qml:134
 #, kde-format
 msgctxt "'toks' is short for 'tokens'"
 msgid "%1 tok/s · %2 tokens · %3 seconds"
@@ -204,12 +200,12 @@ msgstr "%1 tok/s · %2 žetonov · %3 sekund"
 #: src/apps/qml/OllamaSettingsPage.qml:30
 #, kde-format
 msgid "API"
-msgstr ""
+msgstr "API"
 
 #: src/apps/qml/OllamaSettingsPage.qml:31
 #, kde-format
 msgid "The API spoken by the server"
-msgstr ""
+msgstr "API, ki ga uporablja strežnik"
 
 #: src/apps/qml/OllamaSettingsPage.qml:32
 #, kde-format
@@ -219,28 +215,28 @@ msgstr "Ollama"
 #: src/apps/qml/OllamaSettingsPage.qml:32
 #, kde-format
 msgid "OpenAI chat completions"
-msgstr ""
+msgstr "Zaključki klepeta OpenAI"
 
 #: src/apps/qml/OllamaSettingsPage.qml:32
 #, kde-format
 msgid "OpenAI Responses"
-msgstr ""
+msgstr "Odzivi OpenAI"
 
 #: src/apps/qml/OllamaSettingsPage.qml:38
-#, fuzzy, kde-format
-#| msgid "Ollama server URL"
+#, kde-format
 msgid "Server URL"
-msgstr "URL strežnika Ollama"
+msgstr "URL strežnika"
 
 #: src/apps/qml/OllamaSettingsPage.qml:46
 #, kde-format
 msgid "API key"
-msgstr ""
+msgstr "Ključ API"
 
 #: src/apps/qml/OllamaSettingsPage.qml:47
 #, kde-format
 msgid "Required by hosted services, ignored by most local servers"
 msgstr ""
+"Zahtevano pri gostovanih storitvah, prezrto pri večini lokalnih strežnikov"
 
 #: src/apps/qml/OllamaSettingsPage.qml:54
 #, kde-format
@@ -342,6 +338,24 @@ msgstr "Obnovi vse nastavitve na priporočene privzete vrednosti"
 msgctxt "%1 is an URL, %2 an error description"
 msgid "Failed to connect to interface at %1: %2"
 msgstr "Neuspela povezava na vmesnik %1: %2"
+
+#: src/core/KLLMReply.cpp:235
+#, kde-format
+msgctxt "@info:status"
+msgid "The server rejected the request (HTTP %1)."
+msgstr ""
+
+#: src/core/KLLMReply.cpp:237
+#, kde-format
+msgctxt "@info:status"
+msgid "The server rejected the request (HTTP %1): %2"
+msgstr ""
+
+#: src/core/KLLMReply.cpp:244
+#, kde-format
+msgctxt "@info:status"
+msgid "Could not reach the server: %1"
+msgstr ""
 
 #~ msgid "Top P [scaled x100]"
 #~ msgstr "Vrhnjih K (povečano x 100)"

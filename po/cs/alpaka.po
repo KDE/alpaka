@@ -7,16 +7,16 @@ msgid ""
 msgstr ""
 "Project-Id-Version: alpaka\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-18 01:09+0000\n"
-"PO-Revision-Date: 2026-09-12 23:04+0200\n"
-"Last-Translator: Libor Filipek <libor.filipek@gmail.com>\n"
+"POT-Creation-Date: 2026-12-19 01:03+0000\n"
+"PO-Revision-Date: 2026-12-18 10:28+0100\n"
+"Last-Translator: Libor Filípek <libor.filipek@gmail.com>\n"
 "Language-Team: Czech <kde-i18n-doc@kde.org>\n"
 "Language: cs\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n==1) ? 0 : (n>=2 && n<=4) ? 1 : 2;\n"
-"X-Generator: Lokalize 26.08.1\n"
+"X-Generator: Lokalize 26.12.0\n"
 
 #, kde-format
 msgctxt "NAME OF TRANSLATORS"
@@ -28,22 +28,21 @@ msgctxt "EMAIL OF TRANSLATORS"
 msgid "Your emails"
 msgstr "vit@pelcak.org,libor.filipek@gmail.com"
 
-#: src/apps/ChatModel.cpp:179
+#: src/apps/ChatModel.cpp:191
 #, kde-format
 msgid "Show model info."
 msgstr "Zobrazit informace o modelu."
 
 #: src/apps/main.cpp:47 src/apps/qml/ChatView.qml:14
-#: src/apps/qml/MessageDelegate.qml:67
+#: src/apps/qml/MessageDelegate.qml:68
 #, kde-format
 msgid "Alpaka"
 msgstr "Alpaka"
 
 #: src/apps/main.cpp:49
-#, fuzzy, kde-format
-#| msgid "Ollama client"
+#, kde-format
 msgid "LLM client"
-msgstr "Klient Ollama"
+msgstr "Klient LLM"
 
 #: src/apps/main.cpp:51
 #, kde-format
@@ -122,16 +121,13 @@ msgid "Interface Not Found"
 msgstr "Rozhraní nebylo nalezeno"
 
 #: src/apps/qml/ChatView.qml:282
-#, fuzzy, kde-format
-#| msgid ""
-#| "Make sure Ollama is installed and is running. Visit the project's website "
-#| "for setup information."
+#, kde-format
 msgid ""
 "Make sure a supported LLM wrapper is installed and is running. Visit the "
 "project's website for setup information."
 msgstr ""
-"Ujistěte se, že máte nainstalovaný a spuštěný program Ollama. Informace o "
-"nastavení najdete na webových stránkách projektu."
+"Ujistěte se, že máte nainstalovaný a spuštěný podporovaný wrapper pro LLM. "
+"Informace o nastavení najdete na webových stránkách projektu."
 
 #: src/apps/qml/ChatView.qml:285
 #, kde-format
@@ -153,7 +149,7 @@ msgstr "LLM"
 #: src/apps/qml/ConfigurationView.qml:24 src/apps/qml/OllamaSettingsPage.qml:13
 #, kde-format
 msgid "Provider"
-msgstr ""
+msgstr "Poskytovatel"
 
 #: src/apps/qml/GeneralSettingsPage.qml:16
 #, kde-format
@@ -186,19 +182,19 @@ msgctxt "@title:window"
 msgid "Alpaka"
 msgstr "Alpaka"
 
-#: src/apps/qml/MessageDelegate.qml:111
+#: src/apps/qml/MessageDelegate.qml:112
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Copy"
 msgstr "Kopírovat"
 
-#: src/apps/qml/MessageDelegate.qml:117
+#: src/apps/qml/MessageDelegate.qml:118
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Select All"
 msgstr "Vybrat vše"
 
-#: src/apps/qml/MessageDelegate.qml:133
+#: src/apps/qml/MessageDelegate.qml:134
 #, kde-format
 msgctxt "'toks' is short for 'tokens'"
 msgid "%1 tok/s · %2 tokens · %3 seconds"
@@ -207,12 +203,12 @@ msgstr "%1 tok/s · %2 tokenů · %3 sekund"
 #: src/apps/qml/OllamaSettingsPage.qml:30
 #, kde-format
 msgid "API"
-msgstr ""
+msgstr "API"
 
 #: src/apps/qml/OllamaSettingsPage.qml:31
 #, kde-format
 msgid "The API spoken by the server"
-msgstr ""
+msgstr "API, které server podporuje"
 
 #: src/apps/qml/OllamaSettingsPage.qml:32
 #, kde-format
@@ -222,28 +218,29 @@ msgstr "Ollama"
 #: src/apps/qml/OllamaSettingsPage.qml:32
 #, kde-format
 msgid "OpenAI chat completions"
-msgstr ""
+msgstr "Automatické doplňování textu v konverzaci OpenAI"
 
 #: src/apps/qml/OllamaSettingsPage.qml:32
 #, kde-format
 msgid "OpenAI Responses"
-msgstr ""
+msgstr "Odpovědi OpenAI"
 
 #: src/apps/qml/OllamaSettingsPage.qml:38
-#, fuzzy, kde-format
-#| msgid "Ollama server URL"
+#, kde-format
 msgid "Server URL"
-msgstr "URL serveru Ollama"
+msgstr "URL serveru"
 
 #: src/apps/qml/OllamaSettingsPage.qml:46
 #, kde-format
 msgid "API key"
-msgstr ""
+msgstr "API klíč"
 
 #: src/apps/qml/OllamaSettingsPage.qml:47
 #, kde-format
 msgid "Required by hosted services, ignored by most local servers"
 msgstr ""
+"Je to požadováno hostovanými službami, většina lokálních serverů to však "
+"ignoruje"
 
 #: src/apps/qml/OllamaSettingsPage.qml:54
 #, kde-format
@@ -345,6 +342,24 @@ msgstr "Obnovit všechna nastavení na doporučené výchozí hodnoty"
 msgctxt "%1 is an URL, %2 an error description"
 msgid "Failed to connect to interface at %1: %2"
 msgstr "Nepodařilo se připojit k rozhraní v %1: %2"
+
+#: src/core/KLLMReply.cpp:235
+#, kde-format
+msgctxt "@info:status"
+msgid "The server rejected the request (HTTP %1)."
+msgstr ""
+
+#: src/core/KLLMReply.cpp:237
+#, kde-format
+msgctxt "@info:status"
+msgid "The server rejected the request (HTTP %1): %2"
+msgstr ""
+
+#: src/core/KLLMReply.cpp:244
+#, kde-format
+msgctxt "@info:status"
+msgid "Could not reach the server: %1"
+msgstr ""
 
 #~ msgid "Top P [scaled x100]"
 #~ msgstr "Top P [měřítko x100]"

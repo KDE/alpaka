@@ -8,8 +8,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: alpaka\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-18 01:09+0000\n"
-"PO-Revision-Date: 2026-09-12 10:32+0200\n"
+"POT-Creation-Date: 2026-12-19 01:03+0000\n"
+"PO-Revision-Date: 2026-12-18 11:47+0100\n"
 "Last-Translator: Josep M. Ferrer <txemaq@gmail.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
 "Language: ca\n"
@@ -29,22 +29,21 @@ msgctxt "EMAIL OF TRANSLATORS"
 msgid "Your emails"
 msgstr "txemaq@gmail.com"
 
-#: src/apps/ChatModel.cpp:179
+#: src/apps/ChatModel.cpp:191
 #, kde-format
 msgid "Show model info."
 msgstr "Mostra la informació del model."
 
 #: src/apps/main.cpp:47 src/apps/qml/ChatView.qml:14
-#: src/apps/qml/MessageDelegate.qml:67
+#: src/apps/qml/MessageDelegate.qml:68
 #, kde-format
 msgid "Alpaka"
 msgstr "Alpaka"
 
 #: src/apps/main.cpp:49
-#, fuzzy, kde-format
-#| msgid "Ollama client"
+#, kde-format
 msgid "LLM client"
-msgstr "Client d'Ollama"
+msgstr "Client de LLM"
 
 #: src/apps/main.cpp:51
 #, kde-format
@@ -123,16 +122,14 @@ msgid "Interface Not Found"
 msgstr "No s'ha trobat la interfície"
 
 #: src/apps/qml/ChatView.qml:282
-#, fuzzy, kde-format
-#| msgid ""
-#| "Make sure Ollama is installed and is running. Visit the project's website "
-#| "for setup information."
+#, kde-format
 msgid ""
 "Make sure a supported LLM wrapper is installed and is running. Visit the "
 "project's website for setup information."
 msgstr ""
-"Assegureu-vos que l'Ollama estigui instal·lat i executant-se. Visiteu el "
-"lloc web del projecte per a la informació de configuració."
+"Assegureu-vos que estigui instal·lat un embolcall de LLM admès i estigui "
+"executant-se. Visiteu el lloc web del projecte per a la informació de "
+"configuració."
 
 #: src/apps/qml/ChatView.qml:285
 #, kde-format
@@ -154,7 +151,7 @@ msgstr "LLM"
 #: src/apps/qml/ConfigurationView.qml:24 src/apps/qml/OllamaSettingsPage.qml:13
 #, kde-format
 msgid "Provider"
-msgstr ""
+msgstr "Proveïdor"
 
 #: src/apps/qml/GeneralSettingsPage.qml:16
 #, kde-format
@@ -187,19 +184,19 @@ msgctxt "@title:window"
 msgid "Alpaka"
 msgstr "Alpaka"
 
-#: src/apps/qml/MessageDelegate.qml:111
+#: src/apps/qml/MessageDelegate.qml:112
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Copy"
 msgstr "Copia"
 
-#: src/apps/qml/MessageDelegate.qml:117
+#: src/apps/qml/MessageDelegate.qml:118
 #, kde-format
 msgctxt "@action:inmenu"
 msgid "Select All"
 msgstr "Selecciona-ho tot"
 
-#: src/apps/qml/MessageDelegate.qml:133
+#: src/apps/qml/MessageDelegate.qml:134
 #, kde-format
 msgctxt "'toks' is short for 'tokens'"
 msgid "%1 tok/s · %2 tokens · %3 seconds"
@@ -208,12 +205,12 @@ msgstr "%1 segment/s · %2 segments · %3 segons"
 #: src/apps/qml/OllamaSettingsPage.qml:30
 #, kde-format
 msgid "API"
-msgstr ""
+msgstr "API"
 
 #: src/apps/qml/OllamaSettingsPage.qml:31
 #, kde-format
 msgid "The API spoken by the server"
-msgstr ""
+msgstr "L'API de diàleg amb el servidor"
 
 #: src/apps/qml/OllamaSettingsPage.qml:32
 #, kde-format
@@ -223,28 +220,29 @@ msgstr "Ollama"
 #: src/apps/qml/OllamaSettingsPage.qml:32
 #, kde-format
 msgid "OpenAI chat completions"
-msgstr ""
+msgstr "Complecions de xat d'OpenAI"
 
 #: src/apps/qml/OllamaSettingsPage.qml:32
 #, kde-format
 msgid "OpenAI Responses"
-msgstr ""
+msgstr "Respostes d'OpenAI"
 
 #: src/apps/qml/OllamaSettingsPage.qml:38
-#, fuzzy, kde-format
-#| msgid "Ollama server URL"
+#, kde-format
 msgid "Server URL"
-msgstr "URL del servidor Ollama"
+msgstr "URL del servidor"
 
 #: src/apps/qml/OllamaSettingsPage.qml:46
 #, kde-format
 msgid "API key"
-msgstr ""
+msgstr "Clau de l'API"
 
 #: src/apps/qml/OllamaSettingsPage.qml:47
 #, kde-format
 msgid "Required by hosted services, ignored by most local servers"
 msgstr ""
+"Requerida pels serveis allotjats, ignorada per la majoria dels servidors "
+"locals"
 
 #: src/apps/qml/OllamaSettingsPage.qml:54
 #, kde-format
@@ -348,6 +346,24 @@ msgstr ""
 msgctxt "%1 is an URL, %2 an error description"
 msgid "Failed to connect to interface at %1: %2"
 msgstr "Ha fallat en connectar amb la interfície a %1: %2"
+
+#: src/core/KLLMReply.cpp:235
+#, kde-format
+msgctxt "@info:status"
+msgid "The server rejected the request (HTTP %1)."
+msgstr ""
+
+#: src/core/KLLMReply.cpp:237
+#, kde-format
+msgctxt "@info:status"
+msgid "The server rejected the request (HTTP %1): %2"
+msgstr ""
+
+#: src/core/KLLMReply.cpp:244
+#, kde-format
+msgctxt "@info:status"
+msgid "Could not reach the server: %1"
+msgstr ""
 
 #~ msgid "Top P [scaled x100]"
 #~ msgstr "Top P [a escala x100]"
