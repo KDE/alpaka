@@ -26,7 +26,7 @@ SPDX-License-Identifier: CC0-1.0
   <name xml:lang="ia">Alpaka</name>
   <name xml:lang="is">Alpaka</name>
   <name xml:lang="it">Alpaka</name>
-  <name xml:lang="ka">ალპაკა</name>
+  <name xml:lang="ka">Alpaka</name>
   <name xml:lang="ko">Alpaka</name>
   <name xml:lang="lv">Alpaka</name>
   <name xml:lang="nl">Alpaka</name>
@@ -61,7 +61,7 @@ SPDX-License-Identifier: CC0-1.0
   <summary xml:lang="ia">Un cliente de chat (Conversation in directo) de AI (IA)</summary>
   <summary xml:lang="is">Spjallforrit fyrir gervigreind</summary>
   <summary xml:lang="it">Un client di chat per AI</summary>
-  <summary xml:lang="ka">AI-სთან ლაზღანდარაობის კლიენტი</summary>
+  <summary xml:lang="ka">ხი-სთან ლაზღანდარაობის კლიენტი</summary>
   <summary xml:lang="ko">AI 채팅 클라이언트</summary>
   <summary xml:lang="lv">Mākslīgā intelekta tērzēšanas klients</summary>
   <summary xml:lang="nl">Een client voor AI-chat</summary>
@@ -89,9 +89,11 @@ SPDX-License-Identifier: CC0-1.0
     <p>
       Alpaka is a client for AI services (like Ollama), which let you run LLM.
     </p>
+    <p xml:lang="ar">ألباكا هو عميل لخدمات الذكاء الاصطناعي (مثل أولاما)، والذي يسمح لك بتشغيل نماذج LLM.</p>
     <p xml:lang="ca">L'Alpaka és un client per a serveis d'IA (com l'Ollama), que permet executar LLM.</p>
     <p xml:lang="cs">Alpaka je klient pro AI služby (jako například Ollama), který umožňuje spouštět LLM.</p>
     <p xml:lang="es">Alpaka es un cliente para servicios de IA (como Ollama), que le permite ejecutar LLM.</p>
+    <p xml:lang="ka">Alpaka კლიენტია ხი-ის სერვისებისთვის (Ollama-ის მსგავსი), რომელიც LLM-ის გაშვების საშუალებას გაძლევთ.</p>
     <p xml:lang="nl">Alpaka is een client voor AI-diensten (zoals Ollama), die u LLM-modellen laat uitvoeren.</p>
     <p xml:lang="pt-BR">O Alpaka é um cliente para serviços de IA (como o Ollama) que permite executar LLMs.</p>
     <p xml:lang="ru">Alpaka — клиент служб ИИ (например, Ollama), позволяющих запускать большие языковые модели.</p>
