@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: alpaka\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-19 01:03+0000\n"
-"PO-Revision-Date: 2026-12-18 08:39-0300\n"
+"PO-Revision-Date: 2026-12-19 07:43-0300\n"
 "Last-Translator: Marcus Gama <marcus.gama@kde.org>\n"
 "Language-Team: Brazilian Portuguese <kde-i18n-pt_BR@kde.org>\n"
 "Language: pt_BR\n"
@@ -347,19 +347,19 @@ msgstr "Falha ao conectar-se ao servidor em %1: %2"
 #, kde-format
 msgctxt "@info:status"
 msgid "The server rejected the request (HTTP %1)."
-msgstr ""
+msgstr "O servidor rejeitou a solicitação (HTTP %1)."
 
 #: src/core/KLLMReply.cpp:237
 #, kde-format
 msgctxt "@info:status"
 msgid "The server rejected the request (HTTP %1): %2"
-msgstr ""
+msgstr "O servidor rejeitou a solicitação (HTTP %1): %2"
 
 #: src/core/KLLMReply.cpp:244
 #, kde-format
 msgctxt "@info:status"
 msgid "Could not reach the server: %1"
-msgstr ""
+msgstr "Não foi possível conectar ao servidor: %1"
 
 #~ msgid "Top P [scaled x100]"
 #~ msgstr "P de topo [escalonado x100]"

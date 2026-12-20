@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: alpaka\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-19 01:03+0000\n"
-"PO-Revision-Date: 2026-12-18 10:28+0100\n"
+"PO-Revision-Date: 2026-12-19 10:41+0100\n"
 "Last-Translator: Libor Filípek <libor.filipek@gmail.com>\n"
 "Language-Team: Czech <kde-i18n-doc@kde.org>\n"
 "Language: cs\n"
@@ -347,19 +347,19 @@ msgstr "Nepodařilo se připojit k rozhraní v %1: %2"
 #, kde-format
 msgctxt "@info:status"
 msgid "The server rejected the request (HTTP %1)."
-msgstr ""
+msgstr "Server odmítl požadavek (HTTP %1)."
 
 #: src/core/KLLMReply.cpp:237
 #, kde-format
 msgctxt "@info:status"
 msgid "The server rejected the request (HTTP %1): %2"
-msgstr ""
+msgstr "Server odmítl požadavek (HTTP %1): %2"
 
 #: src/core/KLLMReply.cpp:244
 #, kde-format
 msgctxt "@info:status"
 msgid "Could not reach the server: %1"
-msgstr ""
+msgstr "Nelze se připojit k serveru: %1"
 
 #~ msgid "Top P [scaled x100]"
 #~ msgstr "Top P [měřítko x100]"

@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: alpaka\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-19 01:03+0000\n"
-"PO-Revision-Date: 2026-12-18 11:47+0100\n"
+"PO-Revision-Date: 2026-12-19 11:09+0100\n"
 "Last-Translator: Josep M. Ferrer <txemaq@gmail.com>\n"
 "Language-Team: Catalan <kde-i18n-ca@kde.org>\n"
 "Language: ca\n"
@@ -17,7 +17,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=n != 1;\n"
-"X-Generator: Lokalize 25.04.0\n"
+"X-Generator: Lokalize 26.12.0\n"
 
 #, kde-format
 msgctxt "NAME OF TRANSLATORS"
@@ -351,19 +351,19 @@ msgstr "Ha fallat en connectar amb la interfície a %1: %2"
 #, kde-format
 msgctxt "@info:status"
 msgid "The server rejected the request (HTTP %1)."
-msgstr ""
+msgstr "El servidor ha rebutjat la sol·licitud (HTTP %1)."
 
 #: src/core/KLLMReply.cpp:237
 #, kde-format
 msgctxt "@info:status"
 msgid "The server rejected the request (HTTP %1): %2"
-msgstr ""
+msgstr "El servidor ha rebutjat la sol·licitud (HTTP %1): %2"
 
 #: src/core/KLLMReply.cpp:244
 #, kde-format
 msgctxt "@info:status"
 msgid "Could not reach the server: %1"
-msgstr ""
+msgstr "No s'ha pogut arribar al servidor: %1"
 
 #~ msgid "Top P [scaled x100]"
 #~ msgstr "Top P [a escala x100]"

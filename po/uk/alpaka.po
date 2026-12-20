@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: alpaka\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-19 01:03+0000\n"
-"PO-Revision-Date: 2026-12-18 15:22+0200\n"
+"PO-Revision-Date: 2026-12-19 09:53+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -346,19 +346,19 @@ msgstr "Не вдалося встановити з'єднання з інтер
 #, kde-format
 msgctxt "@info:status"
 msgid "The server rejected the request (HTTP %1)."
-msgstr ""
+msgstr "Сервером відмовлено у запиті (HTTP %1)."
 
 #: src/core/KLLMReply.cpp:237
 #, kde-format
 msgctxt "@info:status"
 msgid "The server rejected the request (HTTP %1): %2"
-msgstr ""
+msgstr "Сервером відмовлено у запиті (HTTP %1): %2"
 
 #: src/core/KLLMReply.cpp:244
 #, kde-format
 msgctxt "@info:status"
 msgid "Could not reach the server: %1"
-msgstr ""
+msgstr "Не вдалося зв'язатися з сервером: %1"
 
 #~ msgid "Top P [scaled x100]"
 #~ msgstr "Верх. P [масштабований x100]"

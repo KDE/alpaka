@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: alpaka\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-19 01:03+0000\n"
-"PO-Revision-Date: 2026-09-13 05:10+0200\n"
+"PO-Revision-Date: 2026-12-19 07:16+0100\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <kde-i18n-doc@kde.org>\n"
 "Language: ka\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Poedit 3.9\n"
+"X-Generator: Poedit 3.10\n"
 
 #, kde-format
 msgctxt "NAME OF TRANSLATORS"
@@ -40,10 +40,9 @@ msgid "Alpaka"
 msgstr "ალპაკა"
 
 #: src/apps/main.cpp:49
-#, fuzzy, kde-format
-#| msgid "Ollama client"
+#, kde-format
 msgid "LLM client"
-msgstr "Ollama-ის კლიენტი"
+msgstr "LLM-ის კლიენტი"
 
 #: src/apps/main.cpp:51
 #, kde-format
@@ -123,16 +122,13 @@ msgid "Interface Not Found"
 msgstr "ინტერფეისი ვერ ვიპოვე"
 
 #: src/apps/qml/ChatView.qml:282
-#, fuzzy, kde-format
-#| msgid ""
-#| "Make sure Ollama is installed and is running. Visit the project's website "
-#| "for setup information."
+#, kde-format
 msgid ""
 "Make sure a supported LLM wrapper is installed and is running. Visit the "
 "project's website for setup information."
 msgstr ""
-"დარწმუნდით, რომ Ollama დაყენებული და გაშვებულია. მორგები ინფორმაციის "
-"მისაღებად ეწვიეთ პროექტის ვებგვერდს."
+"დარწმუნდით, რომ მხარდაჭერილი LLM-ის გამშვები დაყენებული და გაშვებულია. "
+"მორგების ინფორმაციის მისაღებად ეწვიეთ პროექტის ვებგვერდს."
 
 #: src/apps/qml/ChatView.qml:285
 #, kde-format
@@ -154,7 +150,7 @@ msgstr "LLM"
 #: src/apps/qml/ConfigurationView.qml:24 src/apps/qml/OllamaSettingsPage.qml:13
 #, kde-format
 msgid "Provider"
-msgstr ""
+msgstr "მომწოდებელი"
 
 #: src/apps/qml/GeneralSettingsPage.qml:16
 #, kde-format
@@ -208,12 +204,12 @@ msgstr "%1 კოდი/წმ · %2 კოდი · %3 წამი"
 #: src/apps/qml/OllamaSettingsPage.qml:30
 #, kde-format
 msgid "API"
-msgstr ""
+msgstr "API"
 
 #: src/apps/qml/OllamaSettingsPage.qml:31
 #, kde-format
 msgid "The API spoken by the server"
-msgstr ""
+msgstr "API, რომელზეც სერვერი ლაპარაკობს"
 
 #: src/apps/qml/OllamaSettingsPage.qml:32
 #, kde-format
@@ -223,28 +219,29 @@ msgstr "Ollama"
 #: src/apps/qml/OllamaSettingsPage.qml:32
 #, kde-format
 msgid "OpenAI chat completions"
-msgstr ""
+msgstr "OpenAI-ის ჩატის დასრულებები"
 
 #: src/apps/qml/OllamaSettingsPage.qml:32
 #, kde-format
 msgid "OpenAI Responses"
-msgstr ""
+msgstr "OpenAI-ის პასუხები"
 
 #: src/apps/qml/OllamaSettingsPage.qml:38
-#, fuzzy, kde-format
-#| msgid "Ollama server URL"
+#, kde-format
 msgid "Server URL"
-msgstr "Ollama სერვერის ბმული"
+msgstr "სერვერის URL"
 
 #: src/apps/qml/OllamaSettingsPage.qml:46
 #, kde-format
 msgid "API key"
-msgstr ""
+msgstr "API გასაღები"
 
 #: src/apps/qml/OllamaSettingsPage.qml:47
 #, kde-format
 msgid "Required by hosted services, ignored by most local servers"
 msgstr ""
+"აუცილებელია დაჰოსტიი სერვისებისთვის. დაიგნორებულია ლოკალური სერვერების "
+"უმრავლესობის მიერ"
 
 #: src/apps/qml/OllamaSettingsPage.qml:54
 #, kde-format
@@ -353,19 +350,19 @@ msgstr "ვერ მივუერთდი ინტერფეისს მ
 #, kde-format
 msgctxt "@info:status"
 msgid "The server rejected the request (HTTP %1)."
-msgstr ""
+msgstr "სერვერმა უარჰყო მოთხოვნა (HTTP %1)."
 
 #: src/core/KLLMReply.cpp:237
 #, kde-format
 msgctxt "@info:status"
 msgid "The server rejected the request (HTTP %1): %2"
-msgstr ""
+msgstr "სერვერმა უარჰყო მოთხოვნა (HTTP %1): %2"
 
 #: src/core/KLLMReply.cpp:244
 #, kde-format
 msgctxt "@info:status"
 msgid "Could not reach the server: %1"
-msgstr ""
+msgstr "სერვერი ხელმისაწვდომი არაა: %1"
 
 #~ msgid "Top P [scaled x100]"
 #~ msgstr "საუკეთესო P [მასშტაბი x100]"

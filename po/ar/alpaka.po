@@ -1,13 +1,13 @@
 # Copyright (C) 2024 This file is copyright:
 # This file is distributed under the same license as the alpaka package.
-# SPDX-FileCopyrightText: 2024, 2025, 2026 Zayed Al-Saidi <zayed.alsaidi@gmail.com>
+# SPDX-FileCopyrightText: 2024-2026 Zayed Al-Saidi <zayed.alsaidi@gmail.com>
 #
 msgid ""
 msgstr ""
 "Project-Id-Version: alpaka\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-19 01:03+0000\n"
-"PO-Revision-Date: 2026-09-15 17:13+0400\n"
+"PO-Revision-Date: 2026-12-19 13:41+0400\n"
 "Last-Translator: Zayed Al-Saidi <zayed.alsaidi@gmail.com>\n"
 "Language-Team: ar\n"
 "Language: ar\n"
@@ -16,7 +16,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=6; plural=n==0 ? 0 : n==1 ? 1 : n==2 ? 2 : n%100>=3 "
 "&& n%100<=10 ? 3 : n%100>=11 ? 4 : 5;\n"
-"X-Generator: Lokalize 25.12.3\n"
+"X-Generator: Lokalize 26.08.1\n"
 
 #, kde-format
 msgctxt "NAME OF TRANSLATORS"
@@ -40,10 +40,9 @@ msgid "Alpaka"
 msgstr "ألباكا"
 
 #: src/apps/main.cpp:49
-#, fuzzy, kde-format
-#| msgid "Ollama client"
+#, kde-format
 msgid "LLM client"
-msgstr "عميل أولاما"
+msgstr "عميل LLM"
 
 #: src/apps/main.cpp:51
 #, kde-format
@@ -122,15 +121,12 @@ msgid "Interface Not Found"
 msgstr "واجهة غير موجودة"
 
 #: src/apps/qml/ChatView.qml:282
-#, fuzzy, kde-format
-#| msgid ""
-#| "Make sure Ollama is installed and is running. Visit the project's website "
-#| "for setup information."
+#, kde-format
 msgid ""
 "Make sure a supported LLM wrapper is installed and is running. Visit the "
 "project's website for setup information."
 msgstr ""
-"تأكد من تثبيت أولاما وتشغيله. زر موقع المشروع على الويب للحصول على معلومات "
+"تأكد من تثبيت غلاف LLM مدعوم وتشغيله. زر موقع المشروع للحصول على معلومات "
 "الإعداد."
 
 #: src/apps/qml/ChatView.qml:285
@@ -153,7 +149,7 @@ msgstr "LLM"
 #: src/apps/qml/ConfigurationView.qml:24 src/apps/qml/OllamaSettingsPage.qml:13
 #, kde-format
 msgid "Provider"
-msgstr ""
+msgstr "المزوّد"
 
 #: src/apps/qml/GeneralSettingsPage.qml:16
 #, kde-format
@@ -207,12 +203,12 @@ msgstr "%1 رمز/ثانية · %2 رموز · %3 ثواني"
 #: src/apps/qml/OllamaSettingsPage.qml:30
 #, kde-format
 msgid "API"
-msgstr ""
+msgstr "API"
 
 #: src/apps/qml/OllamaSettingsPage.qml:31
 #, kde-format
 msgid "The API spoken by the server"
-msgstr ""
+msgstr "واجهة API التي يتحدثها الخادم"
 
 #: src/apps/qml/OllamaSettingsPage.qml:32
 #, kde-format
@@ -222,28 +218,27 @@ msgstr "أولاما"
 #: src/apps/qml/OllamaSettingsPage.qml:32
 #, kde-format
 msgid "OpenAI chat completions"
-msgstr ""
+msgstr "إكمالات محادثات OpenAI"
 
 #: src/apps/qml/OllamaSettingsPage.qml:32
 #, kde-format
 msgid "OpenAI Responses"
-msgstr ""
+msgstr "استجابات OpenAI"
 
 #: src/apps/qml/OllamaSettingsPage.qml:38
-#, fuzzy, kde-format
-#| msgid "Ollama server URL"
+#, kde-format
 msgid "Server URL"
-msgstr "عنوان خادم أولاما"
+msgstr "عنوان الخادم"
 
 #: src/apps/qml/OllamaSettingsPage.qml:46
 #, kde-format
 msgid "API key"
-msgstr ""
+msgstr "مفتاح API"
 
 #: src/apps/qml/OllamaSettingsPage.qml:47
 #, kde-format
 msgid "Required by hosted services, ignored by most local servers"
-msgstr ""
+msgstr "مطلوب من الخدمات المستضافة، وتتجاهله معظم الخوادم المحلية"
 
 #: src/apps/qml/OllamaSettingsPage.qml:54
 #, kde-format
@@ -349,19 +344,19 @@ msgstr "فشل الاتصال بالواجهة في %1: %2"
 #, kde-format
 msgctxt "@info:status"
 msgid "The server rejected the request (HTTP %1)."
-msgstr ""
+msgstr "رفض الخادم الطلب (HTTP %1)."
 
 #: src/core/KLLMReply.cpp:237
 #, kde-format
 msgctxt "@info:status"
 msgid "The server rejected the request (HTTP %1): %2"
-msgstr ""
+msgstr "رفض الخادم الطلب (HTTP %1): %2"
 
 #: src/core/KLLMReply.cpp:244
 #, kde-format
 msgctxt "@info:status"
 msgid "Could not reach the server: %1"
-msgstr ""
+msgstr "تعذر الوصول إلى الخادم: %1"
 
 #~ msgid "Top P [scaled x100]"
 #~ msgstr "أعلى P [مقيسة × 100]"
