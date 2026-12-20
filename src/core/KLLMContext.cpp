@@ -137,9 +137,14 @@ void KLLMContext::addAssistantMessage(const QString &content)
     m_messages.append(KLLMMessage("assistant"_L1, content));
 }
 
-void KLLMContext::addSystemMessage(const QString &content)
+void KLLMContext::setSystemPrompt(const QString &prompt)
 {
-    m_messages.append(KLLMMessage("system"_L1, content));
+    m_systemPrompt = prompt;
+}
+
+QString KLLMContext::systemPrompt() const
+{
+    return m_systemPrompt;
 }
 
 const QVector<KLLMMessage> &KLLMContext::messages() const
@@ -165,7 +170,10 @@ bool KLLMContext::isEmpty() const
 QJsonArray KLLMContext::toJsonArray(ApiStyle style) const
 {
     QJsonArray array;
-    for (const auto &msg : m_messages)
+    if (!m_systemPrompt.isEmpty()) {
+        array.append(KLLMMessage("system"_L1, m_systemPrompt).toJson(style));
+    }
+    for (const auto &msg : std::as_const(m_messages))
         array.append(msg.toJson(style));
     return array;
 }

@@ -18,11 +18,11 @@ KLLMContextTest::KLLMContextTest(QObject *parent)
 void KLLMContextTest::shouldSerializeRolesForEveryStyle()
 {
     KLLMContext context{nullptr};
-    context.addSystemMessage(QStringLiteral("be terse"));
+    context.setSystemPrompt(QStringLiteral("be terse"));
     context.addUserMessage(QStringLiteral("hello"));
     context.addAssistantMessage(QStringLiteral("hi"));
 
-    QCOMPARE(context.size(), 3);
+    QCOMPARE(context.size(), 2);
 
     for (const auto style : {Ollama, OpenAIChat, OpenAIResponses}) {
         const auto array = context.toJsonArray(style);
@@ -32,6 +32,49 @@ void KLLMContextTest::shouldSerializeRolesForEveryStyle()
         QCOMPARE(array[2]["role"_L1].toString(), QStringLiteral("assistant"));
         QCOMPARE(array[1]["content"_L1].toString(), QStringLiteral("hello"));
     }
+}
+
+void KLLMContextTest::shouldKeepSystemPromptAcrossClear()
+{
+    KLLMContext context{nullptr};
+    context.setSystemPrompt(QStringLiteral("be terse"));
+    context.addUserMessage(QStringLiteral("hello"));
+
+    context.clear();
+
+    QCOMPARE(context.systemPrompt(), QStringLiteral("be terse"));
+    QVERIFY(context.isEmpty());
+
+    // The prompt still leads the very next request.
+    const auto array = context.toJsonArray();
+    QCOMPARE(array.size(), 1);
+    QCOMPARE(array[0]["role"_L1].toString(), QStringLiteral("system"));
+}
+
+void KLLMContextTest::shouldReplaceSystemPromptInsteadOfAccumulating()
+{
+    KLLMContext context{nullptr};
+    context.setSystemPrompt(QStringLiteral("first"));
+    context.setSystemPrompt(QStringLiteral("second"));
+    context.setSystemPrompt(QStringLiteral("third"));
+
+    QCOMPARE(context.systemPrompt(), QStringLiteral("third"));
+
+    for (const auto style : {Ollama, OpenAIChat, OpenAIResponses}) {
+        const auto array = context.toJsonArray(style);
+        QCOMPARE(array.size(), 1);
+        QCOMPARE(array[0]["role"_L1].toString(), QStringLiteral("system"));
+        QCOMPARE(array[0]["content"_L1].toString(), QStringLiteral("third"));
+    }
+}
+
+void KLLMContextTest::shouldSendNoSystemMessageWhenUnset()
+{
+    KLLMContext context{nullptr};
+    context.addUserMessage(QStringLiteral("hello"));
+
+    QCOMPARE(context.size(), 1);
+    QCOMPARE(context.toJsonArray().size(), 1);
 }
 
 void KLLMContextTest::shouldMarkResponsesItemsAsMessages()

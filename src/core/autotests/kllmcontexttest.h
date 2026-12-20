@@ -14,6 +14,9 @@ public:
     ~KLLMContextTest() override = default;
 private Q_SLOTS:
     void shouldSerializeRolesForEveryStyle();
+    void shouldKeepSystemPromptAcrossClear();
+    void shouldReplaceSystemPromptInsteadOfAccumulating();
+    void shouldSendNoSystemMessageWhenUnset();
     void shouldMarkResponsesItemsAsMessages();
     void shouldKeepPlainContentWithoutImages();
     void shouldAttachImagesPerStyle();

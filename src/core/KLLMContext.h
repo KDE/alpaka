@@ -67,14 +67,29 @@ public:
 
     void addAssistantMessage(const QString &content);
 
-    void addSystemMessage(const QString &content);
+    /**
+     * @brief Sets the prompt sent as the system message, replacing whatever was set before.
+     *
+     * The prompt is held apart from the conversation history: it is replayed on every request and survives
+     * clear(), so setting it repeatedly cannot accumulate duplicates.
+     */
+    void setSystemPrompt(const QString &prompt);
+
+    [[nodiscard]] QString systemPrompt() const;
 
     [[nodiscard]] const QVector<KLLMMessage> &messages() const;
 
+    /**
+     * @brief Drops the conversation history, keeping the system prompt.
+     */
     void clear();
 
+    /**
+     * @brief The number of conversation messages, excluding the system prompt.
+     */
     [[nodiscard]] int size() const;
 
+    //! Whether the conversation holds no message yet, ignoring the system prompt.
     [[nodiscard]] bool isEmpty() const;
 
     [[nodiscard]] QJsonArray toJsonArray(ApiStyle style = Ollama) const;
@@ -83,6 +98,7 @@ public:
 
 private:
     QVector<KLLMMessage> m_messages;
+    QString m_systemPrompt;
     QString parseMentions(const QString &message, QVector<KLLMImage> &imagesOut);
     void handleFileUrl(const QUrl &url, QString &replacement, QString &error, QVector<KLLMImage> &imagesOut);
 };

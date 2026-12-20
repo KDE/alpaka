@@ -25,14 +25,14 @@ ChatModel::ChatModel(QObject *parent)
     m_llm->setApiKey(settings->apiKey());
     m_llm->setServerUrl(settings->serverUrl());
 
-    m_context->addSystemMessage(KLLMCoreSettings::systemPrompt());
+    m_context->setSystemPrompt(KLLMCoreSettings::systemPrompt());
 
     m_systemPromptTimer = new QTimer(this);
     m_systemPromptTimer->setSingleShot(true);
     m_systemPromptTimer->setInterval(600);
 
     connect(m_systemPromptTimer, &QTimer::timeout, this, [this] {
-        m_context->addSystemMessage(KLLMCoreSettings::systemPrompt());
+        m_context->setSystemPrompt(KLLMCoreSettings::systemPrompt());
     });
     connect(KLLMCoreSettings::self(), &KLLMCoreSettings::SystemPromptChanged, this, [this] {
         m_systemPromptTimer->start();
