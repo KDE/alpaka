@@ -9,7 +9,7 @@ msgstr ""
 "Project-Id-Version: alpaka\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-19 01:03+0000\n"
-"PO-Revision-Date: 2026-12-18 21:47+0100\n"
+"PO-Revision-Date: 2026-12-19 14:44+0100\n"
 "Last-Translator: Eloy Cuadra <ecuadra@eloihr.net>\n"
 "Language-Team: Spanish <kde-l10n-es@kde.org>\n"
 "Language: es\n"
@@ -352,16 +352,16 @@ msgstr "No se ha podido conectar a la interfaz en %1: %2"
 #, kde-format
 msgctxt "@info:status"
 msgid "The server rejected the request (HTTP %1)."
-msgstr ""
+msgstr "El servidor ha rechazado la petición (HTTP %1)."
 
 #: src/core/KLLMReply.cpp:237
 #, kde-format
 msgctxt "@info:status"
 msgid "The server rejected the request (HTTP %1): %2"
-msgstr ""
+msgstr "El servidor ha rechazado la petición (HTTP %1): %2"
 
 #: src/core/KLLMReply.cpp:244
 #, kde-format
 msgctxt "@info:status"
 msgid "Could not reach the server: %1"
-msgstr ""
+msgstr "No se puede acceder al servidor: %1"
