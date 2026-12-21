@@ -100,6 +100,7 @@ SPDX-License-Identifier: CC0-1.0
     <p xml:lang="sl">Alpaka je odjemalec za storitve umetne inteligence (kot je Ollama), ki omogočajo poganjanje velikih jezikovnih modelov (LLM).</p>
     <p xml:lang="tr">Alpaka, yapay zekâ hizmetleri için (Ollama gibi) bir istemcidir. İstediğiniz büyük dil modelini çalıştırmanıza olanak tanır.</p>
     <p xml:lang="uk">Alpaka — клієнт для служб ШІ (подібних до Ollama), який надає вам змогу запускати великі мовні моделі.</p>
+    <p xml:lang="uz">Alpaka — LLM ni işga tuşiriş imkonini beruvçi SI xizmatlari (masalan, Ollama) uçun mijozdir.</p>
   </description>
   <project_group>KDE</project_group>
   <url type="bugtracker">https://bugs.kde.org/enter_bug.cgi?format=guided&amp;product=Alpaka</url>
