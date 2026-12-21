@@ -218,20 +218,49 @@ void ChatModel::getModelInfo()
 
 void ChatModel::resetConversation()
 {
-    beginResetModel();
+    // Collected before anything is cleared, since the replies are the only handle on the running requests.
+    QList<KLLMCore::KLLMReply *> inFlight;
+    inFlight.reserve(m_messages.size());
+    for (const auto &message : std::as_const(m_messages)) {
+        if (message.llmReply) {
+            inFlight.append(message.llmReply);
+        }
+    }
+
+    // Disconnected before the reset: abort() emits finished() synchronously, and the handlers index into
+    // m_messages by position.
     for (const auto &connection : std::as_const(m_connections)) {
         disconnect(connection);
     }
     m_connections.clear();
-    Q_EMIT replyInProgressChanged();
+
+    beginResetModel();
     m_messages.clear();
     m_context->clear();
     endResetModel();
+
+    for (auto *reply : std::as_const(inFlight)) {
+        reply->abort();
+        // Nothing owns the wrapper once its handlers are gone, so it has to be reclaimed here.
+        reply->deleteLater();
+    }
+
+    Q_EMIT replyInProgressChanged();
 }
 
 void ChatModel::abortRes(qsizetype itemIndex)
 {
-    m_messages[itemIndex].llmReply->abort();
+    if (itemIndex < 0 || itemIndex >= m_messages.size()) {
+        qWarning() << "ChatModel::abortRes: index out of range:" << itemIndex;
+        return;
+    }
+
+    auto &message = m_messages[itemIndex];
+    if (!message.llmReply) {
+        return;
+    }
+
+    message.llmReply->abort();
 }
 
 #include "moc_ChatModel.cpp"
