@@ -185,12 +185,25 @@ KLLMReply *KLLMInterface::getModelInfo(const KLLMRequest &request)
 
 void KLLMInterface::reload()
 {
-    if (m_serverCheck)
+    if (m_serverCheck) {
         disconnect(m_serverCheck);
+        m_serverCheck = {};
+    }
+    if (m_serverCheckReply) {
+        // The handler was just disconnected, so nothing else would ever free the previous reply.
+        m_serverCheckReply->abort();
+        m_serverCheckReply->deleteLater();
+        m_serverCheckReply.clear();
+    }
 
     const auto path = m_apiStyle == Ollama ? QStringLiteral("/api/tags") : QStringLiteral("/v1/models");
     auto rep = m_manager->get(networkRequest(path));
+    m_serverCheckReply = rep;
     m_serverCheck = connect(rep, &QNetworkReply::finished, this, [this, rep] {
+        rep->deleteLater();
+        if (m_serverCheckReply == rep) {
+            m_serverCheckReply.clear();
+        }
         if (rep->error() != QNetworkReply::NoError) {
             Q_EMIT errorOccurred(i18nc("%1 is an URL, %2 an error description", "Failed to connect to interface at %1: %2", m_serverUrl, rep->errorString()));
             m_hasError = true;

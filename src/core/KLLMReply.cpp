@@ -52,6 +52,8 @@ KLLMReply::KLLMReply(QNetworkReply *netReply, QObject *parent, RequestTypes requ
         qCDebug(KLLMCORE_LOG) << "Response finished";
         m_finished = true;
         Q_EMIT finished();
+        // The inner reply has no parent, so it has to free itself once the handlers above are done with it.
+        m_reply->deleteLater();
     });
     connect(m_reply, &QNetworkReply::downloadProgress, m_reply, [this](qint64 received, qint64 /*total*/) {
         if (m_aborted)

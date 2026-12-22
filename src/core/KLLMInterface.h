@@ -11,7 +11,9 @@
 #include "KLLMReply.h"
 #include "KLLMRequest.h"
 #include <QNetworkRequest>
+#include <QPointer>
 class QNetworkAccessManager;
+class QNetworkReply;
 namespace KLLMCore
 {
 /**
@@ -225,5 +227,7 @@ private:
     QString m_apiKey;
     ApiStyle m_apiStyle = Ollama;
     QMetaObject::Connection m_serverCheck;
+    //! The server-check reply currently in flight, freed by its handler or by the next reload().
+    QPointer<QNetworkReply> m_serverCheckReply;
 };
 }
