@@ -34,7 +34,7 @@ void Controller::setQuitOnLastWindowClosed()
 {
 #ifndef Q_OS_ANDROID
     if (KLLMCoreSettings::self()->systemTray()) {
-        mTrayIcon = new SystemTray(WindowController::instance().window());
+        mTrayIcon = new SystemTray(this);
         mTrayIcon->show();
         connect(mTrayIcon, &SystemTray::toggleWindow, this, &Controller::toggleWindow);
     } else {
@@ -51,6 +51,9 @@ void Controller::toggleWindow()
 {
     auto &instance = WindowController::instance();
     auto window = instance.window();
+    if (!window) {
+        return;
+    }
     if (window->isVisible()) {
         if (window->windowStates() & Qt::WindowMinimized) {
             window->showNormal();

@@ -29,6 +29,9 @@
 static QWindow *windowFromEngine(QQmlApplicationEngine *engine)
 {
     const auto rootObjects = engine->rootObjects();
+    if (rootObjects.isEmpty()) {
+        return nullptr;
+    }
     auto *window = qobject_cast<QQuickWindow *>(rootObjects.first());
     Q_ASSERT(window);
     return window;
@@ -82,6 +85,9 @@ int main(int argc, char *argv[])
     app.connect(&app, &QApplication::aboutToQuit, KLLMCoreSettings::self(), &KLLMCoreSettings::save);
 
     QWindow *window = windowFromEngine(&engine);
+    if (!window) {
+        return -1;
+    }
 
     WindowController::instance().setWindow(window);
     WindowController::instance().restoreGeometry();

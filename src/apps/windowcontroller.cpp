@@ -64,6 +64,9 @@ void WindowController::saveGeometry()
 
 void WindowController::showAndRaiseWindow(const QString &startupId)
 {
+    if (!mWindow) {
+        return;
+    }
     if (!mWindow->isVisible()) {
         mWindow->show();
         restoreGeometry();
