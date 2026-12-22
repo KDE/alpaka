@@ -263,7 +263,7 @@ Kirigami.ScrollablePage {
             Controls.ComboBox {
                 id: modelCombo
                 model: chat.llm.models
-                onCurrentTextChanged: AlpakaSettings.model = currentText
+                onCurrentTextChanged: if (currentText !== "") AlpakaSettings.model = currentText
             }
             Controls.Button {
                 text: i18nc("@action:button", "Info")

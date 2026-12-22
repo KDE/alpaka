@@ -139,6 +139,9 @@ void ChatModel::sendMessage(const QString &message)
     req.setModel(KLLMCoreSettings::model());
 
     auto rep = m_llm->getCompletion(req);
+    if (!rep) {
+        return;
+    }
 
     beginInsertRows({}, m_messages.size(), m_messages.size() + 1);
     m_messages.append(ChatMessage{.content = message, .sender = Sender::User, .messageIndex = m_messages.size()});
@@ -186,6 +189,9 @@ void ChatModel::getModelInfo()
     req.setModel(KLLMCoreSettings::model());
 
     auto rep = m_llm->getModelInfo(req);
+    if (!rep) {
+        return;
+    }
     beginInsertRows({}, m_messages.size(), m_messages.size() + 1);
 
     m_messages.append(ChatMessage{.content = i18n("Show model info."), .sender = Sender::User, .messageIndex = m_messages.size()});

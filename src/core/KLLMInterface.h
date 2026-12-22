@@ -165,7 +165,8 @@ public Q_SLOTS:
      *       tool_name (optional): add the name of the tool that was executed to inform the model of the result
      *
      * @param request The request object that will be used to create the actual LLM request.
-     * @return Returns a pointer to a KLLMReply that can be used to track the progress of the reply.
+     * @return Returns a pointer to a KLLMReply that can be used to track the progress of the reply,
+     * or \c nullptr if the interface is not ready.
      */
     KLLMReply *getCompletion(const KLLMRequest &request);
 
@@ -177,7 +178,8 @@ public Q_SLOTS:
      * track or delete the KLLMReply; auto-deleting is not implemented yet.
      *
      * @param request The request object that will be used to create the actual LLM request.
-     * @return Returns a pointer to a KLLMReply that can be used to track the progress of the reply.
+     * @return Returns a pointer to a KLLMReply that can be used to track the progress of the reply,
+     * or \c nullptr if the interface is not ready.
      */
     KLLMReply *getModelInfo(const KLLMRequest &request);
 

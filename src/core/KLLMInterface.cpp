@@ -135,7 +135,10 @@ QNetworkRequest KLLMInterface::networkRequest(const QString &path) const
 
 KLLMReply *KLLMInterface::getCompletion(const KLLMRequest &request)
 {
-    Q_ASSERT(ready());
+    if (!ready()) {
+        Q_EMIT errorOccurred(i18n("The interface is not ready."));
+        return nullptr;
+    }
 
     qDebug() << "Outgoing request:" << request;
 
@@ -160,7 +163,10 @@ bool KLLMInterface::supportsModelInfo() const
 
 KLLMReply *KLLMInterface::getModelInfo(const KLLMRequest &request)
 {
-    Q_ASSERT(ready());
+    if (!ready()) {
+        Q_EMIT errorOccurred(i18n("The interface is not ready."));
+        return nullptr;
+    }
     Q_ASSERT(supportsModelInfo());
 
     QJsonObject data;
