@@ -50,14 +50,12 @@ ChatModel::ChatModel(QObject *parent)
         m_llm->setApiKey(KLLMCoreSettings::apiKey());
     });
 
-    auto setDefaultModelConnection = new QMetaObject::Connection;
-    *setDefaultModelConnection = connect(m_llm, &KLLMInterface::readyChanged, this, [this, setDefaultModelConnection] {
+    m_defaultModelConnection = connect(m_llm, &KLLMInterface::readyChanged, this, [this] {
         if (!m_llm->ready()) {
             return;
         }
 
-        disconnect(*setDefaultModelConnection);
-        delete setDefaultModelConnection;
+        disconnect(m_defaultModelConnection);
         const auto models = m_llm->models();
         if (!models.contains(KLLMCoreSettings::model())) {
             KLLMCoreSettings::setModel(models.constFirst());

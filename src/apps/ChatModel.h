@@ -78,5 +78,7 @@ private:
     KLLMCore::KLLMInterface *const m_llm;
     KLLMCore::KLLMContext *const m_context;
     QMultiHash<KLLMCore::KLLMReply *, QMetaObject::Connection> m_connections;
+    //! One-shot connection that sets the default model once the interface first becomes ready.
+    QMetaObject::Connection m_defaultModelConnection;
     QTimer *m_systemPromptTimer;
 };
