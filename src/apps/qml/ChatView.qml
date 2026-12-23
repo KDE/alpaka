@@ -186,7 +186,11 @@ Kirigami.ScrollablePage {
             }
             
             onRejected: {
-                messageInput.insert(messageInput.cursorPosition - 1, " ");
+                // Canceling abandons the mention, so remove the "@" that opened the menu. The second
+                // argument of remove() is the end index, not a length.
+                if (messageInput.cursorPosition > 0 && messageInput.text[messageInput.cursorPosition - 1] === "@") {
+                    messageInput.remove(messageInput.cursorPosition - 1, messageInput.cursorPosition);
+                }
             }
         }
 
@@ -199,7 +203,11 @@ Kirigami.ScrollablePage {
             }
             
             onRejected: {
-                messageInput.insert(messageInput.cursorPosition - 1, " ");
+                // Canceling abandons the mention, so remove the "@" that opened the menu. The second
+                // argument of remove() is the end index, not a length.
+                if (messageInput.cursorPosition > 0 && messageInput.text[messageInput.cursorPosition - 1] === "@") {
+                    messageInput.remove(messageInput.cursorPosition - 1, messageInput.cursorPosition);
+                }
             }
         }
         
@@ -212,7 +220,11 @@ Kirigami.ScrollablePage {
             }
             
             onRejected: {
-                messageInput.insert(messageInput.cursorPosition - 1, " ");
+                // Canceling abandons the mention, so remove the "@" that opened the menu. The second
+                // argument of remove() is the end index, not a length.
+                if (messageInput.cursorPosition > 0 && messageInput.text[messageInput.cursorPosition - 1] === "@") {
+                    messageInput.remove(messageInput.cursorPosition - 1, messageInput.cursorPosition);
+                }
             }
         }
         
@@ -251,7 +263,11 @@ Kirigami.ScrollablePage {
             }
             
             onRejected: {
-                messageInput.insert(messageInput.cursorPosition - 1, " ");
+                // Canceling abandons the mention, so remove the "@" that opened the menu. The second
+                // argument of remove() is the end index, not a length.
+                if (messageInput.cursorPosition > 0 && messageInput.text[messageInput.cursorPosition - 1] === "@") {
+                    messageInput.remove(messageInput.cursorPosition - 1, messageInput.cursorPosition);
+                }
             }
         
             function isValidUrl(text) {
