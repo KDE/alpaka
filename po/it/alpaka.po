@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: alpaka\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-19 01:03+0000\n"
-"PO-Revision-Date: 2026-09-14 09:44+0200\n"
+"PO-Revision-Date: 2026-12-19 14:25+0100\n"
 "Last-Translator: Vincenzo Reale <smart2128vr@gmail.com>\n"
 "Language-Team: Italian <kde-i18n-it@kde.org>\n"
 "Language: it\n"
@@ -15,7 +15,7 @@ msgstr ""
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1);\n"
-"X-Generator: Lokalize 26.08.1\n"
+"X-Generator: Lokalize 26.12.0\n"
 
 #, kde-format
 msgctxt "NAME OF TRANSLATORS"
@@ -39,10 +39,9 @@ msgid "Alpaka"
 msgstr "Alpaka"
 
 #: src/apps/main.cpp:49
-#, fuzzy, kde-format
-#| msgid "Ollama client"
+#, kde-format
 msgid "LLM client"
-msgstr "Client Ollama"
+msgstr "Client LLM"
 
 #: src/apps/main.cpp:51
 #, kde-format
@@ -121,16 +120,13 @@ msgid "Interface Not Found"
 msgstr "Interfaccia non trovata"
 
 #: src/apps/qml/ChatView.qml:282
-#, fuzzy, kde-format
-#| msgid ""
-#| "Make sure Ollama is installed and is running. Visit the project's website "
-#| "for setup information."
+#, kde-format
 msgid ""
 "Make sure a supported LLM wrapper is installed and is running. Visit the "
 "project's website for setup information."
 msgstr ""
-"Assicurati che Ollama sia installato e in esecuzione. Visita il sito web del "
-"progetto per informazioni sulla configurazione."
+"Assicurati che un wrapper per LLM supportato sia installato e in esecuzione. "
+"Consulta il sito web del progetto per informazioni sulla configurazione."
 
 #: src/apps/qml/ChatView.qml:285
 #, kde-format
@@ -152,7 +148,7 @@ msgstr "LLM"
 #: src/apps/qml/ConfigurationView.qml:24 src/apps/qml/OllamaSettingsPage.qml:13
 #, kde-format
 msgid "Provider"
-msgstr ""
+msgstr "Fornitore"
 
 #: src/apps/qml/GeneralSettingsPage.qml:16
 #, kde-format
@@ -207,12 +203,12 @@ msgstr "%1 tok/s · %2 token · %3 secondi"
 #: src/apps/qml/OllamaSettingsPage.qml:30
 #, kde-format
 msgid "API"
-msgstr ""
+msgstr "API"
 
 #: src/apps/qml/OllamaSettingsPage.qml:31
 #, kde-format
 msgid "The API spoken by the server"
-msgstr ""
+msgstr "L'API utilizzata dal server"
 
 #: src/apps/qml/OllamaSettingsPage.qml:32
 #, kde-format
@@ -222,28 +218,29 @@ msgstr "Ollama"
 #: src/apps/qml/OllamaSettingsPage.qml:32
 #, kde-format
 msgid "OpenAI chat completions"
-msgstr ""
+msgstr "Completamenti di chat di OpenAI"
 
 #: src/apps/qml/OllamaSettingsPage.qml:32
 #, kde-format
 msgid "OpenAI Responses"
-msgstr ""
+msgstr "Risposte di OpenAI"
 
 #: src/apps/qml/OllamaSettingsPage.qml:38
-#, fuzzy, kde-format
-#| msgid "Ollama server URL"
+#, kde-format
 msgid "Server URL"
-msgstr "URL del server Ollama"
+msgstr "URL del server"
 
 #: src/apps/qml/OllamaSettingsPage.qml:46
 #, kde-format
 msgid "API key"
-msgstr ""
+msgstr "Chiave API"
 
 #: src/apps/qml/OllamaSettingsPage.qml:47
 #, kde-format
 msgid "Required by hosted services, ignored by most local servers"
 msgstr ""
+"Richiesto dai servizi in hosting, ignorato dalla maggior parte dei server "
+"locali"
 
 #: src/apps/qml/OllamaSettingsPage.qml:54
 #, kde-format
@@ -353,19 +350,19 @@ msgstr "Connessione all'interfaccia non riuscita a %1: %2"
 #, kde-format
 msgctxt "@info:status"
 msgid "The server rejected the request (HTTP %1)."
-msgstr ""
+msgstr "Il server ha rifiutato la richiesta (HTTP %1)."
 
 #: src/core/KLLMReply.cpp:237
 #, kde-format
 msgctxt "@info:status"
 msgid "The server rejected the request (HTTP %1): %2"
-msgstr ""
+msgstr "Il server ha rifiutato la richiesta (HTTP %1): %2"
 
 #: src/core/KLLMReply.cpp:244
 #, kde-format
 msgctxt "@info:status"
 msgid "Could not reach the server: %1"
-msgstr ""
+msgstr "Impossibile raggiungere il server: %1"
 
 #~ msgid "Top P [scaled x100]"
 #~ msgstr "Top P [scalato x100]"
