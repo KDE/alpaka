@@ -20,4 +20,5 @@ private Q_SLOTS:
     void shouldMarkResponsesItemsAsMessages();
     void shouldKeepPlainContentWithoutImages();
     void shouldAttachImagesPerStyle();
+    void shouldRefuseMessageWithBrokenAttachment();
 };

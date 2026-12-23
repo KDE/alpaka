@@ -50,6 +50,11 @@ ChatModel::ChatModel(QObject *parent)
         m_llm->setApiKey(KLLMCoreSettings::apiKey());
     });
 
+    connect(m_context, &KLLMContext::attachmentError, this, [this](const QString &error) {
+        m_attachmentError = error;
+        Q_EMIT attachmentErrorChanged();
+    });
+
     m_defaultModelConnection = connect(m_llm, &KLLMInterface::readyChanged, this, [this] {
         if (!m_llm->ready()) {
             return;
@@ -130,9 +135,25 @@ bool ChatModel::replyInProgress() const
     return !m_connections.empty();
 }
 
+QString ChatModel::attachmentError() const
+{
+    return m_attachmentError;
+}
+
 void ChatModel::sendMessage(const QString &message)
 {
+    if (!m_attachmentError.isEmpty()) {
+        m_attachmentError.clear();
+        Q_EMIT attachmentErrorChanged();
+    }
+
+    // A broken attachment means nothing was added to the context, so the message is refused and the
+    // caller keeps its input for the user to fix and resend.
     m_context->addUserMessage(message);
+    if (!m_attachmentError.isEmpty()) {
+        return;
+    }
+
     KLLMRequest req{m_context};
     req.setModel(KLLMCoreSettings::model());
 

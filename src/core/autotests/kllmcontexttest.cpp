@@ -135,4 +135,19 @@ void KLLMContextTest::shouldAttachImagesPerStyle()
     QCOMPARE(responseParts[1]["image_url"_L1].toString(), image.toDataUri());
 }
 
+void KLLMContextTest::shouldRefuseMessageWithBrokenAttachment()
+{
+    KLLMContext context{nullptr};
+    QString error;
+    connect(&context, &KLLMContext::attachmentError, &context, [&](const QString &message) {
+        error = message;
+    });
+
+    context.addUserMessage(QStringLiteral("see @[[file:///nonexistent-alpaka-test-file.txt]]"));
+
+    QVERIFY(!error.isEmpty());
+    QCOMPARE(context.size(), 0);
+    QVERIFY(context.toJsonArray().isEmpty());
+}
+
 #include "moc_kllmcontexttest.cpp"

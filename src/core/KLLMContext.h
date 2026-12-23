@@ -60,9 +60,17 @@ public:
  */
 class KLLMCORE_EXPORT KLLMContext : public QObject
 {
+    Q_OBJECT
+
 public:
     KLLMContext(QObject *parent);
 
+    /**
+     * @brief Adds a user message, expanding \c @[[...]] mentions of local files.
+     *
+     * If an attachment cannot be read or is unsupported, the message is not added and
+     * attachmentError() is emitted instead, so a silently degraded prompt never reaches the server.
+     */
     void addUserMessage(const QString &content);
 
     void addAssistantMessage(const QString &content);
@@ -96,10 +104,20 @@ public:
 
     [[nodiscard]] QJsonDocument toJsonDocument() const;
 
+Q_SIGNALS:
+    /**
+     * @brief Emitted when an attachment in a message could not be included.
+     *
+     * addUserMessage() emits this and adds nothing when parsing fails.
+     *
+     * @param message A human readable description of what failed.
+     */
+    void attachmentError(const QString &message);
+
 private:
     QVector<KLLMMessage> m_messages;
     QString m_systemPrompt;
-    QString parseMentions(const QString &message, QVector<KLLMImage> &imagesOut);
+    QString parseMentions(const QString &message, QVector<KLLMImage> &imagesOut, QString &errorOut);
     void handleFileUrl(const QUrl &url, QString &replacement, QString &error, QVector<KLLMImage> &imagesOut);
 };
 }

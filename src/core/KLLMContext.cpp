@@ -69,7 +69,7 @@ void KLLMContext::handleFileUrl(const QUrl &url, QString &replacement, QString &
     return;
 }
 
-QString KLLMContext::parseMentions(const QString &message, QVector<KLLMImage> &imagesOut)
+QString KLLMContext::parseMentions(const QString &message, QVector<KLLMImage> &imagesOut, QString &error)
 {
     QString result = message;
 
@@ -92,10 +92,7 @@ QString KLLMContext::parseMentions(const QString &message, QVector<KLLMImage> &i
         QString scheme = url.scheme().toLower();
 
         if (scheme == QStringLiteral("file")) {
-            QString error;
             handleFileUrl(url, replacement, error, imagesOut);
-            if (!error.isEmpty())
-                qWarning() << error;
         } else if (scheme == QStringLiteral("http") || scheme == QStringLiteral("https")) {
             // TODO: Handle URLs
             // QNetworkReply *reply = manager->get(QNetworkRequest(url));
@@ -128,7 +125,13 @@ QString KLLMContext::parseMentions(const QString &message, QVector<KLLMImage> &i
 void KLLMContext::addUserMessage(const QString &content)
 {
     QVector<KLLMImage> extractedImages;
-    QString parsedContent = parseMentions(content, extractedImages);
+    QString error;
+    const QString parsedContent = parseMentions(content, extractedImages, error);
+    if (!error.isEmpty()) {
+        // A degraded attachment would silently change what the model sees, so the message is not added.
+        Q_EMIT attachmentError(error);
+        return;
+    }
     m_messages.append(KLLMMessage("user"_L1, parsedContent, extractedImages));
 }
 
@@ -233,3 +236,5 @@ QJsonObject KLLMMessage::toJson(ApiStyle style) const
 
     return obj;
 }
+
+#include "moc_KLLMContext.cpp"

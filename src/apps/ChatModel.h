@@ -20,6 +20,8 @@ class ChatModel : public QAbstractListModel
 
     Q_PROPERTY(KLLMCore::KLLMInterface *llm READ llm CONSTANT FINAL)
     Q_PROPERTY(bool replyInProgress READ replyInProgress NOTIFY replyInProgressChanged FINAL)
+    //! The last attachment failure that refused a message, empty when nothing was refused.
+    Q_PROPERTY(QString attachmentError READ attachmentError NOTIFY attachmentErrorChanged FINAL)
 
 public:
     enum Roles {
@@ -51,6 +53,7 @@ public:
 
     [[nodiscard]] KLLMCore::KLLMInterface *llm() const;
     [[nodiscard]] bool replyInProgress() const;
+    [[nodiscard]] QString attachmentError() const;
 
 public Q_SLOTS:
     void sendMessage(const QString &message);
@@ -60,6 +63,7 @@ public Q_SLOTS:
 
 Q_SIGNALS:
     void replyInProgressChanged();
+    void attachmentErrorChanged();
 
 private:
     struct ChatMessage {
@@ -80,5 +84,6 @@ private:
     QMultiHash<KLLMCore::KLLMReply *, QMetaObject::Connection> m_connections;
     //! One-shot connection that sets the default model once the interface first becomes ready.
     QMetaObject::Connection m_defaultModelConnection;
+    QString m_attachmentError;
     QTimer *m_systemPromptTimer;
 };

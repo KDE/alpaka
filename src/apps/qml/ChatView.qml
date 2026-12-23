@@ -22,7 +22,7 @@ Kirigami.ScrollablePage {
         target: chat.llm
 
         function onErrorOccurred(message: string) {
-            errorBanner.text = message;
+            errorBanner.llmError = message;
         }
     }
 
@@ -44,7 +44,11 @@ Kirigami.ScrollablePage {
     header: Kirigami.InlineMessage {
         id: errorBanner
 
-        visible: chat.llm.hasError
+        // Last interface failure; attachment refusals take over the banner until the next send clears them.
+        property string llmError: ""
+
+        visible: chat.llm.hasError || chat.attachmentError !== ""
+        text: chat.attachmentError !== "" ? chat.attachmentError : llmError
         type: Kirigami.MessageType.Error
         width: parent.width
         position: Kirigami.InlineMessage.Position.Header
@@ -52,6 +56,7 @@ Kirigami.ScrollablePage {
             Kirigami.Action {
                 text: i18nc("@action:button", "Try Again")
                 icon.name: "view-refresh"
+                visible: chat.llm.hasError
                 onTriggered: chat.llm.reload()
             }
         ]
@@ -114,10 +119,13 @@ Kirigami.ScrollablePage {
                     } else {
                         if (messageInput.text) {
                             chat.sendMessage(messageInput.text.replace(/\n/g, "  \n"));
-                            history.unshift(messageInput.text);
-                            historyIndex = -1;
-                            messageInput.text = "";
-                            if (AlpakaSettings.autoScrollDown) chatView.autoScroll = true
+                            // A refused message (e.g. a broken attachment) keeps its input so the user can fix it.
+                            if (chat.attachmentError === "") {
+                                history.unshift(messageInput.text);
+                                historyIndex = -1;
+                                messageInput.text = "";
+                                if (AlpakaSettings.autoScrollDown) chatView.autoScroll = true
+                            }
                         }
                         event.accepted = true;
                     }
