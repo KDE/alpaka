@@ -183,7 +183,8 @@ void ChatModel::getModelInfo()
         return;
     }
 
-    KLLMRequest req{new KLLMContext{this}};
+    // getModelInfo() only reads the model name, so the shared context is enough and nothing accumulates.
+    KLLMRequest req{m_context};
     req.setModel(KLLMCoreSettings::model());
 
     auto rep = m_llm->getModelInfo(req);
