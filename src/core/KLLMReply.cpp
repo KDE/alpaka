@@ -142,8 +142,6 @@ void KLLMReply::readReplyInfo()
         m_info.promptEvalDuration = std::chrono::nanoseconds{finalResponse["prompt_eval_duration"_L1].toVariant().toULongLong()};
         m_info.tokenCount = finalResponse["eval_count"_L1].toVariant().toULongLong();
         m_info.duration = std::chrono::nanoseconds{finalResponse["eval_duration"_L1].toVariant().toULongLong()};
-        m_replyJson = finalResponse["message"_L1].toObject();
-        m_replyJson["content"_L1] = readResponse();
         return;
     }
 
@@ -166,18 +164,11 @@ void KLLMReply::readReplyInfo()
     m_info.totalDuration = std::chrono::milliseconds{m_elapsed.elapsed()};
     m_info.duration = m_info.totalDuration;
     m_info.messageRole = QStringLiteral("assistant");
-    m_replyJson["role"_L1] = m_info.messageRole;
-    m_replyJson["content"_L1] = readResponse();
 }
 
 const KLLMReplyInfo &KLLMReply::info() const
 {
     return m_info;
-}
-
-const KLLMReply::RequestTypes &KLLMReply::requestType() const
-{
-    return m_requestType;
 }
 
 bool KLLMReply::isFinished() const
@@ -188,21 +179,6 @@ bool KLLMReply::isFinished() const
 bool KLLMReply::isAborted() const
 {
     return m_aborted;
-}
-
-bool KLLMReply::hasError() const
-{
-    return !m_errorString.isEmpty();
-}
-
-QString KLLMReply::errorString() const
-{
-    return m_errorString;
-}
-
-QJsonObject KLLMReply::getReplyJson() const
-{
-    return m_replyJson;
 }
 
 void KLLMReply::abort()

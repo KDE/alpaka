@@ -24,9 +24,4 @@ void SystemTray::show()
     setStatus(Active);
 }
 
-void SystemTray::hide()
-{
-    setStatus(Passive);
-}
-
 #include "moc_systemtray.cpp"

@@ -6,7 +6,6 @@
 #pragma once
 
 #include <QObject>
-#include <QQmlEngine>
 #include <QQuickItem>
 #include <QQuickWindow>
 #ifdef HAVE_WINDOWSYSTEM
@@ -20,12 +19,9 @@
 class WindowController : public QObject
 {
     Q_OBJECT
-    QML_ELEMENT
-    QML_SINGLETON
 
 public:
     static WindowController &instance();
-    static WindowController *create(QQmlEngine *engine, QJSEngine *);
 
     /**
      * @brief Set the window that the will be managed.

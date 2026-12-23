@@ -51,28 +51,6 @@ QStringList KLLMInterface::models() const
     return m_models;
 }
 
-#if 0
-void KLLMInterface::deleteModel(const QString &modelName)
-{
-    Q_ASSERT(ready());
-
-    QNetworkRequest req{QUrl::fromUserInput(m_serverUrl + QStringLiteral("/api/delete"))};
-    req.setHeader(QNetworkRequest::ContentTypeHeader, QStringLiteral("application/json"));
-    QJsonObject data;
-    data["name"_L1] = modelName;
-
-    // Delete resource doesn't take argument. Need to look at how to do it.
-    auto buf = new QBuffer{this};
-    buf->setData(QJsonDocument(data).toJson(QJsonDocument::Compact));
-
-    auto reply = new KLLMReply{m_manager->deleteResource(req, buf), this};
-    connect(reply, &KLLMReply::finished, this, [this, reply, buf] {
-        Q_EMIT finished(reply->readResponse());
-        buf->deleteLater();
-    });
-}
-#endif
-
 QJsonObject KLLMInterface::completionPayload(const KLLMRequest &request) const
 {
     const auto settings = KLLMCoreSettings::self();
@@ -165,8 +143,7 @@ KLLMReply *KLLMInterface::getCompletion(const KLLMRequest &request)
     auto buf = new QBuffer{this};
     buf->setData(QJsonDocument(completionPayload(request)).toJson(QJsonDocument::Compact));
     auto reply = new KLLMReply{m_manager->post(networkRequest(path), buf), this, KLLMReply::RequestTypes::StreamingGenerate, m_apiStyle};
-    connect(reply, &KLLMReply::finished, this, [this, reply, buf] {
-        Q_EMIT finished(reply->readResponse());
+    connect(reply, &KLLMReply::finished, this, [buf] {
         buf->deleteLater();
     });
     return reply;
@@ -196,8 +173,7 @@ KLLMReply *KLLMInterface::getModelInfo(const KLLMRequest &request)
     buf->setData(QJsonDocument(data).toJson(QJsonDocument::Compact));
 
     auto reply = new KLLMReply{m_manager->post(networkRequest(QStringLiteral("/api/show")), buf), this, KLLMReply::RequestTypes::Show, m_apiStyle};
-    connect(reply, &KLLMReply::finished, this, [this, reply, buf] {
-        Q_EMIT finished(reply->readResponse());
+    connect(reply, &KLLMReply::finished, this, [buf] {
         buf->deleteLater();
     });
     return reply;

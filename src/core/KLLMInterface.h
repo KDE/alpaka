@@ -40,6 +40,8 @@ class KLLMCORE_EXPORT KLLMInterface : public QObject
     Q_PROPERTY(bool hasError READ hasError NOTIFY hasErrorChanged FINAL)
     Q_PROPERTY(QStringList models READ models NOTIFY modelsChanged FINAL)
     Q_PROPERTY(QString serverUrl READ serverUrl WRITE setServerUrl NOTIFY serverUrlChanged FINAL)
+    Q_PROPERTY(ApiStyle apiStyle READ apiStyle WRITE setApiStyle NOTIFY apiStyleChanged FINAL)
+    Q_PROPERTY(QString apiKey READ apiKey WRITE setApiKey NOTIFY apiKeyChanged FINAL)
     Q_PROPERTY(bool supportsModelInfo READ supportsModelInfo NOTIFY apiStyleChanged FINAL)
 
 public:
@@ -200,12 +202,6 @@ public Q_SLOTS:
     void reload();
 
 Q_SIGNALS:
-    /**
-     * @brief This signal is emitted when any completion requested by the interface is completed.
-     * @param replyText Contains the text of the completion.
-     */
-    void finished(const QString &replyText);
-
     void readyChanged();
     void hasErrorChanged();
     void modelsChanged();

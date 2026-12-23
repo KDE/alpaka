@@ -24,12 +24,6 @@ WindowController &WindowController::instance()
     return instance;
 }
 
-WindowController *WindowController::create(QQmlEngine *engine, QJSEngine *)
-{
-    engine->setObjectOwnership(&instance(), QQmlEngine::CppOwnership);
-    return &instance();
-}
-
 void WindowController::setWindow(QWindow *window)
 {
     mWindow = window;

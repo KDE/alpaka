@@ -40,12 +40,6 @@ public:
     [[nodiscard]] QString model() const;
 
     /**
-     * @brief Sets the context to be sent to the LLM.
-     * @param context The context object to be sent to the LLM.
-     */
-    void setContext(const KLLMContext *context);
-
-    /**
      * @brief Sets the model to be used for this request.
      *
      * You should set this to one of the values returned by KLLMInterface::models(); failure to do so will likely produce an

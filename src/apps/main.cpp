@@ -83,6 +83,9 @@ int main(int argc, char *argv[])
     engine.loadFromModule("org.kde.alpaka", "Main");
 
     app.connect(&app, &QApplication::aboutToQuit, KLLMCoreSettings::self(), &KLLMCoreSettings::save);
+    // restoreGeometry() runs at startup, but nothing ever saved the geometry back, so the window
+    // always reopened at its default position and size. Persist it on the way out.
+    app.connect(&app, &QApplication::aboutToQuit, &controller, &Controller::saveWindowGeometry);
 
     QWindow *window = windowFromEngine(&engine);
     if (!window) {

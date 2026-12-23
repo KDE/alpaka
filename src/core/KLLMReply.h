@@ -114,39 +114,6 @@ public:
     [[nodiscard]] bool isAborted() const;
 
     /**
-     * @brief Check whether the reply failed.
-     *
-     * A reply fails either because the request never reached the server, or because the server rejected it with an HTTP
-     * error status. Both are only known once finished() has been emitted.
-     *
-     * @return Whether the reply failed.
-     */
-    [[nodiscard]] bool hasError() const;
-
-    /**
-     * @brief Get a human readable description of the failure.
-     *
-     * @return The failure description, empty when the reply did not fail.
-     */
-    [[nodiscard]] QString errorString() const;
-
-    /**
-     * @brief Get request type.
-     *
-     * The request type is set when this object is created.
-     *
-     * @return Corresponding request type.
-     */
-    const RequestTypes &requestType() const;
-
-    /**
-     * @brief  Returns the json object of completed response
-     *
-     * Returns the json object of completed response. Can be used to keep the context of conversation
-     */
-    QJsonObject getReplyJson() const;
-
-    /**
      * @brief Aborts connection
      *
      * Aborts incomming response stream in the middle
@@ -180,8 +147,6 @@ Q_SIGNALS:
      */
     void finished();
 
-    void aborted();
-
     /**
      * @brief Emits when the reply failed.
      *
@@ -205,7 +170,6 @@ private:
     void readReplyInfo();
 
     KLLMReplyInfo m_info;
-    QJsonObject m_replyJson;
     QElapsedTimer m_elapsed;
     RequestTypes m_requestType = RequestTypes::StreamingGenerate;
     ApiStyle m_apiStyle = Ollama;

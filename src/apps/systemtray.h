@@ -19,11 +19,6 @@ public:
      */
     void show();
 
-    /**
-     * @brief Hide the tray icon.
-     */
-    void hide();
-
 Q_SIGNALS:
     /**
      * @brief Triggered when the system tray icon is clicked to request Alpaka be shown or hidden.
