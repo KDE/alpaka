@@ -12,8 +12,15 @@ FormCard.FormCardPage {
 
     title: i18n("Provider")
 
-    readonly property bool isOllamaApi: apiStyle.currentIndex === 0
-    readonly property bool isResponsesApi: apiStyle.currentIndex === 2
+    // Mirrors the KLLMCore::ApiStyle enumerators (src/core/KLLMConstants.h): the kcfg choices are
+    // canonical and the API combo box's model must match their order.
+    readonly property int apiOllama: 0
+    readonly property int apiOpenAIResponses: 2
+
+    // Bound to the stored setting rather than the combo box's index: reordering or inserting
+    // entries in the model must not silently change which parameters are shown.
+    readonly property bool isOllamaApi: AlpakaSettings.apiStyle === apiOllama
+    readonly property bool isResponsesApi: AlpakaSettings.apiStyle === apiOpenAIResponses
 
     Component.onCompleted: {
         serverUrl.text = AlpakaSettings.serverUrl;
@@ -148,19 +155,17 @@ FormCard.FormCardPage {
             icon.name: "edit-undo-symbolic"
             description: i18n("Restore all settings to their recommended default values")
             onClicked: {
-                // These are very common / sensible Ollama defaults in 2025–2026
-                AlpakaSettings.numCtx       = 2048
-                AlpakaSettings.repeatLastN  = 64
-                AlpakaSettings.repeatPenalty= 1.1
-                AlpakaSettings.temperature  = 0.8
-                AlpakaSettings.seed         = -1
-                AlpakaSettings.numPredict   = -1
-                AlpakaSettings.topK         = 40
-                AlpakaSettings.topP         = 0.9
-                AlpakaSettings.minP         = 0.0
-        
-                // Force UI to update (important in some cases)
-                serverUrl.text = AlpakaSettings.serverUrl;
+                // Mirrors the defaults in src/core/kllmcoresettings.kcfg. QML cannot query the
+                // generated settings for their defaults, so the two must be kept in sync by hand.
+                AlpakaSettings.numCtx         = 2048
+                AlpakaSettings.repeatLastN    = 64
+                AlpakaSettings.repeatPenalty  = 1.1
+                AlpakaSettings.temperature    = 0.8
+                AlpakaSettings.seed           = -1
+                AlpakaSettings.numPredict     = -1
+                AlpakaSettings.topK           = 40
+                AlpakaSettings.topP           = 0.9
+                AlpakaSettings.minP           = 0.0
             }
         }
     }
