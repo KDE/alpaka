@@ -4,9 +4,12 @@
 
 #pragma once
 #include "kllmcore_export.h"
+#include <QMetaEnum>
 #include <QUrl>
 namespace KLLMCore
 {
+Q_NAMESPACE_EXPORT(KLLMCORE_EXPORT)
+
 /**
  * @brief The API a server speaks.
  */
@@ -15,6 +18,7 @@ enum ApiStyle {
     OpenAIChat,
     OpenAIResponses,
 };
+Q_ENUM_NS(ApiStyle)
 
 /**
  * @brief Return default Ollama Url

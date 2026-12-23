@@ -66,7 +66,12 @@ public:
     /**
      * @brief Check whether the interface is ready.
      *
-     * You should not use the interface until ready() returns true. Failure to observe this rule may result in undefined behavior.
+     * You should not use the interface until ready() returns true: until then the backend may be unreachable or the
+     * model list may not have loaded yet.
+     *
+     * ready() reports that the backend answered, not that it has models — a server answering with an empty model list
+     * is still ready. Check models() before picking a default model; requests that do not name a model are refused
+     * while the list is empty.
      *
      * If the interface encounters an error, ready() will return false. However, do not use ready() to indicate to the user that the interface is in an error
      * state, as the interface could be in the process of making its initial connection. Instead, you should use hasError() to check for an error state.
@@ -168,7 +173,8 @@ public Q_SLOTS:
      *
      * @param request The request object that will be used to create the actual LLM request.
      * @return Returns a pointer to a KLLMReply that can be used to track the progress of the reply,
-     * or \c nullptr if the interface is not ready.
+     * or \c nullptr if the interface is not ready, or if the request names no model while the server
+     * reports none.
      */
     KLLMReply *getCompletion(const KLLMRequest &request);
 
@@ -181,7 +187,8 @@ public Q_SLOTS:
      *
      * @param request The request object that will be used to create the actual LLM request.
      * @return Returns a pointer to a KLLMReply that can be used to track the progress of the reply,
-     * or \c nullptr if the interface is not ready.
+     * or \c nullptr if the interface is not ready, or if the request names no model while the server
+     * reports none.
      */
     KLLMReply *getModelInfo(const KLLMRequest &request);
 

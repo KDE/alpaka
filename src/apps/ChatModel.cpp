@@ -13,6 +13,24 @@
 #include <QStringLiteral>
 using namespace Qt::StringLiterals;
 using namespace KLLMCore;
+
+namespace
+{
+// The kcfg Enum getter returns a plain int; a stored value outside the registered enumerators must
+// not become an invalid enumerator that falls through every switch on it.
+ApiStyle apiStyleFromSetting(int style)
+{
+    switch (style) {
+    case OpenAIChat:
+        return OpenAIChat;
+    case OpenAIResponses:
+        return OpenAIResponses;
+    default:
+        return Ollama;
+    }
+}
+}
+
 ChatModel::ChatModel(QObject *parent)
     : QAbstractListModel{parent}
     , m_llm{new KLLMInterface{this}}
@@ -21,7 +39,7 @@ ChatModel::ChatModel(QObject *parent)
     auto settings = KLLMCoreSettings::self();
 
     // Set before the URL, so the first connection is made with the right API.
-    m_llm->setApiStyle(static_cast<ApiStyle>(settings->apiStyle()));
+    m_llm->setApiStyle(apiStyleFromSetting(settings->apiStyle()));
     m_llm->setApiKey(settings->apiKey());
     m_llm->setServerUrl(settings->serverUrl());
 
@@ -43,7 +61,7 @@ ChatModel::ChatModel(QObject *parent)
     });
 
     connect(KLLMCoreSettings::self(), &KLLMCoreSettings::ApiStyleChanged, this, [this] {
-        m_llm->setApiStyle(static_cast<ApiStyle>(KLLMCoreSettings::apiStyle()));
+        m_llm->setApiStyle(apiStyleFromSetting(KLLMCoreSettings::apiStyle()));
     });
 
     connect(KLLMCoreSettings::self(), &KLLMCoreSettings::ApiKeyChanged, this, [this] {
@@ -60,8 +78,14 @@ ChatModel::ChatModel(QObject *parent)
             return;
         }
 
-        disconnect(m_defaultModelConnection);
         const auto models = m_llm->models();
+        if (models.isEmpty()) {
+            // Reachable but nothing to pick yet; a later reload that finds models fires readyChanged
+            // again, which re-enters here.
+            return;
+        }
+
+        disconnect(m_defaultModelConnection);
         if (!models.contains(KLLMCoreSettings::model())) {
             KLLMCoreSettings::setModel(models.constFirst());
         }

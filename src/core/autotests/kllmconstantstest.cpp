@@ -17,4 +17,14 @@ void KLLMConstantsTest::shouldHaveDefaultValues()
     QCOMPARE(KLLMCore::ollamaUrl(), QUrl(QStringLiteral("http://127.0.0.1:11434")));
 }
 
+void KLLMConstantsTest::shouldRegisterApiStyleEnum()
+{
+    const QMetaEnum metaEnum = QMetaEnum::fromType<KLLMCore::ApiStyle>();
+    QVERIFY(metaEnum.isValid());
+    QCOMPARE(metaEnum.keyCount(), 3);
+    QCOMPARE(QString::fromLatin1(metaEnum.valueToKey(KLLMCore::Ollama)), QStringLiteral("Ollama"));
+    QCOMPARE(QString::fromLatin1(metaEnum.valueToKey(KLLMCore::OpenAIChat)), QStringLiteral("OpenAIChat"));
+    QCOMPARE(QString::fromLatin1(metaEnum.valueToKey(KLLMCore::OpenAIResponses)), QStringLiteral("OpenAIResponses"));
+}
+
 #include "moc_kllmconstantstest.cpp"

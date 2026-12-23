@@ -75,7 +75,8 @@ Kirigami.ScrollablePage {
                 id: messageInput
                 wrapMode: TextEdit.Wrap
                 placeholderText: i18nc("@info:placeholder", "Enter a message (Use @ to open the attachment menu)")
-                enabled: chat.llm.ready && !chat.replyInProgress
+                // Without models there is nothing to send a request for, even when the server is reachable.
+                enabled: chat.llm.ready && chat.llm.models.length > 0 && !chat.replyInProgress
                 width: parent.width
                 focus: true
 
@@ -302,14 +303,18 @@ Kirigami.ScrollablePage {
         parent: chatView
         anchors.centerIn: parent
 
-        text: i18nc("@info:placeholder", "Interface Not Found")
-        explanation: i18n("Make sure a supported LLM wrapper is installed and is running. Visit the project's website for setup information.")
+        // ready() means the server answered; a reachable server reporting no models gets its own
+        // message instead of claiming the interface was not found.
+        text: chat.llm.ready ? i18nc("@info:placeholder", "No Models Found") : i18nc("@info:placeholder", "Interface Not Found")
+        explanation: chat.llm.ready
+            ? i18n("The interface is reachable, but the server reports no models. Install a model on the server.")
+            : i18n("Make sure a supported LLM wrapper is installed and is running. Visit the project's website for setup information.")
         helpfulAction: Kirigami.Action {
             icon.name: "globe-symbolic"
             text: i18nc("@action:button", "Visit Website")
             onTriggered: Qt.openUrlExternally("https://ollama.com/")
         }
-        visible: !chat.llm.ready
+        visible: !chat.llm.ready || chat.llm.models.length === 0
     }
 
     ListView {

@@ -8,3 +8,5 @@ QUrl KLLMCore::ollamaUrl()
 {
     return QUrl(QStringLiteral("http://127.0.0.1:11434"));
 }
+
+#include "moc_KLLMConstants.cpp"

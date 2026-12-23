@@ -125,7 +125,17 @@ QJsonObject KLLMInterface::completionPayload(const KLLMRequest &request) const
 
 QNetworkRequest KLLMInterface::networkRequest(const QString &path) const
 {
-    QNetworkRequest req{QUrl::fromUserInput(m_serverUrl + path)};
+    // Composed against the stored base URL: QUrl::fromUserInput() is for user-typed text, and plain
+    // concatenation would double the slash when the base URL carries a trailing one. A path prefix
+    // on the base URL (a reverse proxy) is kept.
+    QUrl url{m_serverUrl};
+    QString basePath = url.path();
+    if (basePath.endsWith(QStringLiteral("/"))) {
+        basePath.chop(1);
+    }
+    url.setPath(basePath + path);
+
+    QNetworkRequest req{url};
     req.setHeader(QNetworkRequest::ContentTypeHeader, QStringLiteral("application/json"));
     if (!m_apiKey.isEmpty()) {
         req.setRawHeader("Authorization", "Bearer " + m_apiKey.toUtf8());
@@ -137,6 +147,12 @@ KLLMReply *KLLMInterface::getCompletion(const KLLMRequest &request)
 {
     if (!ready()) {
         Q_EMIT errorOccurred(i18n("The interface is not ready."));
+        return nullptr;
+    }
+    // ready() no longer implies a non-empty model list, so the default-model fallback needs its own
+    // guard before completionPayload() reaches for constFirst().
+    if (request.model().isEmpty() && m_models.isEmpty()) {
+        Q_EMIT errorOccurred(i18n("The server reports no models."));
         return nullptr;
     }
 
@@ -165,6 +181,10 @@ KLLMReply *KLLMInterface::getModelInfo(const KLLMRequest &request)
 {
     if (!ready()) {
         Q_EMIT errorOccurred(i18n("The interface is not ready."));
+        return nullptr;
+    }
+    if (request.model().isEmpty() && m_models.isEmpty()) {
+        Q_EMIT errorOccurred(i18n("The server reports no models."));
         return nullptr;
     }
     Q_ASSERT(supportsModelInfo());
@@ -221,7 +241,9 @@ void KLLMInterface::reload()
         }
         Q_EMIT modelsChanged();
 
-        m_ready = !m_models.isEmpty();
+        // A server that answers with an empty model list is still reachable; conflating the two made
+        // the UI claim "Interface Not Found" over a healthy connection.
+        m_ready = true;
         m_hasError = false;
         Q_EMIT readyChanged();
         Q_EMIT hasErrorChanged();
