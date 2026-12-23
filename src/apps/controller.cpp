@@ -6,6 +6,7 @@
 #include "kllmcoresettings.h"
 #include "systemtray.h"
 #include "windowcontroller.h"
+#include <QApplication>
 
 Controller::Controller(QObject *parent)
     : QObject{parent}
@@ -13,6 +14,13 @@ Controller::Controller(QObject *parent)
 #ifndef Q_OS_ANDROID
     setQuitOnLastWindowClosed();
     connect(KLLMCoreSettings::self(), &KLLMCoreSettings::SystemTrayChanged, this, &Controller::setQuitOnLastWindowClosed);
+    // KStatusNotifierItem's destructor touches the core app's event-loop state, so the tray has
+    // to be destroyed while the app is still alive. This singleton is a function-local static and
+    // is only torn down at exit(), by which point QApplication is already gone.
+    connect(qApp, &QApplication::aboutToQuit, this, [this] {
+        delete mTrayIcon;
+        mTrayIcon = nullptr;
+    });
 #endif
 }
 
@@ -33,6 +41,9 @@ Controller *Controller::create(QQmlEngine *engine, QJSEngine *)
 void Controller::setQuitOnLastWindowClosed()
 {
 #ifndef Q_OS_ANDROID
+    // With the tray active, closing the last window must not quit the app, or the tray can never
+    // reactivate it. QApplication keeps its own default of true, so it has to be set explicitly.
+    QApplication::setQuitOnLastWindowClosed(!KLLMCoreSettings::self()->systemTray());
     if (KLLMCoreSettings::self()->systemTray()) {
         mTrayIcon = new SystemTray(this);
         mTrayIcon->show();
