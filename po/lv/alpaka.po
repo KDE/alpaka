@@ -2,13 +2,14 @@
 # This file is distributed under the same license as the alpaka package.
 #
 # SPDX-FileCopyrightText: 2024-2026 Toms Trasūns <toms.trasuns@posteo.net>
+# SPDX-FileCopyrightText: 2026 Rihards Priedītis <rprieditis@gmail.com>
 msgid ""
 msgstr ""
 "Project-Id-Version: alpaka\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-19 01:03+0000\n"
-"PO-Revision-Date: 2026-11-03 15:20+0200\n"
-"Last-Translator: Toms Trasūns <toms.trasuns@posteo.net>\n"
+"PO-Revision-Date: 2026-12-23 10:47+0200\n"
+"Last-Translator: Rihards Priedītis <rprieditis@gmail.com>\n"
 "Language-Team: Latvian <kde-i18n-doc@kde.org>\n"
 "Language: lv\n"
 "MIME-Version: 1.0\n"
@@ -16,7 +17,7 @@ msgstr ""
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=3; plural=(n%10==1 && n%100!=11 ? 0 : n != 0 ? 1 : "
 "2);\n"
-"X-Generator: Lokalize 26.08.2\n"
+"X-Generator: Poedit 3.10\n"
 
 #, kde-format
 msgctxt "NAME OF TRANSLATORS"
@@ -40,15 +41,14 @@ msgid "Alpaka"
 msgstr "Alpaka"
 
 #: src/apps/main.cpp:49
-#, fuzzy, kde-format
-#| msgid "Ollama client"
+#, kde-format
 msgid "LLM client"
-msgstr "„Ollama“ klients"
+msgstr "LLM klients"
 
 #: src/apps/main.cpp:51
 #, kde-format
 msgid "© 2023–2025 Loren Burkholder"
-msgstr "© 2023—2025 Loren Burkholder"
+msgstr "© 2023–2025 Loren Burkholder"
 
 #: src/apps/main.cpp:52
 #, kde-format
@@ -122,28 +122,25 @@ msgid "Interface Not Found"
 msgstr "Saskarne nav atrasta"
 
 #: src/apps/qml/ChatView.qml:282
-#, fuzzy, kde-format
-#| msgid ""
-#| "Make sure Ollama is installed and is running. Visit the project's website "
-#| "for setup information."
+#, kde-format
 msgid ""
 "Make sure a supported LLM wrapper is installed and is running. Visit the "
 "project's website for setup information."
 msgstr ""
-"Pārliecinieties, ka „Ollama“ ir instalēta un ieslēgta. Lai uzzinātu par tās "
-"sagatavošanu darbam, apmeklējiet projekta tīmekļa vietni."
+"Pārliecinieties, ka ir instalēta un darbojas atbalstīta LLM saskarne. "
+"Iestatīšanas informāciju meklējiet projekta tīmekļa vietnē."
 
 #: src/apps/qml/ChatView.qml:285
 #, kde-format
 msgctxt "@action:button"
 msgid "Visit Website"
-msgstr "Apmeklējiet tīmekļa vietni"
+msgstr "Apmeklēt tīmekļa vietni"
 
 #: src/apps/qml/ConfigurationView.qml:14
 #: src/apps/qml/GeneralSettingsPage.qml:11
 #, kde-format
 msgid "General"
-msgstr "Pamata"
+msgstr "Vispārīgi"
 
 #: src/apps/qml/ConfigurationView.qml:19 src/apps/qml/LLMSettingsPage.qml:12
 #, kde-format
@@ -153,7 +150,7 @@ msgstr "Lielais valodas modelis"
 #: src/apps/qml/ConfigurationView.qml:24 src/apps/qml/OllamaSettingsPage.qml:13
 #, kde-format
 msgid "Provider"
-msgstr ""
+msgstr "Pakalpojuma sniedzējs"
 
 #: src/apps/qml/GeneralSettingsPage.qml:16
 #, kde-format
@@ -207,12 +204,12 @@ msgstr "%1 datvien./sek. · %2 datvienības · %3 sekundes"
 #: src/apps/qml/OllamaSettingsPage.qml:30
 #, kde-format
 msgid "API"
-msgstr ""
+msgstr "API"
 
 #: src/apps/qml/OllamaSettingsPage.qml:31
 #, kde-format
 msgid "The API spoken by the server"
-msgstr ""
+msgstr "API, ko lieto serveris"
 
 #: src/apps/qml/OllamaSettingsPage.qml:32
 #, kde-format
@@ -222,28 +219,29 @@ msgstr "Ollama"
 #: src/apps/qml/OllamaSettingsPage.qml:32
 #, kde-format
 msgid "OpenAI chat completions"
-msgstr ""
+msgstr "OpenAI tērzēšanas pabeigšana („chat completions”)"
 
 #: src/apps/qml/OllamaSettingsPage.qml:32
 #, kde-format
 msgid "OpenAI Responses"
-msgstr ""
+msgstr "OpenAI atbildes („Responses”)"
 
 #: src/apps/qml/OllamaSettingsPage.qml:38
-#, fuzzy, kde-format
-#| msgid "Ollama server URL"
+#, kde-format
 msgid "Server URL"
-msgstr "„Ollama“ servera adrese"
+msgstr "Servera URL"
 
 #: src/apps/qml/OllamaSettingsPage.qml:46
 #, kde-format
 msgid "API key"
-msgstr ""
+msgstr "API atslēga"
 
 #: src/apps/qml/OllamaSettingsPage.qml:47
 #, kde-format
 msgid "Required by hosted services, ignored by most local servers"
 msgstr ""
+"Nepieciešama mitinātiem pakalpojumiem, lielākā daļa lokālo serveru to neņem "
+"vērā"
 
 #: src/apps/qml/OllamaSettingsPage.qml:54
 #, kde-format
@@ -276,7 +274,7 @@ msgstr "Atkārtošanās sodīšanas koeficients"
 #: src/apps/qml/OllamaSettingsPage.qml:79
 #, kde-format
 msgid "Sets how strongly to penalize repetitions (0 = disabled)"
-msgstr "Nosaka, cik stingri sodīt atkārtošanos ( 0 = izslēgts)"
+msgstr "Nosaka, cik stingri sodīt atkārtošanos (0 = izslēgts)"
 
 #: src/apps/qml/OllamaSettingsPage.qml:89
 #, kde-format
@@ -287,7 +285,8 @@ msgstr "Temperatūra"
 #, kde-format
 msgid "Higher = more creative/random, lower = more focused/deterministic"
 msgstr ""
-"Augstāks = radošākas/nejaušākas atbildes, zemāks = fokusētāks/nosacītāks"
+"Augstāks = radošākas/nejaušākas atbildes, zemāks = mērķtiecīgākas/"
+"determinētākas"
 
 #: src/apps/qml/OllamaSettingsPage.qml:100
 #, kde-format
@@ -314,7 +313,7 @@ msgstr "Augšējais P"
 msgid ""
 "Nucleus sampling – consider tokens that make up this cumulative probability"
 msgstr ""
-"Kodola paraugatlase — apskata datvienības, kas veido kumulatīvo iespējamību"
+"Kodola paraugatlase — ņem vērā datvienības, kas veido šo kumulatīvo varbūtību"
 
 #: src/apps/qml/OllamaSettingsPage.qml:136
 #, kde-format
@@ -327,8 +326,8 @@ msgid ""
 "Minimum probability a token must have to be considered, relative to the "
 "probability of the most likely token"
 msgstr ""
-"Minimālās iespējamība datvienības ņemšanai vērā (relatīvi pret "
-"visiespējamāko datvienību)"
+"Minimālā varbūtība, kāda datvienībai jābūt, lai to ņemtu vērā (relatīvi pret "
+"visvarbūtīgākās datvienības varbūtību)"
 
 #: src/apps/qml/OllamaSettingsPage.qml:147
 #, kde-format
@@ -350,19 +349,19 @@ msgstr "Neizdevās savienoties ar saskarni pie %1: %2"
 #, kde-format
 msgctxt "@info:status"
 msgid "The server rejected the request (HTTP %1)."
-msgstr ""
+msgstr "Serveris noraidīja pieprasījumu (HTTP %1)."
 
 #: src/core/KLLMReply.cpp:237
 #, kde-format
 msgctxt "@info:status"
 msgid "The server rejected the request (HTTP %1): %2"
-msgstr ""
+msgstr "Serveris noraidīja pieprasījumu (HTTP %1): %2"
 
 #: src/core/KLLMReply.cpp:244
 #, kde-format
 msgctxt "@info:status"
 msgid "Could not reach the server: %1"
-msgstr ""
+msgstr "Neizdevās sasniegt serveri: %1"
 
 #~ msgid "Top P [scaled x100]"
 #~ msgstr "Augšējais P [mērogots x100]"
