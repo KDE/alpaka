@@ -39,10 +39,9 @@ msgid "Alpaka"
 msgstr "Alpaka"
 
 #: src/apps/main.cpp:49
-#, fuzzy, kde-format
-#| msgid "Ollama client"
+#, kde-format
 msgid "LLM client"
-msgstr "Ollama 客户端"
+msgstr "LLM 客户端"
 
 #: src/apps/main.cpp:51
 #, kde-format
@@ -121,14 +120,12 @@ msgid "Interface Not Found"
 msgstr "找不到接口"
 
 #: src/apps/qml/ChatView.qml:282
-#, fuzzy, kde-format
-#| msgid ""
-#| "Make sure Ollama is installed and is running. Visit the project's website "
-#| "for setup information."
+#, kde-format
 msgid ""
 "Make sure a supported LLM wrapper is installed and is running. Visit the "
 "project's website for setup information."
-msgstr "确保 Ollama 已安装并正在运行。如需安装信息，请访问该项目的网站。"
+msgstr ""
+"请确保受支持的 LLM 包装器已安装并正在运行。有关设置信息，请访问项目网站。"
 
 #: src/apps/qml/ChatView.qml:285
 #, kde-format
@@ -150,7 +147,7 @@ msgstr "LLM"
 #: src/apps/qml/ConfigurationView.qml:24 src/apps/qml/OllamaSettingsPage.qml:13
 #, kde-format
 msgid "Provider"
-msgstr ""
+msgstr "提供者"
 
 #: src/apps/qml/GeneralSettingsPage.qml:16
 #, kde-format
@@ -204,12 +201,12 @@ msgstr "%1 词元/秒 · %2 词元 · %3 秒"
 #: src/apps/qml/OllamaSettingsPage.qml:30
 #, kde-format
 msgid "API"
-msgstr ""
+msgstr "API"
 
 #: src/apps/qml/OllamaSettingsPage.qml:31
 #, kde-format
 msgid "The API spoken by the server"
-msgstr ""
+msgstr "服务器使用的 API"
 
 #: src/apps/qml/OllamaSettingsPage.qml:32
 #, kde-format
@@ -219,28 +216,27 @@ msgstr "Ollama"
 #: src/apps/qml/OllamaSettingsPage.qml:32
 #, kde-format
 msgid "OpenAI chat completions"
-msgstr ""
+msgstr "OpenAI 聊天补全"
 
 #: src/apps/qml/OllamaSettingsPage.qml:32
 #, kde-format
 msgid "OpenAI Responses"
-msgstr ""
+msgstr "OpenAI 回应"
 
 #: src/apps/qml/OllamaSettingsPage.qml:38
-#, fuzzy, kde-format
-#| msgid "Ollama server URL"
+#, kde-format
 msgid "Server URL"
-msgstr "Ollama 服务器 URL"
+msgstr "服务器 URL"
 
 #: src/apps/qml/OllamaSettingsPage.qml:46
 #, kde-format
 msgid "API key"
-msgstr ""
+msgstr "API 密钥"
 
 #: src/apps/qml/OllamaSettingsPage.qml:47
 #, kde-format
 msgid "Required by hosted services, ignored by most local servers"
-msgstr ""
+msgstr "托管服务要求，大多数本地服务器会忽略"
 
 #: src/apps/qml/OllamaSettingsPage.qml:54
 #, kde-format
@@ -341,16 +337,16 @@ msgstr "无法连接到位于 %1 的接口：%2"
 #, kde-format
 msgctxt "@info:status"
 msgid "The server rejected the request (HTTP %1)."
-msgstr ""
+msgstr "服务器拒绝了请求 (HTTP %1)。"
 
 #: src/core/KLLMReply.cpp:237
 #, kde-format
 msgctxt "@info:status"
 msgid "The server rejected the request (HTTP %1): %2"
-msgstr ""
+msgstr "服务器拒绝了请求 (HTTP %1)：%2"
 
 #: src/core/KLLMReply.cpp:244
 #, kde-format
 msgctxt "@info:status"
 msgid "Could not reach the server: %1"
-msgstr ""
+msgstr "无法访问服务器：%1"
