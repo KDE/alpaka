@@ -31,6 +31,9 @@ target_sources(KLLMCore PRIVATE
     KLLMRequest.cpp
     KLLMRequest.h
 
+    KLLMStreamDecoder.cpp
+    KLLMStreamDecoder.h
+
     KLLMConstants.cpp
     KLLMConstants.h
 )

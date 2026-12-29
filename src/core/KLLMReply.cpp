@@ -15,33 +15,32 @@
 using namespace Qt::StringLiterals;
 using namespace KLLMCore;
 
-namespace
-{
-// Unwraps a server sent event line, skipping keep alives and the end of stream marker.
-QByteArray serverSentEventPayload(const QByteArray &line)
-{
-    const auto trimmed = line.trimmed();
-    if (!trimmed.startsWith("data:")) {
-        return {};
-    }
-
-    const auto payload = trimmed.mid(5).trimmed();
-    return payload == "[DONE]" ? QByteArray{} : payload;
-}
-}
-
 KLLMReply::KLLMReply(QNetworkReply *netReply, QObject *parent, RequestTypes requestType, ApiStyle apiStyle)
     : QObject{parent}
-    , m_reply{netReply}
+    , m_reply{netReply} // The decoder must frame the stream with the reply's own API style; left default-constructed it
+                        // would parse an SSE stream as newline-delimited JSON and drop every chunk.
+    , m_decoder{apiStyle}
     , m_requestType{requestType}
     , m_apiStyle{apiStyle}
 {
     m_elapsed.start();
     connect(m_reply, &QNetworkReply::finished, m_reply, [this] {
-        // Normally, we could assume that the tokens will never be empty once the request finishes, but it could be possible
-        // that the request failed and we have no tokens to parse.
-        if (!m_aborted && m_requestType == RequestTypes::StreamingGenerate && !m_tokens.empty()) {
-            readReplyInfo();
+        if (!m_aborted && m_requestType == RequestTypes::StreamingGenerate) {
+            // Parsing is driven by downloadProgress deltas, so whatever arrived after the last one
+            // would otherwise be dropped and the final chunk truncated.
+            const auto tail = m_reply->readAll();
+            if (!tail.isEmpty()) {
+                m_decoder.addData(tail);
+                for (const auto &chunk : m_decoder.takeChunks()) {
+                    m_tokens.append(chunk);
+                }
+            }
+
+            // Normally, we could assume that the tokens will never be empty once the request
+            // finishes, but it could be possible that the request failed and we have no tokens.
+            if (!m_tokens.empty()) {
+                readReplyInfo();
+            }
         }
 
         detectError();
@@ -58,33 +57,30 @@ KLLMReply::KLLMReply(QNetworkReply *netReply, QObject *parent, RequestTypes requ
     connect(m_reply, &QNetworkReply::downloadProgress, m_reply, [this](qint64 received, qint64 /*total*/) {
         if (m_aborted)
             return;
-        m_incompleteTokens += m_reply->read(received - m_receivedSize);
-        m_receivedSize = received;
-        switch (m_requestType) {
-        case RequestTypes::Show:
-            m_tokens.append(QJsonDocument::fromJson(m_incompleteTokens));
-            break;
-        case RequestTypes::StreamingGenerate:
-            auto completeTokens = m_incompleteTokens.split('\n');
-            if (completeTokens.size() <= 1) {
-                return;
-            }
-            m_incompleteTokens = completeTokens.last();
-            completeTokens.removeLast();
 
-            m_tokens.reserve(completeTokens.count());
-            for (const auto &tok : std::as_const(completeTokens)) {
-                const auto payload = m_apiStyle == Ollama ? tok : serverSentEventPayload(tok);
-                if (payload.isEmpty()) {
-                    continue;
-                }
-                const auto parsed = QJsonDocument::fromJson(payload);
-                if (!parsed.isNull()) {
-                    m_tokens.append(parsed);
-                }
-            }
-            break;
+        // The raw bytes stay on hand so detectError() can still read a failed request's body, which
+        // the decoder may have consumed without producing a chunk from it.
+        const auto data = m_reply->read(received - m_receivedSize);
+        m_receivedSize = received;
+
+        if (m_requestType == RequestTypes::Show) {
+            // /api/show answers with one JSON document, not a stream, so it is parsed whole.
+            m_incompleteTokens += data;
+            m_tokens.append(QJsonDocument::fromJson(m_incompleteTokens));
+            Q_EMIT contentAdded();
+            return;
         }
+
+        m_incompleteTokens += data;
+        m_decoder.addData(data);
+        const auto chunks = m_decoder.takeChunks();
+        for (const auto &chunk : chunks) {
+            m_tokens.append(chunk);
+        }
+
+        // Emitted even when no chunk completed, because a reader that finds nothing new still has to
+        // be told to re-read: the bubble is refreshed from readResponse() here, and skipping this
+        // leaves it empty until a later read happens to yield a chunk.
         Q_EMIT contentAdded();
     });
 }
@@ -116,6 +112,19 @@ QString KLLMReply::readResponse() const
     return ret;
 }
 
+QJsonObject KLLMReply::lastChunkWith(const QString &key) const
+{
+    // Walked backwards, since the closing chunk is the only one carrying these fields.
+    for (auto i = m_tokens.size() - 1; i >= 0; --i) {
+        const auto object = m_tokens[i].object();
+        if (object.contains(key)) {
+            return object;
+        }
+    }
+
+    return {};
+}
+
 QString KLLMReply::tokenContent(const QJsonDocument &token) const
 {
     switch (m_apiStyle) {
@@ -133,7 +142,14 @@ QString KLLMReply::tokenContent(const QJsonDocument &token) const
 void KLLMReply::readReplyInfo()
 {
     if (m_apiStyle == Ollama) {
-        const auto finalResponse = m_tokens.constLast();
+        // The closing chunk is the one that carries the counters, and a stream can end on an
+        // unparsable line, so take the last chunk that actually has them rather than the last chunk.
+        const auto finalResponse = lastChunkWith(QStringLiteral("eval_count"));
+        if (finalResponse.isEmpty()) {
+            qCWarning(KLLMCORE_LOG) << "No chunk carried the closing fields, leaving the reply info unset";
+            return;
+        }
+
         m_info.doneReason = finalResponse["done_reason"_L1].toVariant().toString();
         m_info.messageRole = finalResponse["message"_L1]["role"_L1].toVariant().toString();
         m_info.totalDuration = std::chrono::nanoseconds{finalResponse["total_duration"_L1].toVariant().toULongLong()};
@@ -146,7 +162,12 @@ void KLLMReply::readReplyInfo()
     }
 
     // Both OpenAI APIs spread the closing fields over the last chunks, so keep the latest of each.
+    // The usage block arrives only on the final chunk, which a truncated stream may not deliver.
     const bool responses = m_apiStyle == OpenAIResponses;
+    if (lastChunkWith(responses ? QStringLiteral("response") : QStringLiteral("usage")).isEmpty()) {
+        qCWarning(KLLMCORE_LOG) << "No chunk carried usage, falling back to the measured round trip";
+    }
+
     for (const auto &tok : std::as_const(m_tokens)) {
         const auto usage = responses ? tok["response"_L1]["usage"_L1] : tok["usage"_L1];
         if (usage.isObject()) {

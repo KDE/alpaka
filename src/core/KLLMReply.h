@@ -6,6 +6,7 @@
 #pragma once
 
 #include "KLLMConstants.h"
+#include "KLLMStreamDecoder.h"
 #include "kllmcore_export.h"
 #include <QElapsedTimer>
 #include <QJsonArray>
@@ -159,15 +160,22 @@ Q_SIGNALS:
 
 private:
     QNetworkReply *const m_reply;
+    //! Raw bytes as received, kept for detectError() to read a failed request's body from.
     QByteArray m_incompleteTokens;
+
+    //! Owns the framing and buffering rules for the streamed styles.
+    KLLMStreamDecoder m_decoder;
 
     QList<QJsonDocument> m_tokens;
 
     //! The text carried by a single streamed chunk, empty for chunks that carry none.
     [[nodiscard]] QString tokenContent(const QJsonDocument &token) const;
 
-    //! Fills m_info and m_replyJson once the stream is complete.
+    //! Fills m_info once the stream is complete.
     void readReplyInfo();
+
+    //! Returns the last chunk carrying \a key, or a null object if none does.
+    [[nodiscard]] QJsonObject lastChunkWith(const QString &key) const;
 
     KLLMReplyInfo m_info;
     QElapsedTimer m_elapsed;
