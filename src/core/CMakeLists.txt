@@ -40,8 +40,18 @@ kconfig_add_kcfg_files(KLLMCore GENERATE_MOC kllmcoresettings.kcfgc)
 ecm_qt_declare_logging_category(KLLMCore HEADER kllmcore_debug.h IDENTIFIER KLLMCORE_LOG CATEGORY_NAME org.kde.kllm.core
         DESCRIPTION "kllmcore" EXPORT KLLMCORE)
 
+# One call per macro: GenerateExportHeader writes a single header, so overriding
+# EXPORT_MACRO_NAME alone would drop the kllmcore_export.h the public headers include.
 generate_export_header(KLLMCore
     BASE_NAME kllmcore
+    EXPORT_MACRO_NAME KLLMCORE_EXPORT
+    EXPORT_FILE_NAME ${CMAKE_CURRENT_BINARY_DIR}/kllmcore_export.h
+)
+
+generate_export_header(KLLMCore
+    BASE_NAME kllmcore
+    EXPORT_MACRO_NAME KLLMCORE_INTERNAL_EXPORT
+    EXPORT_FILE_NAME ${CMAKE_CURRENT_BINARY_DIR}/kllmcore_internal_export.h
 )
 
 target_link_libraries(KLLMCore
@@ -78,6 +88,7 @@ install(FILES
 install(FILES
     ${kllmcore_HEADERS}
     ${CMAKE_CURRENT_BINARY_DIR}/kllmcore_export.h
+    ${CMAKE_CURRENT_BINARY_DIR}/kllmcore_internal_export.h
     ${CMAKE_CURRENT_BINARY_DIR}/kllmcoresettings.h
     DESTINATION ${KDE_INSTALL_INCLUDEDIR}/KLLMCore/kllmcore
     COMPONENT Devel
