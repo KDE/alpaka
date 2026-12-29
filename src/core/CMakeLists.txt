@@ -88,8 +88,13 @@ install(FILES
     COMPONENT Devel
 )
 
+# KLLMRequest.h and KLLMStreamDecoder.h are not surfaced as camelcase headers, but the installed
+# KLLMInterface.h and KLLMReply.h include them, so they have to ship next to those headers or a
+# consumer cannot compile against the library.
 install(FILES
     ${kllmcore_HEADERS}
+    KLLMRequest.h
+    KLLMStreamDecoder.h
     ${CMAKE_CURRENT_BINARY_DIR}/kllmcore_export.h
     ${CMAKE_CURRENT_BINARY_DIR}/kllmcore_internal_export.h
     ${CMAKE_CURRENT_BINARY_DIR}/kllmcoresettings.h
