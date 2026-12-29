@@ -1,3 +1,9 @@
+<!--
+SPDX-FileCopyrightText: 2026 Siavosh Kasravi <siavosh.kasravi@gmail.com>
+
+SPDX-License-Identifier: CC0-1.0
+-->
+
 # AGENTS.md
 
 Guidance for AI coding agents working in this repository.
