@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: alpaka\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-19 01:03+0000\n"
+"POT-Creation-Date: 2026-12-30 01:16+0000\n"
 "PO-Revision-Date: 2026-12-19 14:44+0100\n"
 "Last-Translator: Freek de Kruijf <freekdekruijf@kde.nl>\n"
 "Language-Team: \n"
@@ -27,53 +27,53 @@ msgctxt "EMAIL OF TRANSLATORS"
 msgid "Your emails"
 msgstr "freekdekruijf@kde.nl"
 
-#: src/apps/ChatModel.cpp:191
+#: src/apps/ChatModel.cpp:241
 #, kde-format
 msgid "Show model info."
 msgstr "Modelinformatie tonen."
 
-#: src/apps/main.cpp:47 src/apps/qml/ChatView.qml:14
+#: src/apps/main.cpp:50 src/apps/qml/ChatView.qml:14
 #: src/apps/qml/MessageDelegate.qml:68
 #, kde-format
 msgid "Alpaka"
 msgstr "Alpaka"
 
-#: src/apps/main.cpp:49
+#: src/apps/main.cpp:52
 #, kde-format
 msgid "LLM client"
 msgstr "LLM-client"
 
-#: src/apps/main.cpp:51
+#: src/apps/main.cpp:54
 #, kde-format
 msgid "© 2023–2025 Loren Burkholder"
 msgstr "© 2023-2026 Loren Burkholder"
 
-#: src/apps/main.cpp:52
+#: src/apps/main.cpp:55
 #, kde-format
 msgid "Loren Burkholder"
 msgstr "Loren Burkholder"
 
-#: src/apps/main.cpp:52
+#: src/apps/main.cpp:55
 #, kde-format
 msgid "Creator"
 msgstr "Maker"
 
-#: src/apps/main.cpp:53
+#: src/apps/main.cpp:56
 #, kde-format
 msgid "Siavosh Kasravi"
 msgstr "Siavosh Kasravi"
 
-#: src/apps/main.cpp:53
+#: src/apps/main.cpp:56
 #, kde-format
 msgid "Maintainer"
 msgstr "Onderhouder"
 
-#: src/apps/main.cpp:54
+#: src/apps/main.cpp:57
 #, kde-format
 msgid "Laurent Montel"
 msgstr "Laurent Montel"
 
-#: src/apps/main.cpp:54
+#: src/apps/main.cpp:57
 #, kde-format
 msgid "Developer"
 msgstr "Ontwikkelaar"
@@ -90,36 +90,49 @@ msgctxt "@action:intoolbar"
 msgid "Settings"
 msgstr "Instellingen"
 
-#: src/apps/qml/ChatView.qml:53
+#: src/apps/qml/ChatView.qml:57
 #, kde-format
 msgctxt "@action:button"
 msgid "Try Again"
 msgstr "Opnieuw proberen"
 
-#: src/apps/qml/ChatView.qml:72
+#: src/apps/qml/ChatView.qml:77
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Enter a message (Use @ to open the attachment menu)"
 msgstr "Voer een bericht in (gebruik @ om het menu voor bijlagen te openen)"
 
-#: src/apps/qml/ChatView.qml:261
+#: src/apps/qml/ChatView.qml:286
 #, kde-format
 msgid "LLM:"
 msgstr "LLM:"
 
-#: src/apps/qml/ChatView.qml:269
+#: src/apps/qml/ChatView.qml:294
 #, kde-format
 msgctxt "@action:button"
 msgid "Info"
 msgstr "Informatie"
 
-#: src/apps/qml/ChatView.qml:281
+#: src/apps/qml/ChatView.qml:308
+#, kde-format
+msgctxt "@info:placeholder"
+msgid "No Models Found"
+msgstr ""
+
+#: src/apps/qml/ChatView.qml:308
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Interface Not Found"
 msgstr "Interface niet gevonden"
 
-#: src/apps/qml/ChatView.qml:282
+#: src/apps/qml/ChatView.qml:310
+#, kde-format
+msgid ""
+"The interface is reachable, but the server reports no models. Install a "
+"model on the server."
+msgstr ""
+
+#: src/apps/qml/ChatView.qml:311
 #, kde-format
 msgid ""
 "Make sure a supported LLM wrapper is installed and is running. Visit the "
@@ -128,7 +141,7 @@ msgstr ""
 "Ga na dat een ondersteunde LLM-wrapper is geïnstalleerd en actief is. Bezoek "
 "de website van het project voor informatie over de installatie."
 
-#: src/apps/qml/ChatView.qml:285
+#: src/apps/qml/ChatView.qml:314
 #, kde-format
 msgctxt "@action:button"
 msgid "Visit Website"
@@ -199,62 +212,62 @@ msgctxt "'toks' is short for 'tokens'"
 msgid "%1 tok/s · %2 tokens · %3 seconds"
 msgstr "%1 tok/s · %2 tokens · %3 seconden"
 
-#: src/apps/qml/OllamaSettingsPage.qml:30
+#: src/apps/qml/OllamaSettingsPage.qml:37
 #, kde-format
 msgid "API"
 msgstr "API"
 
-#: src/apps/qml/OllamaSettingsPage.qml:31
+#: src/apps/qml/OllamaSettingsPage.qml:38
 #, kde-format
 msgid "The API spoken by the server"
 msgstr "De API die door de server wordt gehanteerd"
 
-#: src/apps/qml/OllamaSettingsPage.qml:32
+#: src/apps/qml/OllamaSettingsPage.qml:39
 #, kde-format
 msgid "Ollama"
 msgstr "Ollama"
 
-#: src/apps/qml/OllamaSettingsPage.qml:32
+#: src/apps/qml/OllamaSettingsPage.qml:39
 #, kde-format
 msgid "OpenAI chat completions"
 msgstr "OpenAI-chat voltooiingen"
 
-#: src/apps/qml/OllamaSettingsPage.qml:32
+#: src/apps/qml/OllamaSettingsPage.qml:39
 #, kde-format
 msgid "OpenAI Responses"
 msgstr "OpenAI reacties"
 
-#: src/apps/qml/OllamaSettingsPage.qml:38
+#: src/apps/qml/OllamaSettingsPage.qml:45
 #, kde-format
 msgid "Server URL"
 msgstr "URL van server"
 
-#: src/apps/qml/OllamaSettingsPage.qml:46
+#: src/apps/qml/OllamaSettingsPage.qml:53
 #, kde-format
 msgid "API key"
 msgstr "API-sleutel"
 
-#: src/apps/qml/OllamaSettingsPage.qml:47
+#: src/apps/qml/OllamaSettingsPage.qml:54
 #, kde-format
 msgid "Required by hosted services, ignored by most local servers"
 msgstr "Vereist door gehoste diensten, genegeerd door de meeste lokale servers"
 
-#: src/apps/qml/OllamaSettingsPage.qml:54
+#: src/apps/qml/OllamaSettingsPage.qml:61
 #, kde-format
 msgid "Advanced Parameters"
 msgstr "Geavanceerde parameters"
 
-#: src/apps/qml/OllamaSettingsPage.qml:58
+#: src/apps/qml/OllamaSettingsPage.qml:65
 #, kde-format
 msgid "Context size"
 msgstr "Contextgrootte"
 
-#: src/apps/qml/OllamaSettingsPage.qml:67
+#: src/apps/qml/OllamaSettingsPage.qml:74
 #, kde-format
 msgid "Repeat penalty lookback tokens"
 msgstr "Herhaal terugkijktokens voor straffen"
 
-#: src/apps/qml/OllamaSettingsPage.qml:69
+#: src/apps/qml/OllamaSettingsPage.qml:76
 #, kde-format
 msgid ""
 "How far back to look for repeated tokens (0 = disabled, -1 = context size)"
@@ -262,60 +275,60 @@ msgstr ""
 "Hoe ver terug te zoeken naar herhaalde tokens (0 = uitgeschakeld, -1 = "
 "contextgrootte)"
 
-#: src/apps/qml/OllamaSettingsPage.qml:77
+#: src/apps/qml/OllamaSettingsPage.qml:84
 #, kde-format
 msgid "Repeat penalization factor"
 msgstr "Herhaal straffactor"
 
-#: src/apps/qml/OllamaSettingsPage.qml:79
+#: src/apps/qml/OllamaSettingsPage.qml:86
 #, kde-format
 msgid "Sets how strongly to penalize repetitions (0 = disabled)"
 msgstr ""
 "Hiermee wordt ingesteld hoe streng herhalingen worden bestraft (0 = "
 "uitgeschakeld)"
 
-#: src/apps/qml/OllamaSettingsPage.qml:89
+#: src/apps/qml/OllamaSettingsPage.qml:96
 #, kde-format
 msgid "Temperature"
 msgstr "Temperatuur"
 
-#: src/apps/qml/OllamaSettingsPage.qml:90
+#: src/apps/qml/OllamaSettingsPage.qml:97
 #, kde-format
 msgid "Higher = more creative/random, lower = more focused/deterministic"
 msgstr "Hoger = creatiever/spontaner, lager = meer gefocust/deterministisch"
 
-#: src/apps/qml/OllamaSettingsPage.qml:100
+#: src/apps/qml/OllamaSettingsPage.qml:107
 #, kde-format
 msgid "Seed (-1 = random)"
 msgstr "Seed (-1 = willekeurig)"
 
-#: src/apps/qml/OllamaSettingsPage.qml:109
+#: src/apps/qml/OllamaSettingsPage.qml:116
 #, kde-format
 msgid "Maximum tokens to predict (-1 = unlimited)"
 msgstr "Maximum van te voorspellen tokens (-1 = ongelimiteerd)"
 
-#: src/apps/qml/OllamaSettingsPage.qml:117
+#: src/apps/qml/OllamaSettingsPage.qml:124
 #, kde-format
 msgid "Top K"
 msgstr "Hoogste K"
 
-#: src/apps/qml/OllamaSettingsPage.qml:126
+#: src/apps/qml/OllamaSettingsPage.qml:133
 #, kde-format
 msgid "Top P"
 msgstr "Hoogste P"
 
-#: src/apps/qml/OllamaSettingsPage.qml:127
+#: src/apps/qml/OllamaSettingsPage.qml:134
 #, kde-format
 msgid ""
 "Nucleus sampling – consider tokens that make up this cumulative probability"
 msgstr "Kernsteekproeven – beschouw de tokens die deze cumulatieve kans vormen"
 
-#: src/apps/qml/OllamaSettingsPage.qml:136
+#: src/apps/qml/OllamaSettingsPage.qml:143
 #, kde-format
 msgid "Min P"
 msgstr "Laagste P"
 
-#: src/apps/qml/OllamaSettingsPage.qml:138
+#: src/apps/qml/OllamaSettingsPage.qml:145
 #, kde-format
 msgid ""
 "Minimum probability a token must have to be considered, relative to the "
@@ -325,35 +338,45 @@ msgstr ""
 "komen, ten opzichte van de waarschijnlijkheid van het meest waarschijnlijke "
 "token"
 
-#: src/apps/qml/OllamaSettingsPage.qml:147
+#: src/apps/qml/OllamaSettingsPage.qml:154
 #, kde-format
 msgid "Reset to defaults"
 msgstr "Standaardwaarden herstellen"
 
-#: src/apps/qml/OllamaSettingsPage.qml:149
+#: src/apps/qml/OllamaSettingsPage.qml:156
 #, kde-format
 msgid "Restore all settings to their recommended default values"
 msgstr "Herstel alle instellingen naar de aanbevolen standaardwaarden"
 
-#: src/core/KLLMInterface.cpp:189
+#: src/core/KLLMInterface.cpp:127 src/core/KLLMInterface.cpp:160
+#, kde-format
+msgid "The interface is not ready."
+msgstr ""
+
+#: src/core/KLLMInterface.cpp:133 src/core/KLLMInterface.cpp:164
+#, kde-format
+msgid "The server reports no models."
+msgstr ""
+
+#: src/core/KLLMInterface.cpp:204
 #, kde-format
 msgctxt "%1 is an URL, %2 an error description"
 msgid "Failed to connect to interface at %1: %2"
 msgstr "Verbinden is mislukt met interface op %1: %2"
 
-#: src/core/KLLMReply.cpp:235
+#: src/core/KLLMReply.cpp:234
 #, kde-format
 msgctxt "@info:status"
 msgid "The server rejected the request (HTTP %1)."
 msgstr "De server weigerde het verzoek (HTTP %1)."
 
-#: src/core/KLLMReply.cpp:237
+#: src/core/KLLMReply.cpp:236
 #, kde-format
 msgctxt "@info:status"
 msgid "The server rejected the request (HTTP %1): %2"
 msgstr "De server weigerde het verzoek (HTTP %1): %2"
 
-#: src/core/KLLMReply.cpp:244
+#: src/core/KLLMReply.cpp:243
 #, kde-format
 msgctxt "@info:status"
 msgid "Could not reach the server: %1"

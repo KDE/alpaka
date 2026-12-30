@@ -4,7 +4,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: alpaka\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-19 01:03+0000\n"
+"POT-Creation-Date: 2026-12-30 01:16+0000\n"
 "PO-Revision-Date: 2026-09-14 20:10+0200\n"
 "Last-Translator: Roman Paholík <wizzardsk@gmail.com>\n"
 "Language-Team: Slovak <kde-sk@linux.sk>\n"
@@ -25,54 +25,54 @@ msgctxt "EMAIL OF TRANSLATORS"
 msgid "Your emails"
 msgstr "wizzardsk@gmail.com"
 
-#: src/apps/ChatModel.cpp:191
+#: src/apps/ChatModel.cpp:241
 #, kde-format
 msgid "Show model info."
 msgstr "Zobraziť informácie o modeli."
 
-#: src/apps/main.cpp:47 src/apps/qml/ChatView.qml:14
+#: src/apps/main.cpp:50 src/apps/qml/ChatView.qml:14
 #: src/apps/qml/MessageDelegate.qml:68
 #, kde-format
 msgid "Alpaka"
 msgstr "Alpaka"
 
-#: src/apps/main.cpp:49
+#: src/apps/main.cpp:52
 #, fuzzy, kde-format
 #| msgid "Ollama client"
 msgid "LLM client"
 msgstr "Ollama klient"
 
-#: src/apps/main.cpp:51
+#: src/apps/main.cpp:54
 #, kde-format
 msgid "© 2023–2025 Loren Burkholder"
 msgstr "© 2023 Loren Burkholder"
 
-#: src/apps/main.cpp:52
+#: src/apps/main.cpp:55
 #, kde-format
 msgid "Loren Burkholder"
 msgstr "Loren Burkholder"
 
-#: src/apps/main.cpp:52
+#: src/apps/main.cpp:55
 #, kde-format
 msgid "Creator"
 msgstr "Tvorca"
 
-#: src/apps/main.cpp:53
+#: src/apps/main.cpp:56
 #, kde-format
 msgid "Siavosh Kasravi"
 msgstr "Siavosh Kasravi"
 
-#: src/apps/main.cpp:53
+#: src/apps/main.cpp:56
 #, kde-format
 msgid "Maintainer"
 msgstr "Správca"
 
-#: src/apps/main.cpp:54
+#: src/apps/main.cpp:57
 #, kde-format
 msgid "Laurent Montel"
 msgstr "Laurent Montel"
 
-#: src/apps/main.cpp:54
+#: src/apps/main.cpp:57
 #, kde-format
 msgid "Developer"
 msgstr "Vývojár"
@@ -89,36 +89,49 @@ msgctxt "@action:intoolbar"
 msgid "Settings"
 msgstr "Nastavenia"
 
-#: src/apps/qml/ChatView.qml:53
+#: src/apps/qml/ChatView.qml:57
 #, kde-format
 msgctxt "@action:button"
 msgid "Try Again"
 msgstr "Skús znova"
 
-#: src/apps/qml/ChatView.qml:72
+#: src/apps/qml/ChatView.qml:77
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Enter a message (Use @ to open the attachment menu)"
 msgstr "Zadajte správu (Použite @ na otvorenie ponuky príloh)"
 
-#: src/apps/qml/ChatView.qml:261
+#: src/apps/qml/ChatView.qml:286
 #, kde-format
 msgid "LLM:"
 msgstr "LLM:"
 
-#: src/apps/qml/ChatView.qml:269
+#: src/apps/qml/ChatView.qml:294
 #, kde-format
 msgctxt "@action:button"
 msgid "Info"
 msgstr "Info"
 
-#: src/apps/qml/ChatView.qml:281
+#: src/apps/qml/ChatView.qml:308
+#, kde-format
+msgctxt "@info:placeholder"
+msgid "No Models Found"
+msgstr ""
+
+#: src/apps/qml/ChatView.qml:308
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Interface Not Found"
 msgstr "Interface Not Found"
 
-#: src/apps/qml/ChatView.qml:282
+#: src/apps/qml/ChatView.qml:310
+#, kde-format
+msgid ""
+"The interface is reachable, but the server reports no models. Install a "
+"model on the server."
+msgstr ""
+
+#: src/apps/qml/ChatView.qml:311
 #, fuzzy, kde-format
 #| msgid ""
 #| "Make sure Ollama is installed and is running. Visit the project's website "
@@ -130,7 +143,7 @@ msgstr ""
 "Uistite sa, že Ollama je nainštalovaná a beží. Navštívte webovú stránku "
 "projektu pre informácie o nastavení."
 
-#: src/apps/qml/ChatView.qml:285
+#: src/apps/qml/ChatView.qml:314
 #, kde-format
 msgctxt "@action:button"
 msgid "Visit Website"
@@ -201,63 +214,63 @@ msgctxt "'toks' is short for 'tokens'"
 msgid "%1 tok/s · %2 tokens · %3 seconds"
 msgstr "%1 tok/s · %2 tokens · %3 seconds"
 
-#: src/apps/qml/OllamaSettingsPage.qml:30
+#: src/apps/qml/OllamaSettingsPage.qml:37
 #, kde-format
 msgid "API"
 msgstr ""
 
-#: src/apps/qml/OllamaSettingsPage.qml:31
+#: src/apps/qml/OllamaSettingsPage.qml:38
 #, kde-format
 msgid "The API spoken by the server"
 msgstr ""
 
-#: src/apps/qml/OllamaSettingsPage.qml:32
+#: src/apps/qml/OllamaSettingsPage.qml:39
 #, kde-format
 msgid "Ollama"
 msgstr "Ollama"
 
-#: src/apps/qml/OllamaSettingsPage.qml:32
+#: src/apps/qml/OllamaSettingsPage.qml:39
 #, kde-format
 msgid "OpenAI chat completions"
 msgstr ""
 
-#: src/apps/qml/OllamaSettingsPage.qml:32
+#: src/apps/qml/OllamaSettingsPage.qml:39
 #, kde-format
 msgid "OpenAI Responses"
 msgstr ""
 
-#: src/apps/qml/OllamaSettingsPage.qml:38
+#: src/apps/qml/OllamaSettingsPage.qml:45
 #, fuzzy, kde-format
 #| msgid "Ollama server URL"
 msgid "Server URL"
 msgstr "URL servera Ollama"
 
-#: src/apps/qml/OllamaSettingsPage.qml:46
+#: src/apps/qml/OllamaSettingsPage.qml:53
 #, kde-format
 msgid "API key"
 msgstr ""
 
-#: src/apps/qml/OllamaSettingsPage.qml:47
+#: src/apps/qml/OllamaSettingsPage.qml:54
 #, kde-format
 msgid "Required by hosted services, ignored by most local servers"
 msgstr ""
 
-#: src/apps/qml/OllamaSettingsPage.qml:54
+#: src/apps/qml/OllamaSettingsPage.qml:61
 #, kde-format
 msgid "Advanced Parameters"
 msgstr "Advanced Parameters"
 
-#: src/apps/qml/OllamaSettingsPage.qml:58
+#: src/apps/qml/OllamaSettingsPage.qml:65
 #, kde-format
 msgid "Context size"
 msgstr "Veľkosť kontextu"
 
-#: src/apps/qml/OllamaSettingsPage.qml:67
+#: src/apps/qml/OllamaSettingsPage.qml:74
 #, kde-format
 msgid "Repeat penalty lookback tokens"
 msgstr "Tokeny spätného pohľadu penalizácie opakovania"
 
-#: src/apps/qml/OllamaSettingsPage.qml:69
+#: src/apps/qml/OllamaSettingsPage.qml:76
 #, kde-format
 msgid ""
 "How far back to look for repeated tokens (0 = disabled, -1 = context size)"
@@ -265,61 +278,61 @@ msgstr ""
 "Ako ďaleko do minulosti hľadať opakované tokeny (0 = vypnuté, -1 = veľkosť "
 "kontextu)"
 
-#: src/apps/qml/OllamaSettingsPage.qml:77
+#: src/apps/qml/OllamaSettingsPage.qml:84
 #, kde-format
 msgid "Repeat penalization factor"
 msgstr "Faktor penalizácie opakovania"
 
-#: src/apps/qml/OllamaSettingsPage.qml:79
+#: src/apps/qml/OllamaSettingsPage.qml:86
 #, kde-format
 msgid "Sets how strongly to penalize repetitions (0 = disabled)"
 msgstr "Nastavuje silu penalizácie opakovaní (0 = vypnuté)"
 
-#: src/apps/qml/OllamaSettingsPage.qml:89
+#: src/apps/qml/OllamaSettingsPage.qml:96
 #, kde-format
 msgid "Temperature"
 msgstr "Teplota"
 
-#: src/apps/qml/OllamaSettingsPage.qml:90
+#: src/apps/qml/OllamaSettingsPage.qml:97
 #, kde-format
 msgid "Higher = more creative/random, lower = more focused/deterministic"
 msgstr ""
 "Vyššia = kreatívnejšie/náhodnejšie, nižšia = sústredenejšie/"
 "deterministickejšie"
 
-#: src/apps/qml/OllamaSettingsPage.qml:100
+#: src/apps/qml/OllamaSettingsPage.qml:107
 #, kde-format
 msgid "Seed (-1 = random)"
 msgstr "Semienko (-1 = náhodné)"
 
-#: src/apps/qml/OllamaSettingsPage.qml:109
+#: src/apps/qml/OllamaSettingsPage.qml:116
 #, kde-format
 msgid "Maximum tokens to predict (-1 = unlimited)"
 msgstr "Maximálny počet tokenov na predikciu (-1 = neobmedzený)"
 
-#: src/apps/qml/OllamaSettingsPage.qml:117
+#: src/apps/qml/OllamaSettingsPage.qml:124
 #, kde-format
 msgid "Top K"
 msgstr "Top K"
 
-#: src/apps/qml/OllamaSettingsPage.qml:126
+#: src/apps/qml/OllamaSettingsPage.qml:133
 #, kde-format
 msgid "Top P"
 msgstr "Top P"
 
-#: src/apps/qml/OllamaSettingsPage.qml:127
+#: src/apps/qml/OllamaSettingsPage.qml:134
 #, kde-format
 msgid ""
 "Nucleus sampling – consider tokens that make up this cumulative probability"
 msgstr ""
 "Vzorkovanie jadra – zvažovať tokeny tvoriac túto kumulatívnu pravdepodobnosť"
 
-#: src/apps/qml/OllamaSettingsPage.qml:136
+#: src/apps/qml/OllamaSettingsPage.qml:143
 #, kde-format
 msgid "Min P"
 msgstr "Min P"
 
-#: src/apps/qml/OllamaSettingsPage.qml:138
+#: src/apps/qml/OllamaSettingsPage.qml:145
 #, kde-format
 msgid ""
 "Minimum probability a token must have to be considered, relative to the "
@@ -328,35 +341,45 @@ msgstr ""
 "Minimálna pravdepodobnosť, ktorú musí token mať, aby bol braný do úvahy, "
 "relatívne voči pravdepodobnosti najpravdepodobnejšieho tokenu"
 
-#: src/apps/qml/OllamaSettingsPage.qml:147
+#: src/apps/qml/OllamaSettingsPage.qml:154
 #, kde-format
 msgid "Reset to defaults"
 msgstr "Vrátiť na štandardné"
 
-#: src/apps/qml/OllamaSettingsPage.qml:149
+#: src/apps/qml/OllamaSettingsPage.qml:156
 #, kde-format
 msgid "Restore all settings to their recommended default values"
 msgstr "Obnoviť všetky nastavenia na odporúčané predvolené hodnoty"
 
-#: src/core/KLLMInterface.cpp:189
+#: src/core/KLLMInterface.cpp:127 src/core/KLLMInterface.cpp:160
+#, kde-format
+msgid "The interface is not ready."
+msgstr ""
+
+#: src/core/KLLMInterface.cpp:133 src/core/KLLMInterface.cpp:164
+#, kde-format
+msgid "The server reports no models."
+msgstr ""
+
+#: src/core/KLLMInterface.cpp:204
 #, kde-format
 msgctxt "%1 is an URL, %2 an error description"
 msgid "Failed to connect to interface at %1: %2"
 msgstr "Nepodarilo sa connect to interface at %1: %2"
 
-#: src/core/KLLMReply.cpp:235
+#: src/core/KLLMReply.cpp:234
 #, kde-format
 msgctxt "@info:status"
 msgid "The server rejected the request (HTTP %1)."
 msgstr ""
 
-#: src/core/KLLMReply.cpp:237
+#: src/core/KLLMReply.cpp:236
 #, kde-format
 msgctxt "@info:status"
 msgid "The server rejected the request (HTTP %1): %2"
 msgstr ""
 
-#: src/core/KLLMReply.cpp:244
+#: src/core/KLLMReply.cpp:243
 #, kde-format
 msgctxt "@info:status"
 msgid "Could not reach the server: %1"
