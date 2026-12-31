@@ -168,6 +168,9 @@ private:
 
     QList<QJsonDocument> m_tokens;
 
+    //! The streamed text accumulated chunk by chunk, so readResponse() does not rebuild it from every token.
+    QString m_response;
+
     //! The text carried by a single streamed chunk, empty for chunks that carry none.
     [[nodiscard]] QString tokenContent(const QJsonDocument &token) const;
 

@@ -33,6 +33,7 @@ KLLMReply::KLLMReply(QNetworkReply *netReply, QObject *parent, RequestTypes requ
                 m_decoder.addData(tail);
                 for (const auto &chunk : m_decoder.takeChunks()) {
                     m_tokens.append(chunk);
+                    m_response += tokenContent(chunk);
                 }
             }
 
@@ -76,6 +77,7 @@ KLLMReply::KLLMReply(QNetworkReply *netReply, QObject *parent, RequestTypes requ
         const auto chunks = m_decoder.takeChunks();
         for (const auto &chunk : chunks) {
             m_tokens.append(chunk);
+            m_response += tokenContent(chunk);
         }
 
         // Emitted even when no chunk completed, because a reader that finds nothing new still has to
@@ -104,9 +106,7 @@ QString KLLMReply::readResponse() const
             + QString::fromLatin1(QJsonDocument::fromVariant(m_tokens.constFirst()["model_info"_L1].toVariant()).toJson()) + QString::fromLatin1("\n```\n");
         break;
     case RequestTypes::StreamingGenerate:
-        for (const auto &tok : m_tokens)
-            ret += tokenContent(tok);
-        break;
+        return m_response;
     }
 
     return ret;
