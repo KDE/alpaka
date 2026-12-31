@@ -15,7 +15,7 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
   <include>KLLMInterface.h</include>
   <include>KLLMConstants.h</include>
   <kcfgfile name="alpakarc"/>
-  <group name="Ollama">
+  <group name="Provider">
     <entry name="ServerUrl" type="Url">
       <label>The URL to the Ollama instance</label>
       <default code="true">KLLMCore::ollamaUrl()</default>
@@ -85,17 +85,17 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
     <entry name="ApiKey" type="Password">
       <label>The bearer token sent to the server, if it requires one</label>
     </entry>
-    <entry name="ShowDebugInfo" type="bool">
+    <entry name="ShowDebugInfo" type="Bool">
       <label>Show debug information</label>
       <default>false</default>
     </entry>
   </group>
   <group name="General">
-    <entry name="SystemTray" type="bool">
+    <entry name="SystemTray" type="Bool">
       <label>Close Alpaka to system tray</label>
       <default>false</default>
     </entry>
-    <entry name="AutoScrollDown" type="bool">
+    <entry name="AutoScrollDown" type="Bool">
       <label>Auto scroll down when a new prompt is posted</label>
       <default>true</default>
     </entry>
