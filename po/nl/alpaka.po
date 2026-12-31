@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: alpaka\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-30 01:16+0000\n"
-"PO-Revision-Date: 2026-12-19 14:44+0100\n"
+"PO-Revision-Date: 2026-12-30 15:18+0100\n"
 "Last-Translator: Freek de Kruijf <freekdekruijf@kde.nl>\n"
 "Language-Team: \n"
 "Language: nl\n"
@@ -117,7 +117,7 @@ msgstr "Informatie"
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "No Models Found"
-msgstr ""
+msgstr "Geen modellen gevonden"
 
 #: src/apps/qml/ChatView.qml:308
 #, kde-format
@@ -131,6 +131,8 @@ msgid ""
 "The interface is reachable, but the server reports no models. Install a "
 "model on the server."
 msgstr ""
+"De interface is bereikbaar, maar de server meldt dat er geen modellen "
+"aanwezig zijn. Installeer een model op de server."
 
 #: src/apps/qml/ChatView.qml:311
 #, kde-format
@@ -351,12 +353,12 @@ msgstr "Herstel alle instellingen naar de aanbevolen standaardwaarden"
 #: src/core/KLLMInterface.cpp:127 src/core/KLLMInterface.cpp:160
 #, kde-format
 msgid "The interface is not ready."
-msgstr ""
+msgstr "Het interface is niet gereed."
 
 #: src/core/KLLMInterface.cpp:133 src/core/KLLMInterface.cpp:164
 #, kde-format
 msgid "The server reports no models."
-msgstr ""
+msgstr "De server rapporteert geen modellen."
 
 #: src/core/KLLMInterface.cpp:204
 #, kde-format

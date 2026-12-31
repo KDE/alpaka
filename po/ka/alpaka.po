@@ -8,7 +8,7 @@ msgstr ""
 "Project-Id-Version: alpaka\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-30 01:16+0000\n"
-"PO-Revision-Date: 2026-12-19 07:16+0100\n"
+"PO-Revision-Date: 2026-12-30 07:20+0100\n"
 "Last-Translator: Temuri Doghonadze <temuri.doghonadze@gmail.com>\n"
 "Language-Team: Georgian <kde-i18n-doc@kde.org>\n"
 "Language: ka\n"
@@ -119,7 +119,7 @@ msgstr "ინფორმაცია"
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "No Models Found"
-msgstr ""
+msgstr "მოდელები აღმოჩენილი არაა"
 
 #: src/apps/qml/ChatView.qml:308
 #, kde-format
@@ -133,6 +133,8 @@ msgid ""
 "The interface is reachable, but the server reports no models. Install a "
 "model on the server."
 msgstr ""
+"ინტერფეისი ხელმისაწვდომია, მაგრამ სერვერს მოდელებზე არაფერი მოუწერია. "
+"დააყენეთ სერვერზე მოდელი."
 
 #: src/apps/qml/ChatView.qml:311
 #, kde-format
@@ -356,12 +358,12 @@ msgstr "ყველა პარამეტრის აღდგენა მ
 #: src/core/KLLMInterface.cpp:127 src/core/KLLMInterface.cpp:160
 #, kde-format
 msgid "The interface is not ready."
-msgstr ""
+msgstr "ინტერფეისი მზად არაა."
 
 #: src/core/KLLMInterface.cpp:133 src/core/KLLMInterface.cpp:164
 #, kde-format
 msgid "The server reports no models."
-msgstr ""
+msgstr "სერვერი იწერება, რომ მოდელები არ აქვს."
 
 #: src/core/KLLMInterface.cpp:204
 #, kde-format

@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: alpaka\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-30 01:16+0000\n"
-"PO-Revision-Date: 2026-12-19 17:24+0300\n"
+"PO-Revision-Date: 2026-12-30 12:16+0300\n"
 "Last-Translator: Emir SARI <emir_sari@icloud.com>\n"
 "Language-Team: Turkish <kde-l10n-tr@kde.org>\n"
 "Language: tr\n"
@@ -117,13 +117,13 @@ msgstr "Bilgi"
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "No Models Found"
-msgstr ""
+msgstr "Bulunan model yok"
 
 #: src/apps/qml/ChatView.qml:308
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "Interface Not Found"
-msgstr "Arayüz bulunamadı."
+msgstr "Bulunan arayüz yok"
 
 #: src/apps/qml/ChatView.qml:310
 #, kde-format
@@ -131,6 +131,8 @@ msgid ""
 "The interface is reachable, but the server reports no models. Install a "
 "model on the server."
 msgstr ""
+"Arayüze ulaşılabiliyor; ancak sunucu hiçbir model bildirmiyor. Sunucuya bir "
+"model kurun."
 
 #: src/apps/qml/ChatView.qml:311
 #, kde-format
@@ -351,12 +353,12 @@ msgstr "Tüm ayarları önerilen varsayılan değerlerine sıfırla"
 #: src/core/KLLMInterface.cpp:127 src/core/KLLMInterface.cpp:160
 #, kde-format
 msgid "The interface is not ready."
-msgstr ""
+msgstr "Arayüz hazır değil."
 
 #: src/core/KLLMInterface.cpp:133 src/core/KLLMInterface.cpp:164
 #, kde-format
 msgid "The server reports no models."
-msgstr ""
+msgstr "Sunucu hiçbir model bildirmiyor."
 
 #: src/core/KLLMInterface.cpp:204
 #, kde-format

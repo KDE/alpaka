@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: alpaka\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-30 01:16+0000\n"
-"PO-Revision-Date: 2026-12-19 09:53+0200\n"
+"PO-Revision-Date: 2026-12-30 21:46+0200\n"
 "Last-Translator: Yuri Chornoivan <yurchor@ukr.net>\n"
 "Language-Team: Ukrainian <trans-uk@lists.fedoraproject.org>\n"
 "Language: uk\n"
@@ -118,7 +118,7 @@ msgstr "Відомості"
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "No Models Found"
-msgstr ""
+msgstr "Моделей не знайдено"
 
 #: src/apps/qml/ChatView.qml:308
 #, kde-format
@@ -132,6 +132,8 @@ msgid ""
 "The interface is reachable, but the server reports no models. Install a "
 "model on the server."
 msgstr ""
+"Інтерфейс є доступним, але не повідомляє про жодну наявну модель. Встановіть "
+"модель на сервері."
 
 #: src/apps/qml/ChatView.qml:311
 #, kde-format
@@ -352,12 +354,12 @@ msgstr "Відновити для усіх параметрів рекоменд
 #: src/core/KLLMInterface.cpp:127 src/core/KLLMInterface.cpp:160
 #, kde-format
 msgid "The interface is not ready."
-msgstr ""
+msgstr "Інтерфейс неготовий."
 
 #: src/core/KLLMInterface.cpp:133 src/core/KLLMInterface.cpp:164
 #, kde-format
 msgid "The server reports no models."
-msgstr ""
+msgstr "Сервер не повідомляє про жодну модель."
 
 #: src/core/KLLMInterface.cpp:204
 #, kde-format

@@ -4,7 +4,7 @@ msgstr ""
 "Project-Id-Version: \n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-30 01:16+0000\n"
-"PO-Revision-Date: 2026-12-19 08:30+0100\n"
+"PO-Revision-Date: 2026-12-30 09:59+0100\n"
 "Last-Translator: Matjaž Jeran <matjaz.jeran@amis.net>\n"
 "Language-Team: Slovenian <lugos-slo@lugos.si>\n"
 "Language: sl\n"
@@ -115,7 +115,7 @@ msgstr "Informacije"
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "No Models Found"
-msgstr ""
+msgstr "Ni najdenih modelov"
 
 #: src/apps/qml/ChatView.qml:308
 #, kde-format
@@ -129,6 +129,8 @@ msgid ""
 "The interface is reachable, but the server reports no models. Install a "
 "model on the server."
 msgstr ""
+"Vmesnik je dosegljiv, vendar strežnik ne poroča o nobenih modelih. Namestite "
+"model na strežnik."
 
 #: src/apps/qml/ChatView.qml:311
 #, kde-format
@@ -349,12 +351,12 @@ msgstr "Obnovi vse nastavitve na priporočene privzete vrednosti"
 #: src/core/KLLMInterface.cpp:127 src/core/KLLMInterface.cpp:160
 #, kde-format
 msgid "The interface is not ready."
-msgstr ""
+msgstr "Vmesnik ni pripravljen."
 
 #: src/core/KLLMInterface.cpp:133 src/core/KLLMInterface.cpp:164
 #, kde-format
 msgid "The server reports no models."
-msgstr ""
+msgstr "Strežnik ne poroča o nobenih modelih."
 
 #: src/core/KLLMInterface.cpp:204
 #, kde-format
