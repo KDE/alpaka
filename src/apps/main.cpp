@@ -14,6 +14,7 @@
 #include <QUrl>
 
 #include "ChatModel.h"
+#include "SecretStore.h"
 #include "alpaka-version.h"
 #include "controller.h"
 #include "kllmcoresettings.h"
@@ -67,6 +68,7 @@ int main(int argc, char *argv[])
     auto settings = KLLMCoreSettings::self();
     auto &controller = Controller::instance();
     qmlRegisterSingletonInstance("org.kde.alpaka", 1, 0, "AlpakaSettings", settings);
+    qmlRegisterSingletonInstance("org.kde.alpaka", 1, 0, "AlpakaSecrets", &SecretStore::instance());
     qmlRegisterSingletonInstance("org.kde.alpaka", 1, 0, "Controller", &controller);
     qmlRegisterType<ChatModel>("org.kde.alpaka", 0, 1, "ChatModel");
 

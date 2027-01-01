@@ -82,9 +82,8 @@ SPDX-License-Identifier: GPL-2.0-only OR GPL-3.0-only OR LicenseRef-KDE-Accepted
       </choices>
       <default>Ollama</default>
     </entry>
-    <entry name="ApiKey" type="Password">
-      <label>The bearer token sent to the server, if it requires one</label>
-    </entry>
+    <!-- The bearer token is not an entry here: KConfigSkeleton stores a Password entry as a plain
+         string, so it is kept in the user's wallet by SecretStore instead. -->
     <entry name="ShowDebugInfo" type="Bool">
       <label>Show debug information</label>
       <default>false</default>

@@ -15,7 +15,8 @@
         "--socket=fallback-x11",
         "--socket=wayland",
         "--socket=pulseaudio",
-        "--share=network"
+        "--share=network",
+        "--talk-name=org.kde.kwalletd6"
     ],
     "cleanup": [
         "*.a",

@@ -9,6 +9,11 @@ ecm_add_qml_module(alpaka
     VERSION 1.0
 )
 
+# KLLMCORE_LOG cannot be used here: ECM's EXPORT argument only registers category metadata, so the
+# category's definition stays a hidden symbol inside libkllmcore.
+ecm_qt_declare_logging_category(alpaka HEADER alpaka_debug.h IDENTIFIER ALPAKA_LOG
+        CATEGORY_NAME org.kde.alpaka)
+
 configure_file(config-alpaka.h.in ${CMAKE_CURRENT_BINARY_DIR}/config-alpaka.h)
 
 target_sources(alpaka PRIVATE
@@ -16,6 +21,9 @@ target_sources(alpaka PRIVATE
 
     ChatModel.cpp
     ChatModel.h
+
+    SecretStore.cpp
+    SecretStore.h
 
     windowcontroller.cpp
     windowcontroller.h
@@ -52,11 +60,16 @@ target_link_libraries(alpaka PRIVATE
     KF6::ConfigCore
     KF6::ConfigGui
     KF6::Crash
+    KF6::Wallet
     KLLMCore
     KF6::StatusNotifierItem
     KF6::WindowSystem
 )
 
 target_include_directories(alpaka PRIVATE ${CMAKE_BINARY_DIR})
+
+if(BUILD_TESTING)
+    add_subdirectory(autotests)
+endif()
 
 install(TARGETS alpaka ${KDE_INSTALL_TARGETS_DEFAULT_ARGS})

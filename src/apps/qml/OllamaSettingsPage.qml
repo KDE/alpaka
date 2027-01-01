@@ -24,7 +24,7 @@ FormCard.FormCardPage {
 
     Component.onCompleted: {
         serverUrl.text = AlpakaSettings.serverUrl;
-        apiKey.text = AlpakaSettings.apiKey;
+        apiKey.text = AlpakaSecrets.apiKey;
         apiStyle.currentIndex = AlpakaSettings.apiStyle;
     }
 
@@ -48,13 +48,24 @@ FormCard.FormCardPage {
             onEditingFinished: AlpakaSettings.serverUrl = text
         }
 
+        // Asking for walletAvailable is what opens the wallet, so the answer is settled by the time
+        // this binding is first evaluated.
+        Kirigami.InlineMessage {
+            visible: !AlpakaSecrets.walletAvailable
+            text: i18n("No password wallet is available, so the API key works for this session but is not saved.")
+            type: Kirigami.MessageType.Warning
+            // The card's column has no spacing of its own, so the banner needs its own margin.
+            Layout.topMargin: Kirigami.Units.largeSpacing
+            Layout.fillWidth: true
+        }
+
         FormCard.FormTextFieldDelegate {
             id: apiKey
             label: i18n("API key")
             description: i18n("Required by hosted services, ignored by most local servers")
             echoMode: TextInput.Password
             inputMethodHints: Qt.ImhNoAutoUppercase | Qt.ImhNoPredictiveText | Qt.ImhSensitiveData
-            onEditingFinished: AlpakaSettings.apiKey = text
+            onEditingFinished: AlpakaSecrets.apiKey = text
         }
         
         FormCard.FormHeader {

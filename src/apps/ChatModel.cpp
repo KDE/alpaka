@@ -8,6 +8,7 @@
 #include <KLocalizedString>
 #include <KUser>
 
+#include "SecretStore.h"
 #include "kllmcoresettings.h"
 #include <QJsonObject>
 #include <QStringLiteral>
@@ -40,7 +41,7 @@ ChatModel::ChatModel(QObject *parent)
 
     // Set before the URL, so the first connection is made with the right API.
     m_llm->setApiStyle(apiStyleFromSetting(settings->apiStyle()));
-    m_llm->setApiKey(settings->apiKey());
+    m_llm->setApiKey(SecretStore::instance().apiKey());
     m_llm->setServerUrl(settings->serverUrl());
 
     m_context->setSystemPrompt(KLLMCoreSettings::systemPrompt());
@@ -64,8 +65,8 @@ ChatModel::ChatModel(QObject *parent)
         m_llm->setApiStyle(apiStyleFromSetting(KLLMCoreSettings::apiStyle()));
     });
 
-    connect(KLLMCoreSettings::self(), &KLLMCoreSettings::ApiKeyChanged, this, [this] {
-        m_llm->setApiKey(KLLMCoreSettings::apiKey());
+    connect(&SecretStore::instance(), &SecretStore::apiKeyChanged, this, [this] {
+        m_llm->setApiKey(SecretStore::instance().apiKey());
     });
 
     connect(m_context, &KLLMContext::attachmentError, this, [this](const QString &error) {

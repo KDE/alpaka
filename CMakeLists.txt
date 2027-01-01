@@ -54,6 +54,9 @@ find_package(KF6 ${KF_MIN_VERSION} REQUIRED COMPONENTS
     Crash
 )
 
+# Not a component of the KF6 metapackage, so it needs its own find_package for KF6::Wallet.
+find_package(KF6Wallet ${KF_MIN_VERSION} REQUIRED)
+
 find_package(KF6KirigamiAddons 1.12 REQUIRED)
 
 # Remove it on android etc.
