@@ -7,7 +7,7 @@ msgstr ""
 "Project-Id-Version: alpaka\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-30 01:16+0000\n"
-"PO-Revision-Date: 2026-12-19 13:41+0400\n"
+"PO-Revision-Date: 2026-12-31 09:37+0400\n"
 "Last-Translator: Zayed Al-Saidi <zayed.alsaidi@gmail.com>\n"
 "Language-Team: ar\n"
 "Language: ar\n"
@@ -118,7 +118,7 @@ msgstr "معلومات"
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "No Models Found"
-msgstr ""
+msgstr "لم يُعثر على نماذج"
 
 #: src/apps/qml/ChatView.qml:308
 #, kde-format
@@ -132,6 +132,8 @@ msgid ""
 "The interface is reachable, but the server reports no models. Install a "
 "model on the server."
 msgstr ""
+"الواجهة يمكن الوصول إليها، لكن الخادم يُبلغ عن عدم وجود نماذج. ثبّت نموذجًا على "
+"الخادم."
 
 #: src/apps/qml/ChatView.qml:311
 #, kde-format
@@ -350,12 +352,12 @@ msgstr "إعادة جميع الإعدادات إلى قيمها المبدئي�
 #: src/core/KLLMInterface.cpp:127 src/core/KLLMInterface.cpp:160
 #, kde-format
 msgid "The interface is not ready."
-msgstr ""
+msgstr "الواجهة ليست جاهزة."
 
 #: src/core/KLLMInterface.cpp:133 src/core/KLLMInterface.cpp:164
 #, kde-format
 msgid "The server reports no models."
-msgstr ""
+msgstr "يُبلغ الخادم عن عدم وجود نماذج."
 
 #: src/core/KLLMInterface.cpp:204
 #, kde-format

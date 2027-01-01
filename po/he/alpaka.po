@@ -7,16 +7,16 @@ msgstr ""
 "Project-Id-Version: alpaka\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
 "POT-Creation-Date: 2026-12-30 01:16+0000\n"
-"PO-Revision-Date: 2026-09-13 11:30+0300\n"
+"PO-Revision-Date: 2026-12-31 09:51+0200\n"
 "Last-Translator: Yaron Shahrabani <sh.yaron@gmail.com>\n"
-"Language-Team: צוות התרגום של KDE ישראל\n"
+"Language-Team: Hebrew <kde-l10n-he@kde.org>\n"
 "Language: he\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=4; plural=(n == 1) ? 0 : ((n == 2) ? 1 : ((n > 10 && "
 "n % 10 == 0) ? 2 : 3));\n"
-"X-Generator: Lokalize 26.08.0\n"
+"X-Generator: Lokalize 26.12.0\n"
 
 #, kde-format
 msgctxt "NAME OF TRANSLATORS"
@@ -40,10 +40,9 @@ msgid "Alpaka"
 msgstr "אלפקה"
 
 #: src/apps/main.cpp:52
-#, fuzzy, kde-format
-#| msgid "Ollama client"
+#, kde-format
 msgid "LLM client"
-msgstr "לקוח ל־Ollama"
+msgstr "לקוח LLM"
 
 #: src/apps/main.cpp:54
 #, kde-format
@@ -119,7 +118,7 @@ msgstr "פרטים"
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "No Models Found"
-msgstr ""
+msgstr "לא נמצאו מודלים"
 
 #: src/apps/qml/ChatView.qml:308
 #, kde-format
@@ -132,19 +131,16 @@ msgstr "הממשק לא נמצא"
 msgid ""
 "The interface is reachable, but the server reports no models. Install a "
 "model on the server."
-msgstr ""
+msgstr "הממשק נגיש אבל השרת מדווח שאין מודלים. יש להתקין מודל על השרת."
 
 #: src/apps/qml/ChatView.qml:311
-#, fuzzy, kde-format
-#| msgid ""
-#| "Make sure Ollama is installed and is running. Visit the project's website "
-#| "for setup information."
+#, kde-format
 msgid ""
 "Make sure a supported LLM wrapper is installed and is running. Visit the "
 "project's website for setup information."
 msgstr ""
-"רצוי לוודא ש־Ollama מותקנת ופעילה. יש לבקר באתר המיזם למידע בנוגע להתקנה "
-"והגדרות."
+"רצוי לוודא שמעטפת LLM נתמכת מותקנת ופעילה. יש לבקר באתר המיזם למידע בנוגע "
+"להתקנה והגדרות."
 
 #: src/apps/qml/ChatView.qml:314
 #, kde-format
@@ -166,7 +162,7 @@ msgstr "LLM"
 #: src/apps/qml/ConfigurationView.qml:24 src/apps/qml/OllamaSettingsPage.qml:13
 #, kde-format
 msgid "Provider"
-msgstr ""
+msgstr "ספק"
 
 #: src/apps/qml/GeneralSettingsPage.qml:16
 #, kde-format
@@ -220,12 +216,12 @@ msgstr "%1 אסימונים לשנייה · %2 אסימונים · %3 שניות
 #: src/apps/qml/OllamaSettingsPage.qml:37
 #, kde-format
 msgid "API"
-msgstr ""
+msgstr "API"
 
 #: src/apps/qml/OllamaSettingsPage.qml:38
 #, kde-format
 msgid "The API spoken by the server"
-msgstr ""
+msgstr "נוסח ה־API של השרת"
 
 #: src/apps/qml/OllamaSettingsPage.qml:39
 #, kde-format
@@ -235,28 +231,27 @@ msgstr "Ollama"
 #: src/apps/qml/OllamaSettingsPage.qml:39
 #, kde-format
 msgid "OpenAI chat completions"
-msgstr ""
+msgstr "השלמות שיחה של OpenAI"
 
 #: src/apps/qml/OllamaSettingsPage.qml:39
 #, kde-format
 msgid "OpenAI Responses"
-msgstr ""
+msgstr "תגובות OpenAI"
 
 #: src/apps/qml/OllamaSettingsPage.qml:45
-#, fuzzy, kde-format
-#| msgid "Ollama server URL"
+#, kde-format
 msgid "Server URL"
-msgstr "כתובת שרת Ollama"
+msgstr "כתובת שרת"
 
 #: src/apps/qml/OllamaSettingsPage.qml:53
 #, kde-format
 msgid "API key"
-msgstr ""
+msgstr "מפתח API"
 
 #: src/apps/qml/OllamaSettingsPage.qml:54
 #, kde-format
 msgid "Required by hosted services, ignored by most local servers"
-msgstr ""
+msgstr "נדרש על ידי שירותים באירוח, ברוב השרתים המקומיים אין לזה משמעות"
 
 #: src/apps/qml/OllamaSettingsPage.qml:61
 #, kde-format
@@ -352,12 +347,12 @@ msgstr "לשחזר את כל ההגדרות לערכי ברירת המחדל ה�
 #: src/core/KLLMInterface.cpp:127 src/core/KLLMInterface.cpp:160
 #, kde-format
 msgid "The interface is not ready."
-msgstr ""
+msgstr "הממשק לא מוכן."
 
 #: src/core/KLLMInterface.cpp:133 src/core/KLLMInterface.cpp:164
 #, kde-format
 msgid "The server reports no models."
-msgstr ""
+msgstr "השרת מדווח שאין מודלים."
 
 #: src/core/KLLMInterface.cpp:204
 #, kde-format
@@ -369,19 +364,19 @@ msgstr "ההתחברות לממשק דרך %1 נכשלה: %2"
 #, kde-format
 msgctxt "@info:status"
 msgid "The server rejected the request (HTTP %1)."
-msgstr ""
+msgstr "השרת דחה את הבקשה (HTTP %1)."
 
 #: src/core/KLLMReply.cpp:236
 #, kde-format
 msgctxt "@info:status"
 msgid "The server rejected the request (HTTP %1): %2"
-msgstr ""
+msgstr "השרת דחה את הבקשה (HTTP %1): %2"
 
 #: src/core/KLLMReply.cpp:243
 #, kde-format
 msgctxt "@info:status"
 msgid "Could not reach the server: %1"
-msgstr ""
+msgstr "לא ניתן להגיע לשרת: %1"
 
 #~ msgid "Top P [scaled x100]"
 #~ msgstr "P המובילים [במכפלות של 100]"
