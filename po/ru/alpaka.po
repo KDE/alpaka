@@ -6,8 +6,8 @@ msgid ""
 msgstr ""
 "Project-Id-Version: alpaka\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-30 01:16+0000\n"
-"PO-Revision-Date: 2026-12-19 07:45+0200\n"
+"POT-Creation-Date: 2027-01-02 01:03+0000\n"
+"PO-Revision-Date: 2026-12-30 07:49+0200\n"
 "Last-Translator: Alexander Yavorsky <kekcuha@gmail.com>\n"
 "Language-Team: Russian <kde-russian@lists.kde.ru>\n"
 "Language: ru\n"
@@ -27,53 +27,53 @@ msgctxt "EMAIL OF TRANSLATORS"
 msgid "Your emails"
 msgstr "kekcuha@gmail.com"
 
-#: src/apps/ChatModel.cpp:241
+#: src/apps/ChatModel.cpp:242
 #, kde-format
 msgid "Show model info."
 msgstr "Показать сведения о модели."
 
-#: src/apps/main.cpp:50 src/apps/qml/ChatView.qml:14
+#: src/apps/main.cpp:51 src/apps/qml/ChatView.qml:14
 #: src/apps/qml/MessageDelegate.qml:68
 #, kde-format
 msgid "Alpaka"
 msgstr "Alpaka"
 
-#: src/apps/main.cpp:52
+#: src/apps/main.cpp:53
 #, kde-format
 msgid "LLM client"
 msgstr "Клиент LLM"
 
-#: src/apps/main.cpp:54
+#: src/apps/main.cpp:55
 #, kde-format
 msgid "© 2023–2025 Loren Burkholder"
 msgstr "© Loren Burkholder, 2023–2025"
 
-#: src/apps/main.cpp:55
+#: src/apps/main.cpp:56
 #, kde-format
 msgid "Loren Burkholder"
 msgstr "Loren Burkholder"
 
-#: src/apps/main.cpp:55
+#: src/apps/main.cpp:56
 #, kde-format
 msgid "Creator"
 msgstr "Создатель"
 
-#: src/apps/main.cpp:56
+#: src/apps/main.cpp:57
 #, kde-format
 msgid "Siavosh Kasravi"
 msgstr "Siavosh Kasravi"
 
-#: src/apps/main.cpp:56
+#: src/apps/main.cpp:57
 #, kde-format
 msgid "Maintainer"
 msgstr "Сопровождающий"
 
-#: src/apps/main.cpp:57
+#: src/apps/main.cpp:58
 #, kde-format
 msgid "Laurent Montel"
 msgstr "Laurent Montel"
 
-#: src/apps/main.cpp:57
+#: src/apps/main.cpp:58
 #, kde-format
 msgid "Developer"
 msgstr "Разработчик"
@@ -117,7 +117,7 @@ msgstr "Сведения"
 #, kde-format
 msgctxt "@info:placeholder"
 msgid "No Models Found"
-msgstr ""
+msgstr "Модели не найдены"
 
 #: src/apps/qml/ChatView.qml:308
 #, kde-format
@@ -131,6 +131,7 @@ msgid ""
 "The interface is reachable, but the server reports no models. Install a "
 "model on the server."
 msgstr ""
+"Интерфейс доступен, но на сервере нет моделей. Установите модель на сервере."
 
 #: src/apps/qml/ChatView.qml:311
 #, kde-format
@@ -242,33 +243,40 @@ msgstr "OpenAI Responses"
 msgid "Server URL"
 msgstr "URL-адрес сервера"
 
-#: src/apps/qml/OllamaSettingsPage.qml:53
+#: src/apps/qml/OllamaSettingsPage.qml:55
+#, kde-format
+msgid ""
+"No password wallet is available, so the API key works for this session but "
+"is not saved."
+msgstr ""
+
+#: src/apps/qml/OllamaSettingsPage.qml:64
 #, kde-format
 msgid "API key"
 msgstr "Ключ API"
 
-#: src/apps/qml/OllamaSettingsPage.qml:54
+#: src/apps/qml/OllamaSettingsPage.qml:65
 #, kde-format
 msgid "Required by hosted services, ignored by most local servers"
 msgstr ""
 "Нужен для облачных служб, большинство локальных серверов его не учитывают"
 
-#: src/apps/qml/OllamaSettingsPage.qml:61
+#: src/apps/qml/OllamaSettingsPage.qml:72
 #, kde-format
 msgid "Advanced Parameters"
 msgstr "Дополнительные параметры"
 
-#: src/apps/qml/OllamaSettingsPage.qml:65
+#: src/apps/qml/OllamaSettingsPage.qml:76
 #, kde-format
 msgid "Context size"
 msgstr "Размер контекста"
 
-#: src/apps/qml/OllamaSettingsPage.qml:74
+#: src/apps/qml/OllamaSettingsPage.qml:85
 #, kde-format
 msgid "Repeat penalty lookback tokens"
 msgstr "Глубина поиска повторов (токенов)"
 
-#: src/apps/qml/OllamaSettingsPage.qml:76
+#: src/apps/qml/OllamaSettingsPage.qml:87
 #, kde-format
 msgid ""
 "How far back to look for repeated tokens (0 = disabled, -1 = context size)"
@@ -276,59 +284,59 @@ msgstr ""
 "Насколько далеко назад искать повторяющиеся токены (0 — отключено, -1 — "
 "размер контекста)"
 
-#: src/apps/qml/OllamaSettingsPage.qml:84
+#: src/apps/qml/OllamaSettingsPage.qml:95
 #, kde-format
 msgid "Repeat penalization factor"
 msgstr "Коэффициент штрафа за повторы"
 
-#: src/apps/qml/OllamaSettingsPage.qml:86
+#: src/apps/qml/OllamaSettingsPage.qml:97
 #, kde-format
 msgid "Sets how strongly to penalize repetitions (0 = disabled)"
 msgstr "Задаёт силу штрафа за повторы (0 — отключено)"
 
-#: src/apps/qml/OllamaSettingsPage.qml:96
+#: src/apps/qml/OllamaSettingsPage.qml:107
 #, kde-format
 msgid "Temperature"
 msgstr "Температура"
 
-#: src/apps/qml/OllamaSettingsPage.qml:97
+#: src/apps/qml/OllamaSettingsPage.qml:108
 #, kde-format
 msgid "Higher = more creative/random, lower = more focused/deterministic"
 msgstr "Выше — творчески и случайнее, ниже — точнее и предсказуемее"
 
-#: src/apps/qml/OllamaSettingsPage.qml:107
+#: src/apps/qml/OllamaSettingsPage.qml:118
 #, kde-format
 msgid "Seed (-1 = random)"
 msgstr "Начальное значение (-1 — случайное)"
 
-#: src/apps/qml/OllamaSettingsPage.qml:116
+#: src/apps/qml/OllamaSettingsPage.qml:127
 #, kde-format
 msgid "Maximum tokens to predict (-1 = unlimited)"
 msgstr "Максимум предсказываемых токенов (-1 — без ограничений)"
 
-#: src/apps/qml/OllamaSettingsPage.qml:124
+#: src/apps/qml/OllamaSettingsPage.qml:135
 #, kde-format
 msgid "Top K"
 msgstr "Top K"
 
-#: src/apps/qml/OllamaSettingsPage.qml:133
+#: src/apps/qml/OllamaSettingsPage.qml:144
 #, kde-format
 msgid "Top P"
 msgstr "Top P"
 
-#: src/apps/qml/OllamaSettingsPage.qml:134
+#: src/apps/qml/OllamaSettingsPage.qml:145
 #, kde-format
 msgid ""
 "Nucleus sampling – consider tokens that make up this cumulative probability"
 msgstr ""
 "Ядерная выборка — учитывать токены, составляющие эту суммарную вероятность"
 
-#: src/apps/qml/OllamaSettingsPage.qml:143
+#: src/apps/qml/OllamaSettingsPage.qml:154
 #, kde-format
 msgid "Min P"
 msgstr "Min P"
 
-#: src/apps/qml/OllamaSettingsPage.qml:145
+#: src/apps/qml/OllamaSettingsPage.qml:156
 #, kde-format
 msgid ""
 "Minimum probability a token must have to be considered, relative to the "
@@ -337,12 +345,12 @@ msgstr ""
 "Минимальная вероятность токена, при которой он учитывается, относительно "
 "вероятности наиболее вероятного токена"
 
-#: src/apps/qml/OllamaSettingsPage.qml:154
+#: src/apps/qml/OllamaSettingsPage.qml:165
 #, kde-format
 msgid "Reset to defaults"
 msgstr "Восстановить значения по умолчанию"
 
-#: src/apps/qml/OllamaSettingsPage.qml:156
+#: src/apps/qml/OllamaSettingsPage.qml:167
 #, kde-format
 msgid "Restore all settings to their recommended default values"
 msgstr "Восстановить рекомендуемые значения по умолчанию для всех параметров"
@@ -350,12 +358,12 @@ msgstr "Восстановить рекомендуемые значения п�
 #: src/core/KLLMInterface.cpp:127 src/core/KLLMInterface.cpp:160
 #, kde-format
 msgid "The interface is not ready."
-msgstr ""
+msgstr "Интерфейс не готов."
 
 #: src/core/KLLMInterface.cpp:133 src/core/KLLMInterface.cpp:164
 #, kde-format
 msgid "The server reports no models."
-msgstr ""
+msgstr "На сервере нет моделей."
 
 #: src/core/KLLMInterface.cpp:204
 #, kde-format

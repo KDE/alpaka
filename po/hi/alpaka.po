@@ -7,7 +7,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: alpaka\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-30 01:16+0000\n"
+"POT-Creation-Date: 2027-01-02 01:03+0000\n"
 "PO-Revision-Date: 2024-12-15 17:36+0530\n"
 "Last-Translator: Kali <EMAIL@ADDRESS>\n"
 "Language-Team: Hindi <fedora-trans-hi@redhat.com>\n"
@@ -27,56 +27,56 @@ msgctxt "EMAIL OF TRANSLATORS"
 msgid "Your emails"
 msgstr "आपके ईमेल"
 
-#: src/apps/ChatModel.cpp:241
+#: src/apps/ChatModel.cpp:242
 #, fuzzy, kde-format
 #| msgid "Show debug information"
 msgid "Show model info."
 msgstr "डीबग जानकारी दिखाएं"
 
-#: src/apps/main.cpp:50 src/apps/qml/ChatView.qml:14
+#: src/apps/main.cpp:51 src/apps/qml/ChatView.qml:14
 #: src/apps/qml/MessageDelegate.qml:68
 #, kde-format
 msgid "Alpaka"
 msgstr "अल्पाका"
 
-#: src/apps/main.cpp:52
+#: src/apps/main.cpp:53
 #, fuzzy, kde-format
 #| msgid "Ollama client"
 msgid "LLM client"
 msgstr "ओलामा ग्राहक"
 
-#: src/apps/main.cpp:54
+#: src/apps/main.cpp:55
 #, fuzzy, kde-format
 #| msgid "© 2023 Loren Burkholder"
 msgid "© 2023–2025 Loren Burkholder"
 msgstr "© 2023 लोरेन बर्कहोल्डर"
 
-#: src/apps/main.cpp:55
+#: src/apps/main.cpp:56
 #, kde-format
 msgid "Loren Burkholder"
 msgstr "लोरेन बर्कहोल्डर"
 
-#: src/apps/main.cpp:55
+#: src/apps/main.cpp:56
 #, kde-format
 msgid "Creator"
 msgstr ""
 
-#: src/apps/main.cpp:56
+#: src/apps/main.cpp:57
 #, kde-format
 msgid "Siavosh Kasravi"
 msgstr ""
 
-#: src/apps/main.cpp:56
+#: src/apps/main.cpp:57
 #, kde-format
 msgid "Maintainer"
 msgstr "मेंटेनर"
 
-#: src/apps/main.cpp:57
+#: src/apps/main.cpp:58
 #, kde-format
 msgid "Laurent Montel"
 msgstr "लॉरेंट मोंटेल"
 
-#: src/apps/main.cpp:57
+#: src/apps/main.cpp:58
 #, kde-format
 msgid "Developer"
 msgstr "डेवलपर"
@@ -251,101 +251,108 @@ msgstr ""
 msgid "Server URL"
 msgstr "ओल्लामा सर्वर यूआरएल"
 
-#: src/apps/qml/OllamaSettingsPage.qml:53
+#: src/apps/qml/OllamaSettingsPage.qml:55
+#, kde-format
+msgid ""
+"No password wallet is available, so the API key works for this session but "
+"is not saved."
+msgstr ""
+
+#: src/apps/qml/OllamaSettingsPage.qml:64
 #, kde-format
 msgid "API key"
 msgstr ""
 
-#: src/apps/qml/OllamaSettingsPage.qml:54
+#: src/apps/qml/OllamaSettingsPage.qml:65
 #, kde-format
 msgid "Required by hosted services, ignored by most local servers"
 msgstr ""
 
-#: src/apps/qml/OllamaSettingsPage.qml:61
+#: src/apps/qml/OllamaSettingsPage.qml:72
 #, kde-format
 msgid "Advanced Parameters"
 msgstr ""
 
-#: src/apps/qml/OllamaSettingsPage.qml:65
+#: src/apps/qml/OllamaSettingsPage.qml:76
 #, kde-format
 msgid "Context size"
 msgstr ""
 
-#: src/apps/qml/OllamaSettingsPage.qml:74
+#: src/apps/qml/OllamaSettingsPage.qml:85
 #, kde-format
 msgid "Repeat penalty lookback tokens"
 msgstr ""
 
-#: src/apps/qml/OllamaSettingsPage.qml:76
+#: src/apps/qml/OllamaSettingsPage.qml:87
 #, kde-format
 msgid ""
 "How far back to look for repeated tokens (0 = disabled, -1 = context size)"
 msgstr ""
 
-#: src/apps/qml/OllamaSettingsPage.qml:84
+#: src/apps/qml/OllamaSettingsPage.qml:95
 #, kde-format
 msgid "Repeat penalization factor"
 msgstr ""
 
-#: src/apps/qml/OllamaSettingsPage.qml:86
+#: src/apps/qml/OllamaSettingsPage.qml:97
 #, kde-format
 msgid "Sets how strongly to penalize repetitions (0 = disabled)"
 msgstr ""
 
-#: src/apps/qml/OllamaSettingsPage.qml:96
+#: src/apps/qml/OllamaSettingsPage.qml:107
 #, kde-format
 msgid "Temperature"
 msgstr ""
 
-#: src/apps/qml/OllamaSettingsPage.qml:97
+#: src/apps/qml/OllamaSettingsPage.qml:108
 #, kde-format
 msgid "Higher = more creative/random, lower = more focused/deterministic"
 msgstr ""
 
-#: src/apps/qml/OllamaSettingsPage.qml:107
+#: src/apps/qml/OllamaSettingsPage.qml:118
 #, kde-format
 msgid "Seed (-1 = random)"
 msgstr ""
 
-#: src/apps/qml/OllamaSettingsPage.qml:116
+#: src/apps/qml/OllamaSettingsPage.qml:127
 #, kde-format
 msgid "Maximum tokens to predict (-1 = unlimited)"
 msgstr ""
 
-#: src/apps/qml/OllamaSettingsPage.qml:124
+#: src/apps/qml/OllamaSettingsPage.qml:135
 #, kde-format
 msgid "Top K"
 msgstr ""
 
-#: src/apps/qml/OllamaSettingsPage.qml:133
+#: src/apps/qml/OllamaSettingsPage.qml:144
 #, kde-format
 msgid "Top P"
 msgstr ""
 
-#: src/apps/qml/OllamaSettingsPage.qml:134
+#: src/apps/qml/OllamaSettingsPage.qml:145
 #, kde-format
 msgid ""
 "Nucleus sampling – consider tokens that make up this cumulative probability"
 msgstr ""
 
-#: src/apps/qml/OllamaSettingsPage.qml:143
+#: src/apps/qml/OllamaSettingsPage.qml:154
 #, kde-format
 msgid "Min P"
 msgstr ""
 
-#: src/apps/qml/OllamaSettingsPage.qml:145
+#: src/apps/qml/OllamaSettingsPage.qml:156
 #, kde-format
 msgid ""
 "Minimum probability a token must have to be considered, relative to the "
 "probability of the most likely token"
 msgstr ""
 
-#: src/apps/qml/OllamaSettingsPage.qml:154
+#: src/apps/qml/OllamaSettingsPage.qml:165
 #, kde-format
 msgid "Reset to defaults"
 msgstr ""
 
-#: src/apps/qml/OllamaSettingsPage.qml:156
+#: src/apps/qml/OllamaSettingsPage.qml:167
 #, kde-format
 msgid "Restore all settings to their recommended default values"
 msgstr ""

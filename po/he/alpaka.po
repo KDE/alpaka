@@ -6,7 +6,7 @@ msgid ""
 msgstr ""
 "Project-Id-Version: alpaka\n"
 "Report-Msgid-Bugs-To: https://bugs.kde.org\n"
-"POT-Creation-Date: 2026-12-30 01:16+0000\n"
+"POT-Creation-Date: 2027-01-02 01:03+0000\n"
 "PO-Revision-Date: 2026-12-31 09:51+0200\n"
 "Last-Translator: Yaron Shahrabani <sh.yaron@gmail.com>\n"
 "Language-Team: Hebrew <kde-l10n-he@kde.org>\n"
@@ -28,53 +28,53 @@ msgctxt "EMAIL OF TRANSLATORS"
 msgid "Your emails"
 msgstr "kde-l10n-he@kde.org"
 
-#: src/apps/ChatModel.cpp:241
+#: src/apps/ChatModel.cpp:242
 #, kde-format
 msgid "Show model info."
 msgstr "הצגת פרטי דגם."
 
-#: src/apps/main.cpp:50 src/apps/qml/ChatView.qml:14
+#: src/apps/main.cpp:51 src/apps/qml/ChatView.qml:14
 #: src/apps/qml/MessageDelegate.qml:68
 #, kde-format
 msgid "Alpaka"
 msgstr "אלפקה"
 
-#: src/apps/main.cpp:52
+#: src/apps/main.cpp:53
 #, kde-format
 msgid "LLM client"
 msgstr "לקוח LLM"
 
-#: src/apps/main.cpp:54
+#: src/apps/main.cpp:55
 #, kde-format
 msgid "© 2023–2025 Loren Burkholder"
 msgstr "© 2023‏-2026 לורן בורקהולדר"
 
-#: src/apps/main.cpp:55
+#: src/apps/main.cpp:56
 #, kde-format
 msgid "Loren Burkholder"
 msgstr "לורן בורקהולדר"
 
-#: src/apps/main.cpp:55
+#: src/apps/main.cpp:56
 #, kde-format
 msgid "Creator"
 msgstr "יוצר"
 
-#: src/apps/main.cpp:56
+#: src/apps/main.cpp:57
 #, kde-format
 msgid "Siavosh Kasravi"
 msgstr "סיאבוש קסראי"
 
-#: src/apps/main.cpp:56
+#: src/apps/main.cpp:57
 #, kde-format
 msgid "Maintainer"
 msgstr "מתחזק"
 
-#: src/apps/main.cpp:57
+#: src/apps/main.cpp:58
 #, kde-format
 msgid "Laurent Montel"
 msgstr "לורנט מונטל"
 
-#: src/apps/main.cpp:57
+#: src/apps/main.cpp:58
 #, kde-format
 msgid "Developer"
 msgstr "מפתח"
@@ -243,89 +243,96 @@ msgstr "תגובות OpenAI"
 msgid "Server URL"
 msgstr "כתובת שרת"
 
-#: src/apps/qml/OllamaSettingsPage.qml:53
+#: src/apps/qml/OllamaSettingsPage.qml:55
+#, kde-format
+msgid ""
+"No password wallet is available, so the API key works for this session but "
+"is not saved."
+msgstr ""
+
+#: src/apps/qml/OllamaSettingsPage.qml:64
 #, kde-format
 msgid "API key"
 msgstr "מפתח API"
 
-#: src/apps/qml/OllamaSettingsPage.qml:54
+#: src/apps/qml/OllamaSettingsPage.qml:65
 #, kde-format
 msgid "Required by hosted services, ignored by most local servers"
 msgstr "נדרש על ידי שירותים באירוח, ברוב השרתים המקומיים אין לזה משמעות"
 
-#: src/apps/qml/OllamaSettingsPage.qml:61
+#: src/apps/qml/OllamaSettingsPage.qml:72
 #, kde-format
 msgid "Advanced Parameters"
 msgstr "משתנים מתקדמים"
 
-#: src/apps/qml/OllamaSettingsPage.qml:65
+#: src/apps/qml/OllamaSettingsPage.qml:76
 #, kde-format
 msgid "Context size"
 msgstr "גודל הקשר"
 
-#: src/apps/qml/OllamaSettingsPage.qml:74
+#: src/apps/qml/OllamaSettingsPage.qml:85
 #, kde-format
 msgid "Repeat penalty lookback tokens"
 msgstr "חזרה על אסימוני מבט לאחור של ענישה"
 
-#: src/apps/qml/OllamaSettingsPage.qml:76
+#: src/apps/qml/OllamaSettingsPage.qml:87
 #, kde-format
 msgid ""
 "How far back to look for repeated tokens (0 = disabled, -1 = context size)"
 msgstr "כמה אחורה לחפש אסימונים חוזרים (0 = כבוי, ‎-1 = גודל הקשר)"
 
-#: src/apps/qml/OllamaSettingsPage.qml:84
+#: src/apps/qml/OllamaSettingsPage.qml:95
 #, kde-format
 msgid "Repeat penalization factor"
 msgstr "מקדם ענישה על חזרתיות"
 
-#: src/apps/qml/OllamaSettingsPage.qml:86
+#: src/apps/qml/OllamaSettingsPage.qml:97
 #, kde-format
 msgid "Sets how strongly to penalize repetitions (0 = disabled)"
 msgstr "הגדרה כמה בחומרה להעניש חזרות (0 = כבוי)"
 
-#: src/apps/qml/OllamaSettingsPage.qml:96
+#: src/apps/qml/OllamaSettingsPage.qml:107
 #, kde-format
 msgid "Temperature"
 msgstr "טמפרטורה"
 
-#: src/apps/qml/OllamaSettingsPage.qml:97
+#: src/apps/qml/OllamaSettingsPage.qml:108
 #, kde-format
 msgid "Higher = more creative/random, lower = more focused/deterministic"
 msgstr "גדול יותר = יצירתי/אקראי יותר, נמוך יותר = יותר ממוקד/החלטי"
 
-#: src/apps/qml/OllamaSettingsPage.qml:107
+#: src/apps/qml/OllamaSettingsPage.qml:118
 #, kde-format
 msgid "Seed (-1 = random)"
 msgstr "זרע (‎-1 = אקראי)"
 
-#: src/apps/qml/OllamaSettingsPage.qml:116
+#: src/apps/qml/OllamaSettingsPage.qml:127
 #, kde-format
 msgid "Maximum tokens to predict (-1 = unlimited)"
 msgstr "כמות אסימונים מרבית לחיזוי (‎-1 = ללא הגבלה)"
 
-#: src/apps/qml/OllamaSettingsPage.qml:124
+#: src/apps/qml/OllamaSettingsPage.qml:135
 #, kde-format
 msgid "Top K"
 msgstr "K המובילים"
 
-#: src/apps/qml/OllamaSettingsPage.qml:133
+#: src/apps/qml/OllamaSettingsPage.qml:144
 #, kde-format
 msgid "Top P"
 msgstr "P עליון"
 
-#: src/apps/qml/OllamaSettingsPage.qml:134
+#: src/apps/qml/OllamaSettingsPage.qml:145
 #, kde-format
 msgid ""
 "Nucleus sampling – consider tokens that make up this cumulative probability"
 msgstr "דגימה גרעינית - לשקול אסימוים שמרכיבים את הסבירות המצטברת הזאת"
 
-#: src/apps/qml/OllamaSettingsPage.qml:143
+#: src/apps/qml/OllamaSettingsPage.qml:154
 #, kde-format
 msgid "Min P"
 msgstr "P תחתון"
 
-#: src/apps/qml/OllamaSettingsPage.qml:145
+#: src/apps/qml/OllamaSettingsPage.qml:156
 #, kde-format
 msgid ""
 "Minimum probability a token must have to be considered, relative to the "
@@ -334,12 +341,12 @@ msgstr ""
 "הסבירות המזערית שחייבת להיות לאסימון כדי שיילקח בחשבון, ביחס לסבירות של "
 "האסימון עם ההסתברות הגבוהה ביותר"
 
-#: src/apps/qml/OllamaSettingsPage.qml:154
+#: src/apps/qml/OllamaSettingsPage.qml:165
 #, kde-format
 msgid "Reset to defaults"
 msgstr "איפוס לברירות המחדל"
 
-#: src/apps/qml/OllamaSettingsPage.qml:156
+#: src/apps/qml/OllamaSettingsPage.qml:167
 #, kde-format
 msgid "Restore all settings to their recommended default values"
 msgstr "לשחזר את כל ההגדרות לערכי ברירת המחדל המומלצים שלהן"
